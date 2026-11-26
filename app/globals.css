@@ -5359,7 +5359,29 @@ button,
 
 /* About page: Figma 303:7875, composed from the shared header, buttons and cards. */
 .about-page {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  flex: 0 0 100vh;
+  flex-basis: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background: var(--color-bg);
+}
+
+.about-page::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.about-page > .editorial-header-header {
+  position: sticky;
+  top: 0;
 }
 
 .about-page-mobileOnly { display: none; }
@@ -6644,6 +6666,7 @@ body:has(.home-page-page) {
 
   .home-page-main > .journal-hero,
   .home-page-main > .publishing-preview-section {
+    height: auto;
     min-height: 0;
   }
 
@@ -7012,6 +7035,51 @@ body:has(.home-page-page) {
   height: 1.5px;
   margin-top: 0.75rem;
   background: url("/terms/section-divider.svg") center / 100% 100% no-repeat;
+}
+
+/* Each non-landing page owns one viewport scroll area; the landing page keeps its snap scroller. */
+.about-page,
+.contact-page,
+.publishing-process-page,
+.why-choose-us-page,
+.submit-manuscript-page,
+.terms-page,
+.journal-finder-page,
+.search-page-page,
+.cards-preview-page {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  flex: 0 0 100vh;
+  flex-basis: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.about-page::-webkit-scrollbar,
+.contact-page::-webkit-scrollbar,
+.publishing-process-page::-webkit-scrollbar,
+.why-choose-us-page::-webkit-scrollbar,
+.submit-manuscript-page::-webkit-scrollbar,
+.terms-page::-webkit-scrollbar,
+.journal-finder-page::-webkit-scrollbar,
+.search-page-page::-webkit-scrollbar,
+.cards-preview-page::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.contact-page > .editorial-header-header,
+.publishing-process-page > .editorial-header-header,
+.submit-manuscript-page > .editorial-header-header,
+.journal-finder-page > .editorial-header-header,
+.search-page-page > .editorial-header-header {
+  position: sticky;
+  top: 0;
 }
 
 @media (max-width: 80rem) {
