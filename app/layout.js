@@ -1,4 +1,4 @@
-﻿import { Cardo, Hind, Geist_Mono } from "next/font/google";
+import { Cardo, Hind, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const cardo = Cardo({
@@ -11,7 +11,7 @@ const cardo = Cardo({
 const hind = Hind({
   variable: "--font-hind",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 

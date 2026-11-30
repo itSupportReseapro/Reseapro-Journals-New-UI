@@ -175,18 +175,42 @@ export function Header({
         <AccountActions loginHref={loginHref} submitHref={submitHref} labels={labels} />
         <div className={"editorial-header-mobileTop"}>
           <BrandLogo mobile href={logoHref} />
-          <Button
-            variant="ghost"
-            size="md"
-            iconOnly
-            className={"editorial-header-menuToggle"}
-            aria-label="Navigation menu"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((open) => !open)}
-            icon={<span className={"editorial-header-menuDots"} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>}
-          >
-            Menu
-          </Button>
+          <div className={"editorial-header-mobileTopActions"}>
+            {searchOpen ? (
+              <Button
+                variant="ghost"
+                size="md"
+                iconOnly
+                className={"editorial-header-mobileCloseSearch"}
+                aria-label="Close search"
+                onClick={closeSearch}
+                icon={<Image src="/header/search-close.svg" width={20} height={20} alt="" />}
+              />
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  size="md"
+                  iconOnly
+                  className={"editorial-header-mobileSearchToggle"}
+                  aria-label="Open search"
+                  aria-expanded={searchOpen}
+                  onClick={openSearch}
+                  icon={<SearchIcon />}
+                />
+                <Button
+                  variant="ghost"
+                  size="md"
+                  iconOnly
+                  className={"editorial-header-menuToggle"}
+                  aria-label="Navigation menu"
+                  aria-expanded={mobileOpen}
+                  onClick={() => setMobileOpen((open) => !open)}
+                  icon={<span className={"editorial-header-menuDots"} aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</span>}
+                />
+              </>
+            )}
+          </div>
         </div>
       </div>
 
