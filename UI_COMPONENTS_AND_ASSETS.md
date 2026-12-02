@@ -169,7 +169,7 @@ import SearchField from "@/components/SearchField";
 
 `InputField` supports `text` (default), `select`, `date`, `phone`, `textarea`, and `file` variants. It accepts standard input props plus `options` or `children` for a select, and `countryOptions`, `countryValue`, `defaultCountryValue`, and `onCountryChange` for a phone field. The file variant accepts `fileName` to display a selected file and uses the shared upload icon. `SearchField` accepts standard search-input props and renders a submit button, so place it inside a form.
 
-`InputFieldExample` in `components/InputFieldExample.js` is a standalone usage sample. It is intentionally not rendered by the home page; use individual fields in the page or form that needs them.
+`InputField` is the reusable field component. Use the needed variant directly in each page or form; `SearchField` is a separate search control.
 
 ## Existing routes
 

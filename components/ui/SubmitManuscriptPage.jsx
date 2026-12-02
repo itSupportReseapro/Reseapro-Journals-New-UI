@@ -45,18 +45,6 @@ function Consent({ children, required = false }) {
   return <label className="submit-manuscript-consent"><input type="checkbox" required={required} /><span>{children}</span></label>;
 }
 
-function FormCard({ title, description, className = "", children }) {
-  return (
-    <Card className={`submit-manuscript-formCard ${className}`}>
-      <header className="submit-manuscript-formCardIntro">
-        <h2>{title}</h2>
-        <p>{description}</p>
-      </header>
-      {children}
-    </Card>
-  );
-}
-
 export default function SubmitManuscriptPage() {
   return (
     <div className="submit-manuscript-page">
@@ -93,7 +81,11 @@ export default function SubmitManuscriptPage() {
             <div className="submit-manuscript-formColumn">
               <p className="submit-manuscript-requiredNote">Fields marked with * are required.</p>
               <form className="submit-manuscript-form">
-                <FormCard title="Author Information" description="Tell us about yourself so our editorial team can contact you regarding your submission.">
+                <Card className="submit-manuscript-formCard">
+                  <header className="submit-manuscript-formCardIntro">
+                    <h2>Author Information</h2>
+                    <p>Tell us about yourself so our editorial team can contact you regarding your submission.</p>
+                  </header>
                   <div className="submit-manuscript-fieldGrid">
                     <Field id="submission-full-name" label="Full Name" required><InputField id="submission-full-name" name="fullName" placeholder="Enter your full name" autoComplete="name" required /></Field>
                     <Field id="submission-email" label="Email Address" required><InputField id="submission-email" name="email" type="email" placeholder="Enter your email address" autoComplete="email" required /></Field>
@@ -101,9 +93,13 @@ export default function SubmitManuscriptPage() {
                     <Field id="submission-affiliation" label="Affiliation / Institution" required><InputField id="submission-affiliation" name="affiliation" placeholder="Enter your institution or organization" autoComplete="organization" required /></Field>
                     <Field id="submission-degree" label="Degree (Optional)"><InputField id="submission-degree" name="degree" placeholder="Enter your academic degree" /></Field>
                   </div>
-                </FormCard>
+                </Card>
 
-                <FormCard title="Manuscript Details" description="Provide the essential information about your research and select the journal that best matches your study.">
+                <Card className="submit-manuscript-formCard">
+                  <header className="submit-manuscript-formCardIntro">
+                    <h2>Manuscript Details</h2>
+                    <p>Provide the essential information about your research and select the journal that best matches your study.</p>
+                  </header>
                   <div className="submit-manuscript-manuscriptFields">
                     <Field id="submission-article-title" label="Article Title" required><InputField id="submission-article-title" name="articleTitle" placeholder="Enter your manuscript title" required /></Field>
                     <div className="submit-manuscript-fieldGrid">
@@ -112,16 +108,24 @@ export default function SubmitManuscriptPage() {
                     </div>
                     <Field id="submission-abstract" label="Abstract" required><InputField id="submission-abstract" name="abstract" variant="textarea" placeholder="Write your manuscript abstract" required /><span className="submit-manuscript-fieldHint">Provide the abstract exactly as it appears in your manuscript.</span></Field>
                   </div>
-                </FormCard>
+                </Card>
 
-                <FormCard title="Upload Your Manuscript" description="Attach your manuscript and any supporting materials required for editorial evaluation.">
+                <Card className="submit-manuscript-formCard">
+                  <header className="submit-manuscript-formCardIntro">
+                    <h2>Upload Your Manuscript</h2>
+                    <p>Attach your manuscript and any supporting materials required for editorial evaluation.</p>
+                  </header>
                   <div className="submit-manuscript-uploadFields">
                     <Field id="submission-file" label="Manuscript File" required><InputField id="submission-file" name="manuscript" variant="file" type="file" accept=".doc,.docx,.pdf" placeholder="Choose your manuscript file" required /></Field>
                     <Field id="submission-supplementary" label="Supplementary Files (Optional)"><InputField id="submission-supplementary" name="supplementaryFiles" variant="file" type="file" multiple placeholder="Add supporting files, if applicable" /><span className="submit-manuscript-fieldHint">Include supplementary figures, tables, datasets, or other relevant documents where required.</span></Field>
                   </div>
-                </FormCard>
+                </Card>
 
-                <FormCard title="Declaration & Consent" description="Please review and confirm the following statements before submitting." className="submit-manuscript-declarationCard">
+                <Card className="submit-manuscript-formCard submit-manuscript-declarationCard">
+                  <header className="submit-manuscript-formCardIntro">
+                    <h2>Declaration & Consent</h2>
+                    <p>Please review and confirm the following statements before submitting.</p>
+                  </header>
                   <div className="submit-manuscript-consentGroup">
                     <h3>Declaration</h3>
                     <Consent required>I confirm that this manuscript is original and is not currently under consideration by another journal. *</Consent>
@@ -133,7 +137,7 @@ export default function SubmitManuscriptPage() {
                     <Consent>I would like to receive optional journal news and publishing updates.</Consent>
                   </div>
                   <p className="submit-manuscript-legalLinks"><a href="/publishing-process">Author Guidelines</a><span aria-hidden="true">|</span><a href="/contact">Terms &amp; Conditions</a><span aria-hidden="true">|</span><a href="/contact">Privacy Policy</a></p>
-                </FormCard>
+                </Card>
               </form>
             </div>
           </div>

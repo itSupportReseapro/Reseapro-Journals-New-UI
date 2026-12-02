@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
-import { AccordionItem } from "@/components/ui/Card";
+import AccordionItem from "@/components/ui/AccordionItem";
 import EditorialFooter from "@/components/ui/EditorialFooter";
 import { Header } from "@/components/ui/Header";
 

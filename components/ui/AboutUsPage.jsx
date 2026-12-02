@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
-import { Card, RoleCard } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import Header from "@/components/ui/Header";
 import EditorialFooter from "@/components/ui/EditorialFooter";
 
@@ -50,6 +50,12 @@ const roles = [
   { role: "reviewer", iconSrc: "/about/role-reviewer.svg", actionIconSrc: "/icons/submit-manuscript-arrow-default.svg", href: "/services#reviewers" },
   { role: "editor", iconSrc: "/about/role-editor.svg", actionIconSrc: "/icons/submit-manuscript-arrow-default.svg", href: "/services#editors" },
 ];
+
+const roleCardCopy = {
+  author: { title: "Authors", description: "Submit your research, track your manuscript, and navigate publication workflows with confidence.", action: "For Author" },
+  editor: { title: "Editors", description: "Manage submissions, support editorial workflows, and maintain publishing standards across journals.", action: "For Editor" },
+  reviewer: { title: "Reviewers", description: "Contribute your expertise and help strengthen published research through thorough, fair peer evaluation.", action: "For Reviewer" },
+};
 
 function AboutLabel({ children, mobileText }) {
   return (
@@ -198,7 +204,31 @@ export default function AboutUsPage() {
           <AboutLabel>Built for the Research Community</AboutLabel>
           <h2 id="about-roles-heading">A Publishing Experience for Every Role</h2>
           <div className="about-page-roleGrid">
-            {roles.map((item) => <RoleCard key={item.role} {...item} mobileTitle={item.role === "author" ? "Author" : undefined} className="about-page-roleCard" />)}
+            {roles.map((item) => {
+              const copy = roleCardCopy[item.role];
+              return (
+                <Card as="article" key={item.role} className="ui-card-roleCard about-page-roleCard">
+                  <span className="ui-card-roleIconBadge">
+                    <Image src={item.iconSrc} width={24} height={24} alt="" />
+                  </span>
+                  <h3 className="ui-card-roleTitle">
+                    {item.role === "author" ? <><span className="ui-card-roleDesktopTitle">{copy.title}</span><span className="ui-card-roleMobileTitle">Author</span></> : copy.title}
+                  </h3>
+                  <p className="ui-card-roleDescription">{copy.description}</p>
+                  <Button
+                    className="ui-card-roleAction"
+                    variant="primary"
+                    size="card"
+                    fullWidth
+                    href={item.href}
+                    arrowAnimation="right"
+                    endIcon={<Image src={item.actionIconSrc} width={20} height={20} alt="" />}
+                  >
+                    {copy.action}
+                  </Button>
+                </Card>
+              );
+            })}
           </div>
         </section>
       </main>

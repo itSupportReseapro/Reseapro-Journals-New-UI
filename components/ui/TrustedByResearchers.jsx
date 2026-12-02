@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TestimonialCard } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 
 const firstRatingIcons = [
   "/testimonials/rating-one-star-1.svg",
@@ -50,13 +50,48 @@ export default function TrustedByResearchers() {
 
         <div className="trusted-researchers-grid">
           {testimonials.map((testimonial) => (
-            <TestimonialCard
+            <Card
+              as="article"
               key={`${testimonial.authorImage}-${testimonial.rating}`}
-              {...testimonial}
-              authorImageWidth={88}
-              authorImageHeight={85}
-              className="trusted-researchers-card"
-            />
+              className="ui-card-testimonialCard trusted-researchers-card"
+            >
+              {testimonial.authorImage && (
+                <Image
+                  className="ui-card-testimonialAvatar"
+                  src={testimonial.authorImage}
+                  width={88}
+                  height={85}
+                  alt=""
+                  unoptimized
+                />
+              )}
+              <blockquote className="ui-card-testimonialQuote">
+                Donec auctor ligula sit amet mauris tincidunt, et viverra libero congue. Morbi vehicula interdum felis, non euismod felis auctor non. Phasellus facilisis urna ut metus mollis, a sollicitudin libero suscipit.
+              </blockquote>
+              <div className="ui-card-testimonialDivider">
+                {testimonial.dividerImage && <Image src={testimonial.dividerImage} width={349} height={1} alt="" />}
+              </div>
+              <div className="ui-card-testimonialAuthorRow">
+                <div className="ui-card-testimonialIdentity">
+                  <p className="ui-card-testimonialName">Lorem Ipsum</p>
+                  <p className="ui-card-testimonialHandle">@loremipsumtext</p>
+                </div>
+                {testimonial.ratingIcons?.length ? (
+                  <span className="ui-card-testimonialRating" role="img" aria-label={`Rated ${testimonial.rating} out of 5 stars`}>
+                    {testimonial.ratingIcons.map((icon) => (
+                      <Image key={icon} className="ui-card-testimonialRatingIcon" src={icon} width={16} height={14} alt="" />
+                    ))}
+                  </span>
+                ) : (
+                  <Image
+                    src={testimonial.ratingImage || "/cards/testimonial-rating.svg"}
+                    width={testimonial.rating === 5 ? 78 : 82}
+                    height={testimonial.rating === 5 ? 13 : 14}
+                    alt={`Rated ${testimonial.rating} out of 5 stars`}
+                  />
+                )}
+              </div>
+            </Card>
           ))}
         </div>
 

@@ -241,7 +241,7 @@ export default function InputField({
                 d="M2 0h24a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z"
                 fill="var(--color-india-saffron)"
               />
-              <rect y="6" width="28" height="6" fill="var(--color-white)" />
+              <rect y="6" width="28" height="6" fill="#ffffff" />
               <path
                 d="M0 12h28v4a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-4Z"
                 fill="var(--color-india-green)"

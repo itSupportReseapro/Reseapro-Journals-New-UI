@@ -1,11 +1,14 @@
 import Image from "next/image";
-import { Card, ResearchRoleCard } from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 
 const researchRoles = [
-  { role: "author", href: "/services#authors" },
-  { role: "reviewer", href: "/services#reviewers" },
-  { role: "editor", href: "/services#editors" },
+  { role: "author", title: "For Authors", description: "Publish with us in peer-reviewed open-access journals with a DOI and global visibility.", icon: "/cards/role-author-solid.svg", href: "/services#authors" },
+  { role: "reviewer", title: "For Reviewer", description: "Join our academic network and support trusted research.", icon: "/cards/role-reviewer-solid.svg", href: "/services#reviewers" },
+  { role: "editor", title: "For Editor", description: "Guide global research by shaping ethical peer review standards.", icon: "/cards/role-editor-solid.svg", href: "/services#editors" },
 ];
+
+const roleToneClass = { author: "ui-card-authorSolid", reviewer: "ui-card-reviewerSolid", editor: "ui-card-editorSolid" };
 
 const subjectAreas = [
   {
@@ -65,17 +68,24 @@ export default function OpenKnowledgeInvitation() {
             </p>
           </div>
         <div className="open-knowledge-grid">
-          {researchRoles.map(({ role, href }) => (
-            <ResearchRoleCard
-              key={role}
-              role={role}
-              tone="solid"
-              titleAs="h3"
-              actionLabel="Know More"
-              href={href}
-              actionIconSrc="/header/arrow-up-right.svg"
-              className="open-knowledge-card"
-            />
+          {researchRoles.map(({ role, title, description, icon, href }) => (
+            <Card key={role} variant="none" className={`ui-card-researchRoleCard ${roleToneClass[role]} open-knowledge-card`}>
+              <span className="ui-card-researchRoleIconBadge">
+                <Image src={icon} width={24} height={24} alt="" />
+              </span>
+              <h3 className="ui-card-researchRoleTitle">{title}</h3>
+              <p className="ui-card-researchRoleDescription">{description}</p>
+              <Button
+                className="ui-card-researchRoleAction"
+                variant="text"
+                size="sm"
+                href={href}
+                arrowAnimation
+                endIcon={<Image src="/header/arrow-up-right.svg" width={14} height={14} alt="" />}
+              >
+                Know More
+              </Button>
+            </Card>
           ))}
         </div>
         </div>

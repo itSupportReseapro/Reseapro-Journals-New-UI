@@ -3,7 +3,7 @@
 import Image from "next/image";
 import InputField from "@/components/InputField";
 import Button, { SubmitManuscriptButton } from "@/components/ui/Button";
-import { FormCard } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 
 const subjectOptions = [
   { value: "", label: "Select", disabled: true },
@@ -52,11 +52,12 @@ export default function JournalHero() {
           </Button>
         </div>
 
-        <FormCard
-          className="journal-hero-formCard"
-          title="Get your paper publish today!"
-          description="Please fill out the form below and our team will get back to you shortly."
-        >
+        <Card as="section" variant="none" className="ui-card-formCard journal-hero-formCard">
+          <header className="ui-card-formCardHeader">
+            <h2>Get your paper publish today!</h2>
+            <p>Please fill out the form below and our team will get back to you shortly.</p>
+          </header>
+          <div className="ui-card-formCardContent">
           <form
             className="journal-hero-form"
             onSubmit={(event) => event.preventDefault()}
@@ -121,7 +122,8 @@ export default function JournalHero() {
               Submit
             </SubmitManuscriptButton>
           </form>
-        </FormCard>
+          </div>
+        </Card>
       </div>
     </section>
   );
