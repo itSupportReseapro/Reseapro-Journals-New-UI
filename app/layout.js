@@ -1,23 +1,24 @@
-import { Cardo, Hind, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const cardo = Cardo({
+const cardo = localFont({
+  src: [
+    { path: "./fonts/Cardo-Regular-latin.woff2", weight: "400" },
+    { path: "./fonts/Cardo-Bold-latin.woff2", weight: "700" },
+  ],
   variable: "--font-cardo",
-  subsets: ["latin"],
-  weight: ["400", "700"],
   display: "swap",
 });
 
-const hind = Hind({
+const hind = localFont({
+  src: [
+    { path: "./fonts/Hind-Regular-latin.woff2", weight: "400" },
+    { path: "./fonts/Hind-Medium-latin.woff2", weight: "500" },
+    { path: "./fonts/Hind-Semibold-latin.woff2", weight: "600" },
+    { path: "./fonts/Hind-Bold-latin.woff2", weight: "700" },
+  ],
   variable: "--font-hind",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata = {
@@ -27,7 +28,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cardo.variable} ${hind.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${cardo.variable} ${hind.variable}`}>
       <body>{children}</body>
     </html>
   );

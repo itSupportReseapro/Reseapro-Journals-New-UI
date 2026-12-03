@@ -1,4 +1,7 @@
+import searchIcon from "../public/header/search.svg";
+
 export default function SearchField({ className = "", ...inputProps }) {
+  const mask = `url("${searchIcon.src}") center / contain no-repeat`;
   const fieldClassName = ["search-field", className]
     .filter(Boolean)
     .join(" ");
@@ -15,10 +18,11 @@ export default function SearchField({ className = "", ...inputProps }) {
         type="submit"
         aria-label="Search"
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5" />
-          <path d="m13 13 4 4" />
-        </svg>
+        <span
+          className="search-icon search-field__icon"
+          style={{ WebkitMask: mask, mask }}
+          aria-hidden="true"
+        />
       </button>
     </div>
   );

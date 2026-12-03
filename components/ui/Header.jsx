@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "./Button";
+import searchIcon from "../../public/header/search.svg";
 
 const defaultItems = [
-  { label: "About Us", href: "/about" },
+  { label: "About", href: "/about" },
   {
     label: "Services",
     href: "/services",
@@ -15,7 +16,6 @@ const defaultItems = [
       { label: "For Reviewers", href: "/services#reviewers" },
     ],
   },
-  { label: "Publication Ethics", href: "/publication-ethics" },
   {
     label: "Journals",
     href: "/journals",
@@ -24,17 +24,16 @@ const defaultItems = [
       { label: "Find a Journal", href: "/search" },
     ],
   },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Blogs", href: "/blog" },
 ];
 
 function BrandLogo({ mobile = false, href = "/" }) {
   const asset = (name) => `/header/${mobile ? `mobile-${name}` : name}`;
   return (
-    <a className={mobile ? "editorial-header-mobileBrand" : "editorial-header-brand"} href={href} aria-label="Reseapro Journals home">
-      <Image className={"editorial-header-logoTop"} src={asset("logo-word-top.svg")} width={mobile ? 101 : 123} height={mobile ? 14 : 16} alt="" priority />
-      <Image className={"editorial-header-logoBottom"} src={asset("logo-word-bottom.svg")} width={mobile ? 138 : 167} height={mobile ? 18 : 22} alt="" priority />
-      <Image className={"editorial-header-logoMark"} src={asset("logo-mark.svg")} width={mobile ? 22 : 27} height={mobile ? 32 : 39} alt="" priority />
+    <a className={mobile ? "navbar-mobileBrand" : "navbar-brand"} href={href} aria-label="Reseapro Journals home">
+      <Image className={"navbar-logoTop"} src={asset("logo-word-top.svg")} width={mobile ? 101 : 123} height={mobile ? 14 : 16} alt="" priority />
+      <Image className={"navbar-logoBottom"} src={asset("logo-word-bottom.svg")} width={mobile ? 138 : 167} height={mobile ? 18 : 22} alt="" priority />
+      <Image className={"navbar-logoMark"} src={asset("logo-mark.svg")} width={mobile ? 22 : 27} height={mobile ? 32 : 39} alt="" priority />
     </a>
   );
 }
@@ -44,20 +43,23 @@ function ArrowIcon({ mobile = false }) {
 }
 
 function SearchIcon() {
+  const mask = `url("${searchIcon.src}") center / contain no-repeat`;
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="m17.5 17.5-3.6166-3.6166M15.8333 9.1667a6.6666 6.6666 0 1 1-13.3333 0 6.6666 6.6666 0 0 1 13.3333 0Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <span
+      className="search-icon navbar-searchIcon"
+      style={{ WebkitMask: mask, mask }}
+      aria-hidden="true"
+    />
   );
 }
 
 function AccountActions({ mobile = false, loginHref, submitHref, labels }) {
   return (
-    <div className={mobile ? "editorial-header-mobileActions" : "editorial-header-actions"}>
+    <div className={mobile ? "navbar-mobileActions" : "navbar-actions"}>
       <Button
         variant="outline"
         size="md"
-        className={mobile ? "editorial-header-mobileLogin" : "editorial-header-login"}
+        className={mobile ? "navbar-mobileLogin" : "navbar-login"}
         href={loginHref}
         startIcon={<Image src={mobile ? "/header/mobile-user.svg" : "/header/login-user.svg"} width={20} height={20} alt="" />}
       >
@@ -66,7 +68,7 @@ function AccountActions({ mobile = false, loginHref, submitHref, labels }) {
       <Button
         variant="primary"
         size="manuscript"
-        className={mobile ? "editorial-header-mobileSubmit" : "editorial-header-submit"}
+        className={mobile ? "navbar-mobileSubmit" : "navbar-submit"}
         href={submitHref}
         arrowAnimation
         endIcon={<ArrowIcon mobile={mobile} />}
@@ -84,30 +86,30 @@ function NavItems({ items, mobile, openMenu, setOpenMenu, activeHref }) {
     const isActive = activeHref === item.href;
     const menuId = `header-menu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     return (
-      <div className={`${"editorial-header-navItem"} ${mobile ? "editorial-header-mobileNavItem" : ""}`} key={item.label}>
+      <div className={`${"navbar-navItem"} ${mobile ? "navbar-mobileNavItem" : ""}`} key={item.label}>
         <Button
           variant="text"
           size="sm"
-          className={`${"editorial-header-navLink"} ${isOpen || isActive ? "editorial-header-navLinkActive" : ""}`}
+          className={`${"navbar-navLink"} ${isOpen || isActive ? "navbar-navLinkActive" : ""}`}
           aria-current={isActive ? "page" : undefined}
           href={hasMenu ? undefined : item.href}
           aria-expanded={hasMenu ? isOpen : undefined}
           aria-controls={hasMenu ? menuId : undefined}
           onClick={hasMenu ? () => setOpenMenu(isOpen ? null : item.label) : undefined}
           arrowAnimation={false}
-          endIcon={item.menu ? <Image className={`${"editorial-header-chevron"} ${isOpen ? "editorial-header-chevronOpen" : ""}`} src={mobile ? "/header/mobile-chevron.svg" : "/header/chevron-down.svg"} width={mobile ? 20 : 14} height={mobile ? 20 : 14} alt="" /> : undefined}
+          endIcon={item.menu ? <Image className={`${"navbar-chevron"} ${isOpen ? "navbar-chevronOpen" : ""}`} src={mobile ? "/header/mobile-chevron.svg" : "/header/chevron-down.svg"} width={mobile ? 20 : 14} height={mobile ? 20 : 14} alt="" /> : undefined}
         >
           {item.label}
         </Button>
         {hasMenu && (
           <div
-            className={`${"editorial-header-dropdown"} ${isOpen ? "editorial-header-dropdownOpen" : ""} ${mobile ? "editorial-header-mobileDropdown" : ""}`}
+            className={`${"navbar-dropdown"} ${isOpen ? "navbar-dropdownOpen" : ""} ${mobile ? "navbar-mobileDropdown" : ""}`}
             id={menuId}
             aria-hidden={!isOpen}
             inert={!isOpen}
           >
             {item.menu.map((entry) => (
-              <Button key={entry.label} variant="text" size="sm" className={"editorial-header-dropdownLink"} href={entry.href}>
+              <Button key={entry.label} variant="text" size="sm" className={"navbar-dropdownLink"} href={entry.href}>
                 {entry.label}
               </Button>
             ))}
@@ -118,7 +120,7 @@ function NavItems({ items, mobile, openMenu, setOpenMenu, activeHref }) {
   });
 }
 
-/** Responsive editorial header. Supply menu entries when dropdown links are needed. */
+/** Responsive navbar. Supply menu entries when dropdown links are needed. */
 export function Header({
   variant = "Default",
   items = defaultItems,
@@ -128,7 +130,7 @@ export function Header({
   searchQuery = "",
   activeHref,
   logoHref = "/",
-  labels = { login: "Log-in/Sign-in", submit: "Submit Manuscript" },
+  labels = { login: "Login / Register", submit: "Submit Manuscript" },
   className = "",
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -137,22 +139,27 @@ export function Header({
   const [searchOpen, setSearchOpen] = useState(isSearchVariant);
   const headerRef = useRef(null);
 
-  const openSearch = () => setSearchOpen(true);
+  const openSearch = () => {
+    setOpenMenu(null);
+    setSearchOpen(true);
+  };
   const closeSearch = () => setSearchOpen(false);
 
   useEffect(() => {
-    if (!openMenu && !mobileOpen) return undefined;
+    if (!openMenu && !mobileOpen && !searchOpen) return undefined;
 
     const closeOnOutsideClick = (event) => {
       if (!headerRef.current?.contains(event.target)) {
         setOpenMenu(null);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
     const closeOnEscape = (event) => {
       if (event.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
 
@@ -162,26 +169,33 @@ export function Header({
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [mobileOpen, openMenu]);
+  }, [mobileOpen, openMenu, searchOpen]);
 
   return (
-    <header ref={headerRef} className={`${"editorial-header-header"} ${className}`.trim()}>
-      <div className={"editorial-header-masthead"}>
-        <div className={"editorial-header-brandGroup"}>
+    <header ref={headerRef} className={`${"navbar-header"} ${className}`.trim()}>
+      <div className={"navbar-masthead"}>
+        <div className={"navbar-brandGroup"}>
           <BrandLogo href={logoHref} />
-          <span className={"editorial-header-identityDivider"} aria-hidden="true" />
-          <p className={"editorial-header-promise"}>Knowledge, without boundaries.</p>
         </div>
+        <nav className={"navbar-desktopNav"} aria-label="Main navigation">
+          <div className={"navbar-navLinks"}>
+            <NavItems items={items} mobile={false} openMenu={openMenu} setOpenMenu={setOpenMenu} activeHref={activeHref} />
+          </div>
+          <span className={"navbar-searchDivider"} aria-hidden="true" />
+          <Button variant="text" size="sm" className={"navbar-searchLink"} aria-expanded={searchOpen} aria-controls="navbar-search-panel" onClick={openSearch} endIcon={<SearchIcon />}>
+            Search
+          </Button>
+        </nav>
         <AccountActions loginHref={loginHref} submitHref={submitHref} labels={labels} />
-        <div className={"editorial-header-mobileTop"}>
+        <div className={"navbar-mobileTop"}>
           <BrandLogo mobile href={logoHref} />
-          <div className={"editorial-header-mobileTopActions"}>
+          <div className={"navbar-mobileTopActions"}>
             {searchOpen ? (
               <Button
                 variant="ghost"
                 size="md"
                 iconOnly
-                className={"editorial-header-mobileCloseSearch"}
+                className={"navbar-mobileCloseSearch"}
                 aria-label="Close search"
                 onClick={closeSearch}
                 icon={<Image src="/header/search-close.svg" width={20} height={20} alt="" />}
@@ -192,9 +206,10 @@ export function Header({
                   variant="ghost"
                   size="md"
                   iconOnly
-                  className={"editorial-header-mobileSearchToggle"}
+                  className={"navbar-mobileSearchToggle"}
                   aria-label="Open search"
                   aria-expanded={searchOpen}
+                  aria-controls="navbar-search-panel"
                   onClick={openSearch}
                   icon={<SearchIcon />}
                 />
@@ -202,11 +217,11 @@ export function Header({
                   variant="ghost"
                   size="md"
                   iconOnly
-                  className={"editorial-header-menuToggle"}
+                  className={"navbar-menuToggle"}
                   aria-label="Navigation menu"
                   aria-expanded={mobileOpen}
                   onClick={() => setMobileOpen((open) => !open)}
-                  icon={<span className={"editorial-header-menuDots"} aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</span>}
+                  icon={<Image src="/header/sidemenu.svg" width={29} height={15} alt="" />}
                 />
               </>
             )}
@@ -214,41 +229,31 @@ export function Header({
         </div>
       </div>
 
-      <div className={`${"editorial-header-navStage"} ${searchOpen ? "editorial-header-navStageSearchOpen" : ""} ${isSearchVariant ? "editorial-header-navStageVariant" : ""}`}>
-      <nav className={"editorial-header-desktopNav"} aria-label="Main navigation" aria-hidden={searchOpen} inert={searchOpen}>
-            <div className={"editorial-header-navLinks"}>
-              <NavItems items={items} mobile={false} openMenu={openMenu} setOpenMenu={setOpenMenu} activeHref={activeHref} />
-            </div>
-            <span className={"editorial-header-searchDivider"} aria-hidden="true" />
-            <Button variant="text" size="sm" className={"editorial-header-searchLink"} onClick={openSearch} startIcon={<SearchIcon />}>
-              Search
-            </Button>
-      </nav>
-
-      <section className={"editorial-header-searchPanel"} aria-label="Journal search" aria-hidden={!searchOpen} inert={!searchOpen}>
-          <form className={"editorial-header-searchControls"} action={searchHref} method="get" role="search">
-            <div className={"editorial-header-searchField"}>
+      <div className={`${"navbar-navStage"} ${searchOpen ? "navbar-navStageSearchOpen" : ""} ${isSearchVariant ? "navbar-navStageVariant" : ""}`}>
+        <section id="navbar-search-panel" className={"navbar-searchPanel"} aria-label="Journal search" aria-hidden={!searchOpen} inert={!searchOpen}>
+          <form className={"navbar-searchControls"} action={searchHref} method="get" role="search">
+            <div className={"navbar-searchField"}>
               <input key={searchQuery} name="q" defaultValue={searchQuery} placeholder="Search here..." aria-label="Search journals" />
             </div>
             <Button type="submit" variant="primary" size="md" iconOnly icon={<Image src="/header/variant2-search.svg" width={20} height={20} alt="" />} aria-label="Search" />
-            <Button type="submit" name="mode" value="advanced" variant="outline" size="sm" className={"editorial-header-advanceSearch"} startIcon={<Image src="/header/variant2-advance-search.svg" width={20} height={20} alt="" />}>
+            <Button type="submit" name="mode" value="advanced" variant="outline" size="sm" className={"navbar-advanceSearch"} startIcon={<Image src="/header/variant2-advance-search.svg" width={20} height={20} alt="" />}>
               Advance Search
             </Button>
           </form>
-          <Button variant="ghost" size="md" iconOnly className={"editorial-header-closeSearch"} aria-label="Close search" onClick={closeSearch} icon={<Image src="/header/search-close.svg" width={16} height={16} alt="" />} />
-      </section>
+          <Button variant="ghost" size="md" iconOnly className={"navbar-closeSearch"} aria-label="Close search" onClick={closeSearch} icon={<Image src="/header/search-close.svg" width={16} height={16} alt="" />} />
+        </section>
       </div>
 
       {mobileOpen && (
-        <div className={"editorial-header-mobileMenu"}>
-          <div className={"editorial-header-mobileMenuHeading"}>
+        <div className={"navbar-mobileMenu"}>
+          <div className={"navbar-mobileMenuHeading"}>
             <h2>Menu</h2>
-            <Button variant="ghost" size="sm" iconOnly icon={<Image src="/header/mobile-close.svg" width={24} height={24} alt="" />} className={"editorial-header-closeMenu"} aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />
+            <Button variant="ghost" size="sm" iconOnly icon={<Image src="/header/mobile-close.svg" width={24} height={24} alt="" />} className={"navbar-closeMenu"} aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />
           </div>
-          <p className={"editorial-header-mobilePromise"}>Knowledge, without boundaries.</p>
-          <nav className={"editorial-header-mobileNav"} aria-label="Mobile navigation">
+          <p className={"navbar-mobilePromise"}>Knowledge, without boundaries.</p>
+          <nav className={"navbar-mobileNav"} aria-label="Mobile navigation">
             <NavItems items={items} mobile openMenu={openMenu} setOpenMenu={setOpenMenu} activeHref={activeHref} />
-            <Button variant="text" size="sm" className={"editorial-header-mobileSearchLink"} onClick={() => { openSearch(); setMobileOpen(false); }} arrowAnimation={false} endIcon={<SearchIcon />}>
+            <Button variant="text" size="sm" className={"navbar-mobileSearchLink"} aria-expanded={searchOpen} aria-controls="navbar-search-panel" onClick={() => { openSearch(); setMobileOpen(false); }} arrowAnimation={false} endIcon={<SearchIcon />}>
               Search
             </Button>
           </nav>

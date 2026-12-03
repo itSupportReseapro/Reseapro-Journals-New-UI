@@ -6,10 +6,11 @@ Use this guide before adding a new UI component or asset. Prefer the components 
 
 - Global styles and design tokens live in [`app/globals.css`](app/globals.css).
 - Use existing `--color-*`, `--font-*`, `--button-*`, and `--input-field-*` variables rather than adding one-off colors or dimensions.
-- Component styles also live in `globals.css`. Their classes use prefixes to avoid collisions: `editorial-header-`, `ui-card-`, `home-page-`, `cards-preview-`, `search-page-`, `journal-finder-`, and `submit-manuscript-`.
+- Reuse the root-level `--navbar-*` responsive height and padding variables for navbar layouts instead of repeating device-specific values.
+- Component styles also live in `globals.css`. Their classes use prefixes to avoid collisions: `navbar-`, `ui-card-`, `home-page-`, `cards-preview-`, `search-page-`, `journal-finder-`, and `submit-manuscript-`.
 - The homepage also uses `open-knowledge-` for the research role section and `knowledge-commons-` for the research integrity benefits section.
 - Add new component styles to `globals.css` and use a component-specific prefix.
-- `app/layout.js` loads the global stylesheet and the shared Cardo, Hind, and Geist Mono fonts.
+- `app/layout.js` loads local Cardo Regular/Bold and Hind Regular/Medium/Semibold/Bold WOFF2 fonts from `app/fonts/` with `next/font/local`; their SIL Open Font License files are stored beside the fonts.
 
 ## Reusable components
 
@@ -50,7 +51,7 @@ import { SubmitManuscriptButton } from "@/components/ui/Button";
 
 Its `state` values are `default`, `blue`, `outline`, and `disabled`.
 
-### Editorial header
+### Navbar
 
 Import `Header` (or its alias `EditorialHeader`) from `components/ui/Header.jsx`:
 
@@ -61,7 +62,7 @@ import Header from "@/components/ui/Header";
 <Header variant="Variant2" searchQuery="robotics" />
 ```
 
-The default variant shows navigation. The Search link opens the inline search row. `variant="Variant2"` opens the search row immediately and submits to the search page.
+The desktop navbar places the brand, navigation, and account actions on one row. The Search link opens an inline search row below it. On tablet and mobile, the header keeps its compact menu layout. `variant="Variant2"` opens the search row immediately and submits to the search page.
 
 Useful props:
 
@@ -167,7 +168,15 @@ import SearchField from "@/components/SearchField";
 </form>
 ```
 
-`InputField` supports `text` (default), `select`, `date`, `phone`, `textarea`, and `file` variants. It accepts standard input props plus `options` or `children` for a select, and `countryOptions`, `countryValue`, `defaultCountryValue`, and `onCountryChange` for a phone field. The file variant accepts `fileName` to display a selected file and uses the shared upload icon. `SearchField` accepts standard search-input props and renders a submit button, so place it inside a form.
+`InputField` supports `text` (default), `select`, `date`, `phone`, `textarea`, and `file` variants. It accepts standard input props plus `options` or `children` for a select, and `countryOptions`, `countryValue`, `defaultCountryValue`, and `onCountryChange` for a phone field. Use native `disabled` and `readOnly` props for those states; hover and focus styles are automatic. For text, select, date, phone, and textarea fields, set `status="error"`, `"success"`, or `"loading"` for validation/loading styles and indicators, with optional `statusMessage` helper text. Error and loading statuses set `aria-invalid` and `aria-busy` respectively, and status text is linked with `aria-describedby`. The file variant retains its upload-specific UI.
+
+```jsx
+<InputField name="email" type="email" status="error" statusMessage="Enter a valid email address." />
+<InputField name="email" type="email" status="success" statusMessage="Email address verified." />
+<InputField name="email" type="email" status="loading" statusMessage="Checking email..." readOnly />
+```
+
+The file variant accepts `fileName` to display a selected file and uses the shared upload icon. `SearchField` accepts standard search-input props and renders a submit button, so place it inside a form.
 
 `InputField` is the reusable field component. Use the needed variant directly in each page or form; `SearchField` is a separate search control.
 
