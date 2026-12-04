@@ -27,12 +27,10 @@ export default function AllJournalsPage({
 }) {
   const [query, setQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
-  const [offset, setOffset] = useState(initialQuery.offset ?? 0);
-  const pageSize = initialQuery.limit ?? 12;
   const journalQuery: JournalListQuery = {
     ...initialQuery,
     q: query.trim() || undefined,
-    offset,
+    offset: initialQuery.offset ?? 0,
   };
   const page = useJournals(journalQuery, initialPage, initialError, initialRetryAfter);
 
@@ -51,7 +49,6 @@ export default function AllJournalsPage({
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setOffset(0);
   }
 
   return (
@@ -73,7 +70,6 @@ export default function AllJournalsPage({
                     name="q"
                     onChange={(event) => {
                       setQuery(event.target.value);
-                      setOffset(0);
                     }}
                     placeholder="Search by journal name, subject, or keyword..."
                     value={query}
@@ -102,7 +98,6 @@ export default function AllJournalsPage({
                   key={letter}
                   onClick={() => {
                     setActiveLetter(letter);
-                    setOffset(0);
                   }}
                   type="button"
                 >
@@ -151,23 +146,6 @@ export default function AllJournalsPage({
           )}
 
           {page.loading && page.data.length > 0 ? <p className={styles.loadingStatus} role="status">Updating journal results...</p> : null}
-          <nav className={styles.pagination} aria-label="Journal pages">
-            <span>Showing {page.pagination.total === 0 ? 0 : page.pagination.offset + 1}–{Math.min(page.pagination.offset + page.data.length, page.pagination.total)} of {page.pagination.total}</span>
-            <div>
-              <PrimaryButton
-                disabled={offset <= 0 || page.loading}
-                onClick={() => setOffset((current) => Math.max(0, current - pageSize))}
-                size="md"
-                type="button"
-              >Previous</PrimaryButton>
-              <PrimaryButton
-                disabled={offset + pageSize >= page.pagination.total || page.loading}
-                onClick={() => setOffset((current) => current + pageSize)}
-                size="md"
-                type="button"
-              >Next</PrimaryButton>
-            </div>
-          </nav>
         </div>
       </main>
 

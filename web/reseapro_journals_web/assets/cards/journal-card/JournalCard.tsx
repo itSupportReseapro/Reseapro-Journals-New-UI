@@ -1,8 +1,9 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/assets/cards";
 import IssueIcon from "@/assets/icons/journal-icon/issue-gray.svg";
 import OpenAccessIcon from "@/assets/icons/journal-icon/Open-Accses.svg";
+import ArrowUpRightIcon from "@/assets/icons/button-icon/arrow-1.svg";
 import VolumeIcon from "@/assets/icons/journal-icon/volume-gray.svg";
 import type { JournalCoverTheme } from "@/lib/journals/types";
 import styles from "./journal-card.module.css";
@@ -18,26 +19,9 @@ export type JournalCardProps = {
   issue: string;
 };
 
-const coverLabels = {
-  agriculture: "Agriculture and Livestock Farming",
-  robotics: "Artificial Intelligence and Robotics",
-  biochemistry: "Biochemical Sciences",
-  bioinformatics: "Bioinformatics and Computational Biology",
-  general: "Research Journal",
-};
-
-const coverMarks = {
-  agriculture: "AG",
-  robotics: "AI",
-  biochemistry: "BIO",
-  bioinformatics: "DNA",
-  general: "RJ",
-};
-
 export default function JournalCard({
   id,
   title,
-  coverTheme,
   coverImage,
   subject,
   access,
@@ -54,12 +38,8 @@ export default function JournalCard({
       radius="md"
       variant="elevated"
     >
-      <div
-        aria-label={`${title} journal cover`}
-        className={`${styles.cover} ${styles[coverTheme]} ${coverImage ? styles.coverWithImage : ""}`}
-        role="img"
-      >
-        {coverImage ? (
+      <div aria-hidden={!coverImage} className={styles.cover}>
+        {coverImage && (
           <Image
             alt=""
             className={styles.coverImage}
@@ -68,18 +48,6 @@ export default function JournalCard({
             src={coverImage}
             unoptimized
           />
-        ) : (
-          <>
-            <div className={styles.coverTopline}>
-              <span className={styles.coverBrand}>RESEAPRO<br />JOURNALS</span>
-              <span aria-hidden="true" className={styles.coverSeal}>
-                {coverMarks[coverTheme]}
-              </span>
-            </div>
-            <span className={styles.coverTitle}>{coverLabels[coverTheme]}</span>
-            <span className={styles.coverUrl}>www.reseaprojournals.com</span>
-            <span aria-hidden="true" className={styles.artwork} />
-          </>
         )}
       </div>
 
@@ -111,7 +79,8 @@ export default function JournalCard({
           </span>
         </div>
         <span className={styles.viewJournal}>
-          View Journal <span aria-hidden="true">↗</span>
+          <span>View Journal</span>
+          <Image src={ArrowUpRightIcon} width={20} height={20} alt="" aria-hidden="true" />
         </span>
       </div>
     </Card>

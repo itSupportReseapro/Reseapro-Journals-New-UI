@@ -12,22 +12,21 @@ export const metadata = {
 const initialQuery: JournalListQuery = {
   sort: "name",
   order: "asc",
-  limit: 12,
+  limit: 100,
   offset: 0,
 };
 
 export default async function JournalsPage() {
   let initialPage: JournalPage<JournalSummary> = {
     data: [],
-    pagination: { total: 0, limit: initialQuery.limit ?? 12, offset: 0 },
+    pagination: { total: 0, limit: initialQuery.limit ?? 100, offset: 0 },
     source: isJournalApiConfigured() ? "api" : "sample",
   };
   let loadError: string | undefined;
   let initialRetryAfter: string | undefined;
 
   try {
-    const firstPageQuery = isJournalApiConfigured() ? initialQuery : { ...initialQuery, limit: 100 };
-    initialPage = await getJournalListing(firstPageQuery);
+    initialPage = await getJournalListing(initialQuery);
   } catch (error) {
     const requestId = error instanceof JournalApiError ? error.requestId : undefined;
     const message = error instanceof Error ? error.message : "The journal list is temporarily unavailable.";
