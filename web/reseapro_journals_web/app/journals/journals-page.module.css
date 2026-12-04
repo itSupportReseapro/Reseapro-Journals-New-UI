@@ -1,18 +1,48 @@
 .page {
   flex: 1 0 auto;
   min-height: 0;
-  padding: 64px 24px 120px;
-  background: #fafafd;
+  padding: 32px 24px 40px;
+  background: #f0efeb;
   color: #4d4d4d;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-hind);
 }
 
 .container {
+  width: min(1140px, 100%);
+  margin-inline: auto;
+}
+
+.footerInner {
   width: min(1280px, 100%);
   margin-inline: auto;
 }
 
-.intro h1 {
+.searchSection h1 {
+  display: none;
+}
+
+.searchSection {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 70px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+.searchSection::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 70px;
+  background: #b8b8b8;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.searchSection h1 {
   color: #0669ca;
   font-size: 30px;
   font-weight: 600;
@@ -21,17 +51,19 @@
 
 .searchForm {
   display: flex;
-  width: min(746px, 100%);
+  width: 100%;
   flex-direction: column;
-  margin-top: 34px;
+  margin-top: 0;
 }
 
 .searchLabel {
-  margin-bottom: 16px;
-  color: #4b4b4b;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 18px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-hind);
+  font-size: var(--label-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
 }
 
 .searchControls {
@@ -50,19 +82,15 @@
   width: 100%;
 }
 
-.searchInput .searchControl {
-  height: 48px;
-  min-height: 48px;
-  padding-right: 44px;
-  border-color: #d3dceb;
-  border-radius: 5px;
-}
-
 .searchIcon {
   position: absolute;
-  top: 14px;
-  right: 13px;
+  top: 10px;
+  right: 12px;
   pointer-events: none;
+}
+
+.searchControls .findButton {
+  display: none;
 }
 
 .searchControls .findButton {
@@ -73,24 +101,18 @@
 }
 
 .searchHint {
-  margin-top: 14px;
+  display: none;
   color: #555;
   font-size: 14px;
   line-height: 20px;
 }
 
-.loadingState {
-  margin-top: 12px;
-  color: #626262;
-  font-size: 13px;
-}
-
 .alphabet {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(16, max-content);
   align-items: center;
-  gap: 22px;
-  margin-top: 30px;
+  gap: 20px;
+  margin-top: 0;
 }
 
 .letterButton {
@@ -98,9 +120,14 @@
   min-width: 13px;
   padding: 0 0 4px;
   border: 0;
-  color: #4e4e4e;
+  color: var(--letter-color);
   background: transparent;
-  font: 400 16px/20px Arial, Helvetica, sans-serif;
+  font-family: var(--letter-font-family);
+  font-size: var(--letter-font-size);
+  font-style: normal;
+  font-weight: var(--letter-font-weight);
+  line-height: var(--letter-line-height);
+  letter-spacing: 0;
   cursor: pointer;
 }
 
@@ -126,27 +153,33 @@
 
 .journalGrid {
   display: grid;
-  grid-template-columns: repeat(4, 287px);
-  justify-content: space-between;
-  row-gap: 60px;
-  margin-top: 82px;
+  width: min(1140px, 100%);
+  min-height: 1264px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+  justify-items: center;
+  gap: 32px;
+  margin-top: 0;
 }
 
-.journalLink {
-  display: block;
-  border-radius: 8px;
-  color: inherit;
-  text-decoration: none;
+.journalGroup {
+  width: 100%;
 }
 
-.journalLink:hover > article {
-  box-shadow: 0 8px 24px rgb(18 42 69 / 10%);
-  transform: translateY(-2px);
+.letterHeading {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding-bottom: 3px;
+  color: #0669ca;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  border-bottom: 1px solid #0669ca;
 }
 
-.journalLink:focus-visible {
-  outline: 2px solid #0875d1;
-  outline-offset: 4px;
+.journalGroupCards {
+  display: grid;
+  gap: 32px;
 }
 
 .emptyState {
@@ -155,50 +188,169 @@
   font-size: 16px;
 }
 
+.apiState {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  color: #5c6672;
+}
+
+.loadingStatus {
+  margin-top: 16px;
+  color: #5c6672;
+  font-size: 14px;
+}
+
 .pagination {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 44px;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
   color: #4d4d4d;
   font-size: 14px;
 }
 
-.pagination button {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid #0466c8;
-  border-radius: 4px;
-  background: #fff;
-  color: #0466c8;
-  cursor: pointer;
+.pagination > div {
+  display: flex;
+  gap: 10px;
 }
 
-.pagination button:disabled {
-  border-color: #c9c9c9;
-  color: #9a9a9a;
-  cursor: not-allowed;
+.footer {
+  padding: 54px 24px 26px;
+  background: #0868c7;
+  color: #fff;
+  font-family: var(--font-hind);
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  padding-bottom: 28px;
+  border-bottom: 1px dashed rgb(255 255 255 / 70%);
+}
+
+.footerBrandBlock {
+  max-width: 590px;
+}
+
+.footerLogo {
+  margin-bottom: 17px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: 1.5px;
+}
+
+.footerLogo span {
+  font-family: var(--font-cardo);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.footerBrandBlock > p:last-child {
+  max-width: 590px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.subscribe h2 {
+  margin-bottom: 14px;
+  font: 600 25px/1.3 var(--font-cardo);
+}
+
+.subscribeForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.subscribeForm > div {
+  flex: 1;
+}
+
+.subscribeForm .subscribeButton {
+  height: 48px;
+  min-height: 48px;
+  border-radius: 4px;
+}
+
+.footerLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
+  gap: 42px;
+  padding: 26px 0 36px;
+}
+
+.footerLinks > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footerLinks h3 {
+  margin-bottom: 4px;
+  font: 600 17px/1.3 var(--font-cardo);
+}
+
+.footerLinks a,
+.footerLinks p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 21px;
+  border-top: 1px dashed rgb(255 255 255 / 70%);
+  font-size: 12px;
 }
 
 @media (max-width: 1280px) {
   .journalGrid {
-    grid-template-columns: repeat(3, 287px);
-    justify-content: space-around;
-    column-gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
 @media (max-width: 950px) {
   .page {
-    padding-top: 48px;
+    padding-top: 32px;
   }
 
   .journalGrid {
-    grid-template-columns: repeat(2, 287px);
-    justify-content: space-evenly;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
   }
 
+  .searchSection {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .footerTop {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footerLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -206,7 +358,7 @@
     padding: 36px 16px 80px;
   }
 
-  .intro h1 {
+  .searchSection h1 {
     font-size: 26px;
   }
 
@@ -224,10 +376,42 @@
   }
 
   .journalGrid {
-    grid-template-columns: minmax(0, 287px);
-    justify-content: center;
-    row-gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    row-gap: 16px;
     margin-top: 48px;
   }
 
+  .searchSection {
+    display: block;
+  }
+
+  .alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .footer {
+    padding: 40px 18px 22px;
+  }
+
+  .subscribeForm {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .subscribeForm .subscribeButton {
+    align-self: flex-start;
+  }
+
+  .footerLinks {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+  }
 }

@@ -4,7 +4,7 @@
   width: 100%;
   background: #fff;
   color: #444;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-hind);
 }
 
 .mainRow {
@@ -83,7 +83,7 @@
   border: 0;
   color: #454545;
   background: transparent;
-  font: 400 13px/20px Arial, Helvetica, sans-serif;
+  font: 400 13px/20px var(--font-hind);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;

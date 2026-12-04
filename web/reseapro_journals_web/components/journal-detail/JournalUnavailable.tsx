@@ -1,14 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import Card from "@/assets/cards/Card";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import styles from "./journal-detail.module.css";
 
 export default function JournalUnavailable({ retryAfter }: { retryAfter?: string }) {
-  const retrySeconds = retryAfter
-    ? Number.isFinite(Number(retryAfter))
-      ? Math.ceil(Number(retryAfter))
-      : Math.max(0, Math.ceil((Date.parse(retryAfter) - Date.now()) / 1000))
-    : 0;
+  const numericDelay = retryAfter ? Number(retryAfter) : 0;
+  const retrySeconds = Number.isFinite(numericDelay) ? Math.max(0, Math.ceil(numericDelay)) : 0;
 
   return (
     <>

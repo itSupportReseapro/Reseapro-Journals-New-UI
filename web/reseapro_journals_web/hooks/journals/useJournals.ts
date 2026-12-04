@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchPublicJournals, isJournalApiConfigured, JournalApiError } from "@/lib/journals/public-api";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
@@ -60,12 +60,14 @@ export function useJournals(
   initialRetryAfter?: string,
 ) {
   const key = queryKey(query);
+  const stableQuery = useMemo(
+    () => Object.fromEntries(new URLSearchParams(key)) as JournalListQuery,
+    [key],
+  );
   const initialKey = useRef(key);
   const isFirstEffect = useRef(true);
-  const queryRef = useRef(query);
-  queryRef.current = query;
   const [page, setPage] = useState(() =>
-    initialPage.source === "sample" ? filterSamplePage(initialPage, query) : initialPage,
+    initialPage.source === "sample" ? filterSamplePage(initialPage, stableQuery) : initialPage,
   );
   const [error, setError] = useState<string | undefined>(initialError);
   const [loading, setLoading] = useState(false);
@@ -87,16 +89,11 @@ export function useJournals(
   useEffect(() => {
     if (isFirstEffect.current && key === initialKey.current) {
       isFirstEffect.current = false;
-      if (initialPage.source === "sample") setPage(filterSamplePage(initialPage, queryRef.current));
       return;
     }
     isFirstEffect.current = false;
 
     if (!isJournalApiConfigured()) {
-      setPage(filterSamplePage(initialPage, queryRef.current));
-      setError(undefined);
-      setRetryWaitMs(0);
-      setLoading(false);
       return;
     }
 
@@ -105,7 +102,7 @@ export function useJournals(
       setLoading(true);
       setError(undefined);
       try {
-        const response = await fetchPublicJournals(queryRef.current, controller.signal);
+        const response = await fetchPublicJournals(stableQuery, controller.signal);
         setPage({
           data: response.data.map((journal) => ({
             id: journal.slug,
@@ -138,7 +135,18 @@ export function useJournals(
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [initialPage, key, retryCount]);
+  }, [initialPage, key, retryCount, stableQuery]);
 
-  return { ...page, loading, error, retry, retryWaitMs };
+  const apiConfigured = isJournalApiConfigured();
+  const visiblePage = !apiConfigured
+    ? filterSamplePage(initialPage, stableQuery)
+    : page;
+
+  return {
+    ...visiblePage,
+    loading: apiConfigured && loading,
+    error: apiConfigured ? error : undefined,
+    retry,
+    retryWaitMs: apiConfigured ? retryWaitMs : 0,
+  };
 }

@@ -1,22 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
-import JournalCard from "@/assets/cards/journal-card/JournalCard";
-import PrimaryButton from "@/assets/buttons/primary-button";
-import TertiaryButton from "@/assets/buttons/tertiary-button";
-import InputField from "@/assets/textbox/InputField";
-import SearchIcon from "@/assets/icons/journal-icon/search.svg";
+import { useState, type FormEvent } from "react";
+import { JournalCard } from "@/assets/cards";
+import { PrimaryButton } from "@/assets/buttons";
+import { InputField } from "@/assets/textbox";
+import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
-import type { JournalPage, JournalSummary } from "@/lib/journals/types";
-import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import { useJournals } from "@/hooks/journals/useJournals";
-import SiteFooter from "@/components/site-footer/SiteFooter";
+import type { JournalListQuery } from "@/lib/journals/public-api-types";
+import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
 
 const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-const pageSize = 12;
 
 export default function AllJournalsPage({
   initialPage,
@@ -29,37 +25,41 @@ export default function AllJournalsPage({
   initialError?: string;
   initialRetryAfter?: string;
 }) {
-  const [searchInput, setSearchInput] = useState("");
-  const [submittedSearch, setSubmittedSearch] = useState("");
+  const [query, setQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
-  const [offset, setOffset] = useState(0);
-  const query = useMemo<JournalListQuery>(() => ({
-    q: submittedSearch.trim() || undefined,
-    sort: initialQuery.sort ?? "name",
-    order: initialQuery.order ?? "asc",
-    limit: initialQuery.limit ?? pageSize,
+  const [offset, setOffset] = useState(initialQuery.offset ?? 0);
+  const pageSize = initialQuery.limit ?? 12;
+  const journalQuery: JournalListQuery = {
+    ...initialQuery,
+    q: query.trim() || undefined,
     offset,
-  }), [submittedSearch, offset, initialQuery]);
+  };
+  const page = useJournals(journalQuery, initialPage, initialError, initialRetryAfter);
 
-  const journalPage = useJournals(query, initialPage, initialError, initialRetryAfter);
-  const filteredJournals = journalPage.data.filter((journal) =>
-    activeLetter === "All" || journal.title.toUpperCase().startsWith(activeLetter),
+  const filteredJournals = page.data.filter((journal) =>
+    activeLetter === "All" || journal.title.trim().toUpperCase().startsWith(activeLetter),
   );
-  const pageCount = Math.max(1, Math.ceil(journalPage.pagination.total / journalPage.pagination.limit));
-  const currentPage = Math.floor(journalPage.pagination.offset / journalPage.pagination.limit) + 1;
+
+  const journalGroups = Object.entries(
+    filteredJournals.reduce<Record<string, JournalSummary[]>>((groups, journal) => {
+      const letter = journal.title.trim().charAt(0).toUpperCase();
+      if (!letter) return groups;
+      (groups[letter] ??= []).push(journal);
+      return groups;
+    }, {}),
+  ).sort(([firstLetter], [secondLetter]) => firstLetter.localeCompare(secondLetter));
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setOffset(0);
-    setSubmittedSearch(searchInput);
   }
 
   return (
     <>
       <main className={styles.page}>
         <div className={styles.container}>
-          <header className={styles.intro}>
-            <h1>Showing {activeLetter === "All" ? journalPage.pagination.total : filteredJournals.length} Journals</h1>
+          <header className={styles.searchSection}>
+            <h1>Showing {page.pagination.total} Journals</h1>
             <form className={styles.searchForm} onSubmit={handleSearch} role="search">
               <label className={styles.searchLabel} htmlFor="journal-search">Search Journals :</label>
               <div className={styles.searchControls}>
@@ -70,11 +70,13 @@ export default function AllJournalsPage({
                     controlClassName={styles.searchControl}
                     id="journal-search"
                     inputSize="md"
-                    maxLength={100}
                     name="q"
-                    onChange={(event) => setSearchInput(event.target.value)}
-                    placeholder="Search here..."
-                    value={searchInput}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setOffset(0);
+                    }}
+                    placeholder="Search by journal name, subject, or keyword..."
+                    value={query}
                   />
                   <Image alt="" aria-hidden="true" className={styles.searchIcon} height={20} src={SearchIcon} width={20} />
                 </div>
@@ -89,17 +91,19 @@ export default function AllJournalsPage({
                   Find Journal
                 </PrimaryButton>
               </div>
-              <p className={styles.searchHint}>Search by journal name, short name, or journal code...</p>
-
+              <p className={styles.searchHint}>Search by journal name, subject, or keyword...</p>
             </form>
 
-            <nav className={styles.alphabet} aria-label="Filter loaded journals by first letter">
+            <nav className={styles.alphabet} aria-label="Filter journals by first letter">
               {alphabet.map((letter) => (
                 <button
                   aria-pressed={activeLetter === letter}
                   className={`${styles.letterButton} ${activeLetter === letter ? styles.activeLetter : ""}`}
                   key={letter}
-                  onClick={() => setActiveLetter(letter)}
+                  onClick={() => {
+                    setActiveLetter(letter);
+                    setOffset(0);
+                  }}
                   type="button"
                 >
                   {letter}
@@ -108,51 +112,97 @@ export default function AllJournalsPage({
             </nav>
           </header>
 
-          {journalPage.error ? (
-            <div className={styles.emptyState} role="alert">
-              <p>{journalPage.error}</p>
-              <TertiaryButton disabled={journalPage.retryWaitMs > 0} onClick={journalPage.retry}>
-                {journalPage.retryWaitMs > 0 ? `Retry in ${Math.ceil(journalPage.retryWaitMs / 1000)}s` : "Try again"}
-              </TertiaryButton>
+          {page.error ? (
+            <div className={styles.apiState} role="alert">
+              <p>{page.error}</p>
+              {page.retryWaitMs > 0 ? (
+                <p>Please wait {Math.ceil(page.retryWaitMs / 1000)} seconds before retrying.</p>
+              ) : (
+                <PrimaryButton onClick={page.retry} size="md" type="button">Retry</PrimaryButton>
+              )}
             </div>
           ) : filteredJournals.length > 0 ? (
-            <>
-              {journalPage.loading ? <p aria-live="polite" className={styles.loadingState}>Updating journal results…</p> : null}
-              <section aria-label="Journal results" aria-busy={journalPage.loading} className={styles.journalGrid}>
-                {filteredJournals.map((journal) => (
-                  <Link
-                    aria-label={`View ${journal.title}`}
-                    className={styles.journalLink}
-                    href={`/journals/${encodeURIComponent(journal.id)}`}
-                    key={journal.id}
-                  >
-                    <JournalCard
-                      access={journal.access}
-                      coverImage={journal.coverImage}
-                      coverTheme={journal.coverTheme}
-                      issue={journal.issue}
-                      subject={journal.subject}
-                      title={journal.title}
-                      volume={journal.volume}
-                    />
-                  </Link>
-                ))}
-              </section>
-              {pageCount > 1 ? (
-                <nav aria-label="Journal result pages" className={styles.pagination}>
-                  <button disabled={currentPage <= 1} onClick={() => setOffset(Math.max(0, offset - pageSize))} type="button">Previous</button>
-                  <span>Page {currentPage} of {pageCount}</span>
-                  <button disabled={currentPage >= pageCount} onClick={() => setOffset(offset + pageSize)} type="button">Next</button>
-                </nav>
-              ) : null}
-            </>
+            <section aria-label="Journal results" className={styles.journalGrid}>
+              {journalGroups.map(([letter, group]) => (
+                <div className={styles.journalGroup} key={letter}>
+                  <h2 className={styles.letterHeading}>{letter}</h2>
+                  <div className={styles.journalGroupCards}>
+                    {group.map((journal) => (
+                      <JournalCard
+                        id={journal.id}
+                        access={journal.access}
+                        coverImage={journal.coverImage}
+                        coverTheme={journal.coverTheme}
+                        key={journal.id}
+                        issue={journal.issue ?? ""}
+                        subject={journal.subject ?? ""}
+                        title={journal.title}
+                        volume={journal.volume ?? ""}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ) : page.loading ? (
+            <p className={styles.emptyState} role="status">Loading journals...</p>
           ) : (
-            <p className={styles.emptyState}>{journalPage.loading ? "Loading journals…" : "No journals match your search."}</p>
+            <p className={styles.emptyState}>No journals match your search.</p>
           )}
+
+          {page.loading && page.data.length > 0 ? <p className={styles.loadingStatus} role="status">Updating journal results...</p> : null}
+          <nav className={styles.pagination} aria-label="Journal pages">
+            <span>Showing {page.pagination.total === 0 ? 0 : page.pagination.offset + 1}–{Math.min(page.pagination.offset + page.data.length, page.pagination.total)} of {page.pagination.total}</span>
+            <div>
+              <PrimaryButton
+                disabled={offset <= 0 || page.loading}
+                onClick={() => setOffset((current) => Math.max(0, current - pageSize))}
+                size="md"
+                type="button"
+              >Previous</PrimaryButton>
+              <PrimaryButton
+                disabled={offset + pageSize >= page.pagination.total || page.loading}
+                onClick={() => setOffset((current) => current + pageSize)}
+                size="md"
+                type="button"
+              >Next</PrimaryButton>
+            </div>
+          </nav>
         </div>
       </main>
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <div className={styles.footerTop}>
+            <div className={styles.footerBrandBlock}>
+              <p className={styles.footerLogo}>RESEAPRO<br /><span>JOURNALS</span></p>
+              <p>Reseapro Journals supports global researchers by publishing peer-reviewed open-access journals with rigorous and impartial peer-review research, DOI assignment, and wide research sharing across academic disciplines.</p>
+            </div>
+            <div className={styles.subscribe}>
+              <h2>Get the latest information</h2>
+              <div className={styles.subscribeForm}>
+                <InputField aria-label="Your email address" placeholder="Enter your email" inputSize="md" />
+                <PrimaryButton
+                  className={styles.subscribeButton}
+                  leftIcon={null}
+                  rightIcon={<Image src={ArrowIcon} width={16} height={16} alt="" aria-hidden="true" />}
+                  size="md"
+                  style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
+                >
+                  Subscribe Now
+                </PrimaryButton>
+              </div>
+            </div>
+          </div>
+          <div className={styles.footerLinks}>
+            <div><h3>Further Information</h3><a href="#">Peer Review Policy</a><a href="#">Registration</a><a href="#">Contact Reseapro Journal</a></div>
+            <div><h3>Roles and Responsibility</h3><a href="#">For Authors</a><a href="#">For Reviewers</a><a href="#">For Editors</a></div>
+            <div><h3>E-mail</h3><a href="mailto:Support@reseaprojournals.com">Support@reseaprojournals.com</a><h3>Contact</h3><a href="tel:+16469938590">+1 (646) 993-8590</a></div>
+            <div><h3>Follow Us</h3><p>LinkedIn | Facebook | Instagram | X</p><h3>Office Address</h3><p>Unit No - DCB-401, 4th Floor, DLF Cyber City,<br />Chandaka Industrial Estate, Patia,<br />Bhubaneswar - 751024, Odisha, India</p></div>
+          </div>
+          <div className={styles.footerBottom}><span>Copyright 2026 - www.reseaprojournals.com. All rights reserved.</span><span>Privacy Policy | Terms and Conditions</span></div>
+        </div>
+      </footer>
     </>
   );
 }
