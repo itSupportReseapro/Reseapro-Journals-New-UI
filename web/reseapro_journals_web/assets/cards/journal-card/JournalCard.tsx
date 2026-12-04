@@ -1,32 +1,19 @@
+import Card from "@/assets/cards/Card";
 import Image from "next/image";
-import { Card } from "@/assets/cards";
 import IssueIcon from "@/assets/icons/journal-icon/issue.svg";
 import VolumeIcon from "@/assets/icons/journal-icon/volume.svg";
 import type { JournalCoverTheme } from "@/lib/journals/types";
+import JournalCover from "./JournalCover";
 import styles from "./journal-card.module.css";
 
 export type JournalCardProps = {
   title: string;
   coverTheme: JournalCoverTheme;
   coverImage?: string;
-  subject: string;
+  subject?: string;
   access: string;
-  volume: string;
-  issue: string;
-};
-
-const coverLabels = {
-  agriculture: "Agriculture and Livestock Farming",
-  robotics: "Artificial Intelligence and Robotics",
-  biochemistry: "Biochemical Sciences",
-  bioinformatics: "Bioinformatics and Computational Biology",
-};
-
-const coverMarks = {
-  agriculture: "AG",
-  robotics: "AI",
-  biochemistry: "BIO",
-  bioinformatics: "DNA",
+  volume?: string;
+  issue?: string;
 };
 
 export default function JournalCard({
@@ -47,52 +34,31 @@ export default function JournalCard({
       radius="md"
       variant="plain"
     >
-      <div
-        aria-label={`${title} journal cover`}
-        className={`${styles.cover} ${styles[coverTheme]} ${coverImage ? styles.coverWithImage : ""}`}
-        role="img"
-      >
-        {coverImage ? (
-          <Image
-            alt=""
-            className={styles.coverImage}
-            fill
-            sizes="(max-width: 700px) 239px, 239px"
-            src={coverImage}
-            unoptimized
-          />
-        ) : (
-          <>
-            <div className={styles.coverTopline}>
-              <span className={styles.coverBrand}>RESEAPRO<br />JOURNALS</span>
-              <span aria-hidden="true" className={styles.coverSeal}>
-                {coverMarks[coverTheme]}
-              </span>
-            </div>
-            <span className={styles.coverTitle}>{coverLabels[coverTheme]}</span>
-            <span className={styles.coverUrl}>www.reseaprojournals.com</span>
-            <span aria-hidden="true" className={styles.artwork} />
-          </>
-        )}
-      </div>
+      <JournalCover coverImage={coverImage} coverTheme={coverTheme} title={title} />
 
       <div className={styles.details}>
         <div className={styles.tags}>
-          <span className={styles.subjectTag}>{subject}</span>
+          {subject ? <span className={styles.subjectTag}>{subject}</span> : null}
           <span className={styles.accessTag}>{access}</span>
         </div>
         <h2 className={styles.title}>{title}</h2>
-        <div className={styles.metadata}>
-          <span className={styles.metadataItem}>
-            <Image src={VolumeIcon} width={20} height={20} alt="" aria-hidden="true" />
-            <span>Volume : {volume}</span>
-          </span>
-          <span aria-hidden="true" className={styles.metadataDivider} />
-          <span className={styles.metadataItem}>
-            <Image src={IssueIcon} width={20} height={20} alt="" aria-hidden="true" />
-            <span>Issue : {issue}</span>
-          </span>
-        </div>
+        {volume || issue ? (
+          <div className={styles.metadata}>
+            {volume ? (
+              <span className={styles.metadataItem}>
+                <Image src={VolumeIcon} width={20} height={20} alt="" aria-hidden="true" />
+                <span>Volume : {volume}</span>
+              </span>
+            ) : null}
+            {volume && issue ? <span aria-hidden="true" className={styles.metadataDivider} /> : null}
+            {issue ? (
+              <span className={styles.metadataItem}>
+                <Image src={IssueIcon} width={20} height={20} alt="" aria-hidden="true" />
+                <span>Issue : {issue}</span>
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </Card>
   );

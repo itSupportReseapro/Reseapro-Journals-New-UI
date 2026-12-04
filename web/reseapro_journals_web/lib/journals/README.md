@@ -1,37 +1,42 @@
-# Journal listing data
+# Public Journal API integration
 
-The `/journals` route reads records through `lib/journals/journal-service.ts`. It uses the sample list while `JOURNALS_API_URL` is unset. Configure that server-side environment variable with the full public journal-list endpoint to load API data on each request.
+The public site uses the Journal Service v1 contract. Requests are unauthenticated GETs and send `Accept: application/json` with `credentials: "omit"`.
 
-## API response
+## Configuration
 
-Return an array of journal records directly, or place the array in `items`, `journals`, `results`, or `data`:
-
-```json
-{
-  "items": [
-    {
-      "id": "journal-123",
-      "title": "Journal of Example Research",
-      "coverImage": "https://example.org/journals/example-cover.jpg",
-      "coverTheme": "biochemistry",
-      "subject": "Life Science",
-      "access": "Open Access",
-      "volume": 3,
-      "issue": 1,
-      "keywords": ["biology", "research"]
-    }
-  ]
-}
-```
-
-Required fields are `id` (or `uuid`) and `title`. Cover image, subject, access, volume, issue, keywords, and a supported cover theme are optional. If the backend uses different property names or an envelope outside the supported list, adapt only `normalizeJournal` and `getJournalRecords` in `journal-service.ts`; the page and card component keep using the normalized `Journal` type.
-
-## Configure the endpoint
-
-Add this to the app's local `.env.local` (do not prefix it with `NEXT_PUBLIC_`):
+Set these values in the web app's `.env.local`, then restart the Next.js server:
 
 ```env
-JOURNALS_API_URL=https://your-api-host.example/api/journals
+NEXT_PUBLIC_JOURNAL_BASE_URL=https://journal-service.example
+NEXT_PUBLIC_JOURNAL_WEBSITE_KEY=your-public-website-key
 ```
 
-The URL is read on the server, and the request uses `cache: "no-store"` so updated journal data is requested for each page load. When no URL is configured, the 24 demo records remain visible. A configured API error is shown as a load error instead of silently switching to sample records.
+The base URL is the service origin without `/api/v1`. Both values are public identifiers, not credentials. Next.js embeds `NEXT_PUBLIC_` values at build time, so rebuild the site after changing them. Browser requests go directly to the public service, so its `CORS_ORIGINS` must include the website's origin. If either value is empty, the app uses its local journal sample data.
+
+## Bound endpoints
+
+- `GET /api/v1/public/{website_key}/journals`: current page binding sends the existing search query plus sort and offset pagination through `hooks/journals/useJournals.ts`.
+- `GET /api/v1/public/{website_key}/journals/{slug}`: journal detail, read server-side by the slug route.
+- `GET /api/v1/public/{website_key}/masters/publication-frequencies`: used by the existing Journal Glance section to resolve a journal's frequency ID.
+
+List search requests cancel when the query changes, and the hook respects `Retry-After` for 429 responses. The API also supports subject, access, frequency, indexing, and submission filters, but the current page has no corresponding filter controls, so those parameters are not sent yet.
+
+The shared request and error handling lives in `public-api.ts`; response types are in `public-api-types.ts`, and API-to-page field mapping is in `journal-service.ts`. No API key, JWT, cookie, company header, or caller-supplied tenant ID is sent.
+
+## Data available to existing UI
+
+The list response provides the slug, journal name, access type, ISSNs, description, submission availability, and other listed fields. The detail response supplies subjects, about and aim/scope HTML, indexing entries, journal metadata, and additional sections described in the attached contract. Published `content_html` is rendered as HTML because the contract states it is sanitized by the public service. About/aim content is selected for the journal's language code when available.
+
+The detail page currently binds the journal title, ISSN, access type, about, aim/scope, indexing entries, and journal glance values. The publication frequency ID is resolved through the frequency master. The UI renders a generated cover theme because the public response has no cover URL.
+
+## Contract fields without matching UI or endpoints
+
+- There is no article, issue, volume, archive, editorial-board, or per-section endpoint. `Latest Journal` therefore has no live API data and remains sample-only; it is hidden when the API response contains no articles.
+- The API does not return cover/asset delivery URLs, only asset metadata. Do not build image URLs from file names.
+- The subjects and indexing-services master endpoints have no current filter UI to populate, so they are not called. Add matching list filters before binding them.
+- Journal list records do not include subject IDs/names, volume/issue numbers, or keywords. The subject master supports filtering by ID, but the listing response cannot populate subject labels on cards. Volume/issue metadata is omitted from API-backed cards.
+- The author information form has no matching submission endpoint. Detail contacts are public contact records, not a form-submission contract, so the form remains a UI placeholder.
+- Highlights, author instructions, policies, contacts, social links, assets, and history have no corresponding sections in the current detail UI. Their data is not shown yet.
+- The API has no first-letter filter. The existing alphabet control filters only the currently loaded result page.
+
+The actual service origin and website key must be provided for the target deployment. The contract's example values are illustrative, and the configured website key must have an active public mapping in Central Auth. For browser-readable `Retry-After` and `x-request-id` response headers, the service CORS policy must expose those headers to the site origin. This integration has not been verified against a live service.

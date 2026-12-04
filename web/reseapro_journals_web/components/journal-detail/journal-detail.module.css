@@ -1,0 +1,543 @@
+.page {
+  flex: 1 0 auto;
+  padding: 24px 24px 60px;
+  background: #fafafd;
+  color: #4d4d4d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(1140px, 100%);
+  margin-inline: auto;
+}
+
+.breadcrumbs {
+  display: flex;
+  width: 357px;
+  max-width: 100%;
+  height: 17px;
+  min-height: 17px;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  color: #414141;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.breadcrumbs a:hover {
+  color: #0466c8;
+}
+
+.breadcrumbChevron {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-top: 1px solid #b6b6b6;
+  border-right: 1px solid #b6b6b6;
+  transform: rotate(45deg);
+}
+
+.currentBreadcrumb {
+  overflow: hidden;
+  color: #aaa;
+  text-overflow: ellipsis;
+}
+
+.heroBand {
+  height: 160px;
+  margin-top: 91px;
+  margin-inline: -24px;
+  background: #d9e9f9;
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  width: min(1140px, calc(100% - 48px));
+  height: 100%;
+  align-items: center;
+  margin-inline: auto;
+}
+
+.heroCover {
+  position: absolute;
+  top: -67px;
+  left: 0;
+}
+
+.heroDetails {
+  min-width: 0;
+  margin-left: 184px;
+}
+
+.heroDetails h1 {
+  color: #0068c9;
+  font: 500 34px/1.25 Georgia, "Times New Roman", serif;
+}
+
+.heroDetails p {
+  margin-top: 16px;
+  color: #555;
+  font-size: 16px;
+}
+
+.openAccess {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.journalNav {
+  width: calc(100% + 48px);
+  margin-inline: -24px;
+  border-bottom: 1px solid #dedede;
+  background: #fff;
+  box-shadow: 0 5px 14px rgb(27 41 58 / 7%);
+}
+
+.journalNavInner {
+  display: flex;
+  width: min(1140px, calc(100% - 48px));
+  min-height: 56px;
+  align-items: center;
+  gap: 26px;
+  overflow-x: auto;
+  margin-inline: auto;
+  scrollbar-width: thin;
+}
+
+.journalNavLink {
+  position: relative;
+  display: inline-flex;
+  min-height: 56px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: #4c4c4c;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.activeJournalNavLink {
+  color: #0068c9;
+}
+
+.activeJournalNavLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 17px;
+  left: 0;
+  height: 1px;
+  background: #0068c9;
+  content: "";
+}
+
+.navCaret {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: 64px;
+  margin-top: 32px;
+}
+
+.aboutSection {
+  min-width: 0;
+}
+
+.sectionTitle {
+  position: relative;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ddd;
+  color: #0669ca;
+  font: 500 34px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.sectionTitle::after {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  background: #0875d1;
+  content: "";
+}
+
+.aboutCopy {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.82;
+}
+
+.aboutContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.aimScopeSection {
+  min-width: 0;
+}
+
+.mutedCopy {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.authorCard.authorCard {
+  width: 100%;
+  padding: 22px 23px 23px;
+  border-color: #dedede;
+  border-radius: 16px;
+}
+
+.authorTitle {
+  color: #0868c7;
+  font: 500 24px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.authorDescription {
+  margin-top: 10px;
+  color: #5a5a5a;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.authorForm {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  margin-top: 25px;
+}
+
+.authorForm > div > label {
+  color: #505050;
+  font-weight: 600;
+}
+
+.authorForm > div > div {
+  min-height: 48px;
+}
+
+.authorSubmit {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin-top: 2px;
+}
+
+.formMessage {
+  margin-top: -10px;
+  color: #76510a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dataSection {
+  margin-top: 70px;
+}
+
+.indexingCard,
+.glanceCard {
+  padding: 20px;
+  border-color: #dedede;
+  border-radius: 8px;
+}
+
+.indexingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 287px));
+  gap: 30px;
+}
+
+.indexingItem {
+  display: grid;
+  min-height: 68px;
+  place-items: center;
+  padding: 10px 16px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+a.indexingItem:hover {
+  border-color: #9fc7ed;
+  box-shadow: 0 4px 12px rgb(18 42 69 / 8%);
+}
+
+.indexingLogo {
+  width: 100%;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+.indexingName {
+  color: #515a60;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.metricCard.metricCard {
+  display: flex;
+  min-width: 0;
+  min-height: 84px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-color: #dedede;
+  border-radius: 8px;
+}
+
+.metricIconWrap {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dceafa;
+}
+
+.metricCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metricLabel {
+  overflow: hidden;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.metricValue {
+  overflow: hidden;
+  color: #555;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.metricInfo {
+  flex: 0 0 20px;
+  cursor: help;
+}
+
+.unavailablePage {
+  display: grid;
+  min-height: 420px;
+  flex: 1 0 auto;
+  place-items: center;
+  padding: 48px 24px;
+  background: #fafafd;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.unavailableCard.unavailableCard {
+  width: min(560px, 100%);
+  padding: 32px;
+  border-color: #dedede;
+  background: #fff;
+}
+
+.unavailableCard h1 {
+  color: #0669ca;
+  font: 500 28px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.unavailableCard p {
+  margin-top: 12px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.unavailableCard a {
+  display: inline-flex;
+  margin-top: 20px;
+  color: #0466c8;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 32px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heroDetails h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding-inline: 20px;
+  }
+
+  .heroBand {
+    margin-inline: -20px;
+  }
+
+  .journalNav {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+
+  .heroBand {
+    height: auto;
+    min-height: 160px;
+    margin-top: 40px;
+  }
+
+  .heroInner {
+    min-height: 160px;
+    padding: 20px 0 20px 140px;
+  }
+
+  .heroCover {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .heroDetails {
+    margin-left: 20px;
+  }
+
+  .heroDetails h1 {
+    font-size: 25px;
+  }
+
+  .openAccess {
+    width: 105px;
+    height: auto;
+  }
+
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .authorCard {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 18px 16px 44px;
+  }
+
+  .heroBand {
+    margin-inline: -16px;
+  }
+
+  .journalNav {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+  }
+
+  .breadcrumbs {
+    gap: 9px;
+    font-size: 12px;
+  }
+
+  .heroBand {
+    min-height: 190px;
+    margin-top: 32px;
+  }
+
+  .heroInner {
+    min-height: 190px;
+    flex-wrap: wrap;
+    align-content: center;
+    padding: 20px 0 20px 112px;
+  }
+
+  .heroCover {
+    left: 0;
+    transform: translateY(-50%) scale(0.65);
+    transform-origin: left center;
+  }
+
+  .heroDetails {
+    margin-left: 10px;
+  }
+
+  .heroDetails h1 {
+    font-size: 21px;
+  }
+
+  .heroDetails p {
+    margin-top: 9px;
+    font-size: 14px;
+  }
+
+  .openAccess {
+    width: 98px;
+    margin: 10px 0 0 10px;
+  }
+
+  .journalNavInner {
+    width: calc(100% - 32px);
+    gap: 20px;
+  }
+
+  .sectionTitle {
+    font-size: 29px;
+  }
+
+  .aboutSection > p {
+    font-size: 15px;
+  }
+
+  .authorCard {
+    padding: 20px 17px;
+  }
+
+  .indexingGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .indexingCard,
+  .glanceCard {
+    padding: 14px;
+  }
+}

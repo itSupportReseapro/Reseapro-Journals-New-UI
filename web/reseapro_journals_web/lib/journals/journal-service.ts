@@ -1,92 +1,216 @@
+import { cache } from "react";
 import { sampleJournals } from "./sample-data";
-import type { Journal, JournalCoverTheme } from "./types";
+import {
+  fetchPublicJournal,
+  fetchPublicJournalMaster,
+  fetchPublicJournals,
+  isJournalApiConfigured,
+} from "./public-api";
+import type {
+  Journal,
+  JournalContentBlock,
+  JournalMetric,
+  JournalMetricIcon,
+  JournalPage,
+  JournalSummary,
+} from "./types";
+import type { JournalListQuery, PublicJournalContent, PublicJournalListRecord } from "./public-api-types";
 
-type UnknownRecord = Record<string, unknown>;
-
-function isRecord(value: unknown): value is UnknownRecord {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+function coverThemeFor(title: string): Journal["coverTheme"] {
+  const normalized = title.toLowerCase();
+  if (normalized.includes("robot") || normalized.includes("artificial intelligence")) return "robotics";
+  if (normalized.includes("biochemical")) return "biochemistry";
+  if (normalized.includes("bioinformatics") || normalized.includes("computational biology")) return "bioinformatics";
+  if (normalized.includes("agriculture") || normalized.includes("farming")) return "agriculture";
+  return "general";
 }
 
-function getString(value: unknown): string | undefined {
-  if (typeof value === "string" && value.trim()) return value.trim();
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  return undefined;
+function accessLabel(accessType: PublicJournalListRecord["access_type"]) {
+  if (accessType === "open_access") return "Open Access";
+  if (accessType === "closed_access") return "Closed Access";
+  return "Hybrid";
 }
 
-function getCoverTheme(value: unknown, title: string): JournalCoverTheme {
-  if (
-    value === "agriculture" ||
-    value === "robotics" ||
-    value === "biochemistry" ||
-    value === "bioinformatics"
-  ) {
-    return value;
+function safeExternalUrl(value: string | null) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : undefined;
+  } catch {
+    return undefined;
   }
-
-  const normalizedTitle = title.toLowerCase();
-  if (normalizedTitle.includes("robot") || normalizedTitle.includes("artificial intelligence")) {
-    return "robotics";
-  }
-  if (normalizedTitle.includes("biochemical")) return "biochemistry";
-  if (normalizedTitle.includes("bioinformatics") || normalizedTitle.includes("computational biology")) {
-    return "bioinformatics";
-  }
-  return "agriculture";
 }
 
-function getJournalRecords(payload: unknown): unknown[] {
-  if (Array.isArray(payload)) return payload;
-  if (!isRecord(payload)) throw new Error("The journals API response must be an object or array.");
-
-  for (const key of ["items", "journals", "results", "data"]) {
-    const candidate = payload[key];
-    if (Array.isArray(candidate)) return candidate;
-  }
-
-  if (isRecord(payload.data)) return getJournalRecords(payload.data);
-  throw new Error("The journals API response must contain an items, journals, results, or data array.");
-}
-
-function normalizeJournal(value: unknown, index: number): Journal {
-  if (!isRecord(value)) throw new Error(`Journal record ${index + 1} is not an object.`);
-
-  const title = getString(value.title);
-  const id = getString(value.id) ?? getString(value.uuid);
-  if (!title || !id) {
-    throw new Error(`Journal record ${index + 1} must include a title and an id (or uuid).`);
-  }
-
-  const keywords = Array.isArray(value.keywords)
-    ? value.keywords.map(getString).filter((keyword): keyword is string => Boolean(keyword))
-    : [];
-
+function toSummary(record: PublicJournalListRecord): JournalSummary {
   return {
-    id,
-    title,
-    coverTheme: getCoverTheme(value.coverTheme, title),
-    coverImage: getString(value.coverImage) ?? getString(value.coverImageUrl) ?? getString(value.cover_url),
-    subject: getString(value.subject) ?? "Life Science",
-    access: getString(value.access) ?? "Open Access",
-    volume: getString(value.volume) ?? "-",
-    issue: getString(value.issue) ?? "-",
-    keywords,
+    id: record.slug,
+    title: record.name,
+    coverTheme: coverThemeFor(record.name),
+    access: accessLabel(record.access_type),
+    keywords: [],
   };
 }
 
-/** Fetches and normalizes public journals on the server; sample records are used until an API URL is configured. */
-export async function getJournals(): Promise<Journal[]> {
-  const apiUrl = process.env.JOURNALS_API_URL?.trim();
-  if (!apiUrl) return sampleJournals;
+function sampleSummary(journal: Journal): JournalSummary {
+  return {
+    id: journal.id,
+    title: journal.title,
+    coverTheme: journal.coverTheme,
+    coverImage: journal.coverImage,
+    subject: journal.subject,
+    access: journal.access,
+    volume: journal.volume,
+    issue: journal.issue,
+    keywords: journal.keywords,
+  };
+}
 
-  const response = await fetch(apiUrl, {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
+function getSampleListing(query: JournalListQuery): JournalPage<JournalSummary> {
+  const normalizedQuery = query.q?.trim().toLowerCase();
+  const filtered = sampleJournals.filter((journal) => {
+    if (normalizedQuery) {
+      const searchable = [journal.title, journal.subject, journal.access, ...journal.keywords].join(" ").toLowerCase();
+      if (!searchable.includes(normalizedQuery)) return false;
+    }
+    if (query.access_type === "open_access" && !journal.access.toLowerCase().includes("open")) return false;
+    if (query.access_type === "closed_access" && journal.access.toLowerCase().includes("open")) return false;
+    if (query.subject_id || query.publication_frequency_id || query.indexing_service_id || query.accepts_submissions) {
+      return false;
+    }
+    return true;
   });
+  const limit = Math.max(1, Math.min(100, query.limit ?? 20));
+  const offset = Math.max(0, query.offset ?? 0);
+  return {
+    data: filtered.map(sampleSummary),
+    pagination: { total: filtered.length, limit, offset },
+    source: "sample",
+  };
+}
 
-  if (!response.ok) {
-    throw new Error(`Journals API returned HTTP ${response.status}.`);
+export const getJournalListing = cache(async function getJournalListing(
+  query: JournalListQuery = {},
+): Promise<JournalPage<JournalSummary>> {
+  if (!isJournalApiConfigured()) return getSampleListing(query);
+  const response = await fetchPublicJournals(query);
+  return {
+    data: response.data.map(toSummary),
+    pagination: response.pagination,
+    source: "api",
+  };
+});
+
+function getContentBlocks(
+  entries: PublicJournalContent[] | null | undefined,
+  fallbackText?: string | null,
+  languageCode?: string | null,
+): JournalContentBlock[] | undefined {
+  if (entries?.length) {
+    const matchingLanguage = languageCode
+      ? entries.filter((entry) => entry.language_code.toLowerCase() === languageCode.toLowerCase())
+      : [];
+    const selectedEntries = matchingLanguage.length ? matchingLanguage : entries.slice(0, 1);
+    return selectedEntries.map((entry, index) => ({
+      id: `content-${index + 1}`,
+      title: entry.title,
+      content: entry.content_html,
+      isHtml: true,
+      seoTitle: entry.seo_title ?? undefined,
+      seoDescription: entry.seo_description ?? undefined,
+    }));
+  }
+  if (fallbackText?.trim()) {
+    return [{ id: "journal-description", content: fallbackText.trim(), isHtml: false }];
+  }
+  return undefined;
+}
+
+function getMetric(
+  id: string,
+  label: string,
+  value: string | number | null | undefined,
+  icon: JournalMetricIcon,
+): JournalMetric | undefined {
+  if (value === null || value === undefined || String(value).trim() === "") return undefined;
+  return { id, label, value: String(value), icon };
+}
+
+export const getJournalBySlug = cache(async function getJournalBySlug(slug: string): Promise<Journal | null> {
+  if (slug.length < 1 || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+  if (!isJournalApiConfigured()) {
+    return sampleJournals.find((journal) => journal.id === slug) ?? null;
   }
 
-  const payload: unknown = await response.json();
-  return getJournalRecords(payload).map(normalizeJournal);
-}
+  const response = await fetchPublicJournal(slug);
+  const detail = response.data;
+  const record = detail.journal;
+  const subjects = detail.subjects ?? [];
+  const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];
+  const about = getContentBlocks(detail.about, record.description, record.language_code);
+  const aimAndScope = getContentBlocks(detail.aim_and_scope, undefined, record.language_code);
+  const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
+    id: entry.code || `indexing-${index + 1}`,
+    name: entry.name,
+    href: safeExternalUrl(entry.indexing_url),
+  }));
+
+  let frequencyName: string | undefined;
+  if (record.publication_frequency_id !== null) {
+    try {
+      const frequencies = await fetchPublicJournalMaster("publication-frequencies");
+      frequencyName = frequencies.data.find(
+        (frequency) => String(frequency.id) === String(record.publication_frequency_id),
+      )?.name;
+    } catch {
+      // Journal details remain useful when an optional filter master is unavailable.
+    }
+  }
+
+  const publicationMode = record.publication_mode === "both"
+    ? "Print and Online"
+    : record.publication_mode === "online"
+      ? "Online"
+      : record.publication_mode === "print" ? "Print" : undefined;
+  const metrics = [
+    getMetric("publication-frequency", "Publication Frequency", frequencyName, "calendar"),
+    getMetric("publication-mode", "Format", publicationMode, "format"),
+    getMetric("subject", "Subject", primarySubject?.name, "subject"),
+    getMetric("language", "Language Code", record.language_code, "language"),
+    getMetric("established-year", "Established", record.established_year, "publication"),
+  ].filter((metric): metric is JournalMetric => Boolean(metric));
+
+  const navigation = [
+    { id: "journal-home", label: "Journal Home", href: "#journal-top" },
+    ...(about ? [{ id: "about", label: "About Journal", href: "#about-journal" }] : []),
+    ...(aimAndScope ? [{ id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" }] : []),
+    ...(indexingDatabases.length ? [{ id: "indexing", label: "Indexing Database", href: "#journal-indexing" }] : []),
+    ...(metrics.length ? [{ id: "glance", label: "Journal Glance", href: "#journal-glance" }] : []),
+  ];
+
+  const issnValues = [
+    record.issn?.print ? `Print: ${record.issn.print}` : undefined,
+    record.issn?.online ? `Online: ${record.issn.online}` : undefined,
+  ].filter((value): value is string => Boolean(value));
+
+  return {
+    id: record.slug,
+    title: record.name,
+    coverTheme: coverThemeFor(record.name),
+    subject: primarySubject?.name ?? "",
+    access: accessLabel(record.access_type),
+    volume: "",
+    issue: "",
+    keywords: [],
+    issn: issnValues.join(" / ") || undefined,
+    seoTitle: about?.[0]?.seoTitle,
+    seoDescription: about?.[0]?.seoDescription,
+    about,
+    aimAndScope,
+    navigation,
+    indexingDatabases,
+    metrics,
+    authorInformationText: undefined,
+    latestArticles: undefined,
+  };
+});
+

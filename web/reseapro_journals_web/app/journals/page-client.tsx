@@ -1,42 +1,57 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
-import { JournalCard } from "@/assets/cards";
-import { PrimaryButton } from "@/assets/buttons";
-import { InputField } from "@/assets/textbox";
+import Link from "next/link";
+import { useMemo, useState, type FormEvent } from "react";
+import JournalCard from "@/assets/cards/journal-card/JournalCard";
+import PrimaryButton from "@/assets/buttons/primary-button";
+import TertiaryButton from "@/assets/buttons/tertiary-button";
+import InputField from "@/assets/textbox/InputField";
 import SearchIcon from "@/assets/icons/journal-icon/search.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
-import type { Journal } from "@/lib/journals/types";
+import type { JournalPage, JournalSummary } from "@/lib/journals/types";
+import type { JournalListQuery } from "@/lib/journals/public-api-types";
+import { useJournals } from "@/hooks/journals/useJournals";
+import SiteFooter from "@/components/site-footer/SiteFooter";
 import styles from "./journals-page.module.css";
 
 const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const pageSize = 12;
 
 export default function AllJournalsPage({
-  journals,
-  loadError,
+  initialPage,
+  initialQuery,
+  initialError,
+  initialRetryAfter,
 }: {
-  journals: Journal[];
-  loadError?: string;
+  initialPage: JournalPage<JournalSummary>;
+  initialQuery: JournalListQuery;
+  initialError?: string;
+  initialRetryAfter?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
+  const [offset, setOffset] = useState(0);
+  const query = useMemo<JournalListQuery>(() => ({
+    q: submittedSearch.trim() || undefined,
+    sort: initialQuery.sort ?? "name",
+    order: initialQuery.order ?? "asc",
+    limit: initialQuery.limit ?? pageSize,
+    offset,
+  }), [submittedSearch, offset, initialQuery]);
 
-  const filteredJournals = journals.filter((journal) => {
-    const searchText = [
-      journal.title,
-      journal.subject,
-      journal.access,
-      journal.coverTheme,
-      ...journal.keywords,
-    ].join(" ").toLowerCase();
-    const matchesQuery = searchText.includes(query.trim().toLowerCase());
-    const matchesLetter = activeLetter === "All" || journal.title.toUpperCase().startsWith(activeLetter);
-    return matchesQuery && matchesLetter;
-  });
+  const journalPage = useJournals(query, initialPage, initialError, initialRetryAfter);
+  const filteredJournals = journalPage.data.filter((journal) =>
+    activeLetter === "All" || journal.title.toUpperCase().startsWith(activeLetter),
+  );
+  const pageCount = Math.max(1, Math.ceil(journalPage.pagination.total / journalPage.pagination.limit));
+  const currentPage = Math.floor(journalPage.pagination.offset / journalPage.pagination.limit) + 1;
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setOffset(0);
+    setSubmittedSearch(searchInput);
   }
 
   return (
@@ -44,7 +59,7 @@ export default function AllJournalsPage({
       <main className={styles.page}>
         <div className={styles.container}>
           <header className={styles.intro}>
-            <h1>Showing {filteredJournals.length} Journals</h1>
+            <h1>Showing {activeLetter === "All" ? journalPage.pagination.total : filteredJournals.length} Journals</h1>
             <form className={styles.searchForm} onSubmit={handleSearch} role="search">
               <label className={styles.searchLabel} htmlFor="journal-search">Search Journals :</label>
               <div className={styles.searchControls}>
@@ -55,10 +70,11 @@ export default function AllJournalsPage({
                     controlClassName={styles.searchControl}
                     id="journal-search"
                     inputSize="md"
+                    maxLength={100}
                     name="q"
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => setSearchInput(event.target.value)}
                     placeholder="Search here..."
-                    value={query}
+                    value={searchInput}
                   />
                   <Image alt="" aria-hidden="true" className={styles.searchIcon} height={20} src={SearchIcon} width={20} />
                 </div>
@@ -73,10 +89,11 @@ export default function AllJournalsPage({
                   Find Journal
                 </PrimaryButton>
               </div>
-              <p className={styles.searchHint}>Search by journal name, subject, or keyword...</p>
+              <p className={styles.searchHint}>Search by journal name, short name, or journal code...</p>
+
             </form>
 
-            <nav className={styles.alphabet} aria-label="Filter journals by first letter">
+            <nav className={styles.alphabet} aria-label="Filter loaded journals by first letter">
               {alphabet.map((letter) => (
                 <button
                   aria-pressed={activeLetter === letter}
@@ -91,61 +108,51 @@ export default function AllJournalsPage({
             </nav>
           </header>
 
-          {loadError ? (
-            <p className={styles.emptyState} role="alert">{loadError}</p>
+          {journalPage.error ? (
+            <div className={styles.emptyState} role="alert">
+              <p>{journalPage.error}</p>
+              <TertiaryButton disabled={journalPage.retryWaitMs > 0} onClick={journalPage.retry}>
+                {journalPage.retryWaitMs > 0 ? `Retry in ${Math.ceil(journalPage.retryWaitMs / 1000)}s` : "Try again"}
+              </TertiaryButton>
+            </div>
           ) : filteredJournals.length > 0 ? (
-            <section aria-label="Journal results" className={styles.journalGrid}>
-              {filteredJournals.map((journal) => (
-                <JournalCard
-                  access={journal.access}
-                  coverImage={journal.coverImage}
-                  coverTheme={journal.coverTheme}
-                  key={journal.id}
-                  issue={journal.issue}
-                  subject={journal.subject}
-                  title={journal.title}
-                  volume={journal.volume}
-                />
-              ))}
-            </section>
+            <>
+              {journalPage.loading ? <p aria-live="polite" className={styles.loadingState}>Updating journal results…</p> : null}
+              <section aria-label="Journal results" aria-busy={journalPage.loading} className={styles.journalGrid}>
+                {filteredJournals.map((journal) => (
+                  <Link
+                    aria-label={`View ${journal.title}`}
+                    className={styles.journalLink}
+                    href={`/journals/${encodeURIComponent(journal.id)}`}
+                    key={journal.id}
+                  >
+                    <JournalCard
+                      access={journal.access}
+                      coverImage={journal.coverImage}
+                      coverTheme={journal.coverTheme}
+                      issue={journal.issue}
+                      subject={journal.subject}
+                      title={journal.title}
+                      volume={journal.volume}
+                    />
+                  </Link>
+                ))}
+              </section>
+              {pageCount > 1 ? (
+                <nav aria-label="Journal result pages" className={styles.pagination}>
+                  <button disabled={currentPage <= 1} onClick={() => setOffset(Math.max(0, offset - pageSize))} type="button">Previous</button>
+                  <span>Page {currentPage} of {pageCount}</span>
+                  <button disabled={currentPage >= pageCount} onClick={() => setOffset(offset + pageSize)} type="button">Next</button>
+                </nav>
+              ) : null}
+            </>
           ) : (
-            <p className={styles.emptyState}>No journals match your search.</p>
+            <p className={styles.emptyState}>{journalPage.loading ? "Loading journals…" : "No journals match your search."}</p>
           )}
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <div className={styles.footerTop}>
-            <div className={styles.footerBrandBlock}>
-              <p className={styles.footerLogo}>RESEAPRO<br /><span>JOURNALS</span></p>
-              <p>Reseapro Journals supports global researchers by publishing peer-reviewed open-access journals with rigorous and impartial peer-review research, DOI assignment, and wide research sharing across academic disciplines.</p>
-            </div>
-            <div className={styles.subscribe}>
-              <h2>Get the latest information</h2>
-              <div className={styles.subscribeForm}>
-                <InputField aria-label="Your email address" placeholder="Enter your email" inputSize="md" />
-                <PrimaryButton
-                  className={styles.subscribeButton}
-                  leftIcon={null}
-                  rightIcon={<Image src={ArrowIcon} width={16} height={16} alt="" aria-hidden="true" />}
-                  size="md"
-                  style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
-                >
-                  Subscribe Now
-                </PrimaryButton>
-              </div>
-            </div>
-          </div>
-          <div className={styles.footerLinks}>
-            <div><h3>Further Information</h3><a href="#">Peer Review Policy</a><a href="#">Registration</a><a href="#">Contact Reseapro Journal</a></div>
-            <div><h3>Roles and Responsibility</h3><a href="#">For Authors</a><a href="#">For Reviewers</a><a href="#">For Editors</a></div>
-            <div><h3>E-mail</h3><a href="mailto:Support@reseaprojournals.com">Support@reseaprojournals.com</a><h3>Contact</h3><a href="tel:+16469938590">+1 (646) 993-8590</a></div>
-            <div><h3>Follow Us</h3><p>LinkedIn | Facebook | Instagram | X</p><h3>Office Address</h3><p>Unit No - DCB-401, 4th Floor, DLF Cyber City,<br />Chandaka Industrial Estate, Patia,<br />Bhubaneswar - 751024, Odisha, India</p></div>
-          </div>
-          <div className={styles.footerBottom}><span>Copyright 2026 - www.reseaprojournals.com. All rights reserved.</span><span>Privacy Policy | Terms and Conditions</span></div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

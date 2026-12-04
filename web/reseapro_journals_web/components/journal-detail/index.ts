@@ -1,0 +1,11 @@
+export { default as JournalDetailPage } from "./JournalDetailPage";
+export { default as JournalBreadcrumbs } from "./JournalBreadcrumbs";
+export { default as JournalHero } from "./JournalHero";
+export { default as JournalNavigation } from "./JournalNavigation";
+export { default as JournalAbout } from "./JournalAbout";
+export { default as AuthorInformationForm } from "./AuthorInformationForm";
+export { default as JournalIndexingSection } from "./JournalIndexingSection";
+export { default as JournalGlanceSection } from "./JournalGlanceSection";
+export { default as LatestJournalSection } from "./LatestJournalSection";
+export { default as LatestJournalCard } from "./LatestJournalCard";
+export { default as JournalUnavailable } from "./JournalUnavailable";
