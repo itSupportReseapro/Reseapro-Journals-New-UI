@@ -1,6 +1,32 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --text-secondary: #4d4d4d;
+  --font-family-body: var(--font-hind);
+  --font-size-body: 14px;
+  --font-weight-regular: 400;
+  --subject-tag-background: #e1f0fe;
+  --subject-tag-color: #0466c8;
+  --tag-font-family: var(--font-hind);
+  --tag-font-size: 12px;
+  --tag-line-height: 140%;
+  --placeholder-font-family: var(--font-hind);
+  --placeholder-font-size: 16px;
+  --placeholder-font-weight: 400;
+  --placeholder-line-height: 140%;
+  --placeholder-color: #b8b8b8;
+  --letter-font-family: var(--font-hind);
+  --letter-font-size: 16px;
+  --letter-font-weight: 500;
+  --letter-line-height: 140%;
+  --letter-color: #4d4d4d;
+  --label-font-size: 16px;
+  --label-line-height: 140%;
+  --heading-font-family: var(--font-cardo);
+  --heading-font-size: 24px;
+  --heading-font-weight: 700;
+  --heading-line-height: 120%;
+  --heading-color: #0466c8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,7 +52,7 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-hind);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

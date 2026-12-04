@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { JournalCard } from "@/assets/cards";
 import { PrimaryButton } from "@/assets/buttons";
 import { InputField } from "@/assets/textbox";
-import SearchIcon from "@/assets/icons/journal-icon/search.svg";
+import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import type { Journal } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
@@ -35,6 +35,15 @@ export default function AllJournalsPage({
     return matchesQuery && matchesLetter;
   });
 
+  const journalGroups = Object.entries(
+    filteredJournals.reduce<Record<string, Journal[]>>((groups, journal) => {
+      const letter = journal.title.trim().charAt(0).toUpperCase();
+      if (!letter) return groups;
+      (groups[letter] ??= []).push(journal);
+      return groups;
+    }, {}),
+  ).sort(([firstLetter], [secondLetter]) => firstLetter.localeCompare(secondLetter));
+
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
   }
@@ -43,7 +52,7 @@ export default function AllJournalsPage({
     <>
       <main className={styles.page}>
         <div className={styles.container}>
-          <header className={styles.intro}>
+          <header className={styles.searchSection}>
             <h1>Showing {filteredJournals.length} Journals</h1>
             <form className={styles.searchForm} onSubmit={handleSearch} role="search">
               <label className={styles.searchLabel} htmlFor="journal-search">Search Journals :</label>
@@ -57,7 +66,7 @@ export default function AllJournalsPage({
                     inputSize="md"
                     name="q"
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search here..."
+                    placeholder="Search by journal name, subject, or keyword..."
                     value={query}
                   />
                   <Image alt="" aria-hidden="true" className={styles.searchIcon} height={20} src={SearchIcon} width={20} />
@@ -95,17 +104,24 @@ export default function AllJournalsPage({
             <p className={styles.emptyState} role="alert">{loadError}</p>
           ) : filteredJournals.length > 0 ? (
             <section aria-label="Journal results" className={styles.journalGrid}>
-              {filteredJournals.map((journal) => (
-                <JournalCard
-                  access={journal.access}
-                  coverImage={journal.coverImage}
-                  coverTheme={journal.coverTheme}
-                  key={journal.id}
-                  issue={journal.issue}
-                  subject={journal.subject}
-                  title={journal.title}
-                  volume={journal.volume}
-                />
+              {journalGroups.map(([letter, group]) => (
+                <div className={styles.journalGroup} key={letter}>
+                  <h2 className={styles.letterHeading}>{letter}</h2>
+                  <div className={styles.journalGroupCards}>
+                    {group.map((journal) => (
+                      <JournalCard
+                        access={journal.access}
+                        coverImage={journal.coverImage}
+                        coverTheme={journal.coverTheme}
+                        key={journal.id}
+                        issue={journal.issue}
+                        subject={journal.subject}
+                        title={journal.title}
+                        volume={journal.volume}
+                      />
+                    ))}
+                  </div>
+                </div>
               ))}
             </section>
           ) : (

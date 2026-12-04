@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Card } from "@/assets/cards";
-import IssueIcon from "@/assets/icons/journal-icon/issue.svg";
-import VolumeIcon from "@/assets/icons/journal-icon/volume.svg";
+import IssueIcon from "@/assets/icons/journal-icon/issue-gray.svg";
+import VolumeIcon from "@/assets/icons/journal-icon/volume-gray.svg";
 import type { JournalCoverTheme } from "@/lib/journals/types";
 import styles from "./journal-card.module.css";
 
@@ -45,7 +45,7 @@ export default function JournalCard({
       className={styles.card}
       padding="none"
       radius="md"
-      variant="plain"
+      variant="elevated"
     >
       <div
         aria-label={`${title} journal cover`}
@@ -57,7 +57,7 @@ export default function JournalCard({
             alt=""
             className={styles.coverImage}
             fill
-            sizes="(max-width: 700px) 239px, 239px"
+            sizes="100px"
             src={coverImage}
             unoptimized
           />
@@ -93,6 +93,9 @@ export default function JournalCard({
             <span>Issue : {issue}</span>
           </span>
         </div>
+        <span className={styles.viewJournal}>
+          View Journal <span aria-hidden="true">↗</span>
+        </span>
       </div>
     </Card>
   );

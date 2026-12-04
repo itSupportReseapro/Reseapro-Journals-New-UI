@@ -1,7 +1,26 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
 import "./globals.css";
+
+const hind = localFont({
+  src: [
+    { path: "./fonts/Hind-Regular-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Hind-Medium-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Hind-Semibold-latin.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Hind-Bold-latin.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-hind",
+});
+
+const cardo = localFont({
+  src: [
+    { path: "./fonts/Cardo-Regular-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Cardo-Bold-latin.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-cardo",
+});
 
 export const metadata: Metadata = {
   title: "Reseapro Journals",
@@ -10,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${hind.variable} ${cardo.variable}`}>
       <body>
         <Navbar />
         {children}

@@ -1,32 +1,33 @@
 .card.card {
   display: flex;
-  width: 287px;
-  min-height: 518px;
-  flex-direction: column;
-  gap: 24px;
-  padding: 24px;
-  border: 0;
-  border-radius: 8px;
+  width: 100%;
+  max-width: 1140px;
+  height: 174px;
+  min-height: 174px;
+  flex-direction: row;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 4px;
   background: #fff;
 }
 
 .cover {
   position: relative;
   display: flex;
-  width: 239px;
-  height: 326px;
-  flex: 0 0 326px;
+  width: 100px;
+  height: 142px;
+  flex: 0 0 100px;
   flex-direction: column;
   overflow: hidden;
   padding: 14px 15px;
-  border-radius: 8px;
+  border-radius: 0;
   color: #fff;
   isolation: isolate;
 }
 
 .coverImage {
-  z-index: -1;
-  object-fit: cover;
+  z-index: 0;
+  object-fit: fill;
 }
 
 .cover::before,
@@ -152,7 +153,7 @@
 }
 
 .coverBrand {
-  font: 700 8px/8px Arial, Helvetica, sans-serif;
+  font: 700 8px/8px var(--font-hind);
   letter-spacing: 0.15px;
 }
 
@@ -165,7 +166,7 @@
   border-radius: 50%;
   color: #14536b;
   background: #f7ffff;
-  font: 700 12px/1 Arial, Helvetica, sans-serif;
+  font: 700 12px/1 var(--font-hind);
   box-shadow: 0 1px 8px rgb(0 0 0 / 15%);
 }
 
@@ -173,7 +174,7 @@
   z-index: 1;
   width: 187px;
   margin-top: 12px;
-  font: 600 19px/1.12 Arial, Helvetica, sans-serif;
+  font: 600 19px/1.12 var(--font-hind);
   letter-spacing: -0.2px;
   text-shadow: 0 1px 5px rgb(0 0 0 / 28%);
 }
@@ -181,7 +182,7 @@
 .coverUrl {
   z-index: 1;
   margin-top: 8px;
-  font: 400 6px/1 Arial, Helvetica, sans-serif;
+  font: 400 6px/1 var(--font-hind);
 }
 
 .artwork {
@@ -192,10 +193,13 @@
 
 .details {
   display: flex;
-  min-height: 120px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   flex-direction: column;
-  gap: 12px;
-  color: #4d4d4d;
+  gap: 8px;
+  color: var(--text-secondary);
 }
 
 .tags {
@@ -207,18 +211,29 @@
 
 .subjectTag,
 .accessTag {
+  box-sizing: border-box;
+  width: 73px;
+  height: 22px;
   padding: 5px 7px;
   border-radius: 4px;
-  font: 400 10px/12px Arial, Helvetica, sans-serif;
+  font-family: var(--tag-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--tag-line-height);
   white-space: nowrap;
 }
 
 .subjectTag {
-  color: #0754a4;
-  background: #eaf3ff;
+  width: max-content;
+  min-width: 73px;
+  color: var(--subject-tag-color);
+  background: var(--subject-tag-background);
 }
 
 .accessTag {
+  width: max-content;
+  min-width: 73px;
+  margin-left: auto;
   color: #d94f28;
   background: #fff0e9;
 }
@@ -226,8 +241,12 @@
 .title {
   display: -webkit-box;
   overflow: hidden;
-  color: #0066c9;
-  font: 500 17px/24px Georgia, "Times New Roman", serif;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size);
+  font-style: normal;
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -237,8 +256,12 @@
   min-height: 22px;
   align-items: center;
   gap: 10px;
-  color: #555;
-  font: 500 12px/20px Arial, Helvetica, sans-serif;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  line-height: 140%;
   white-space: nowrap;
 }
 
@@ -254,9 +277,18 @@
   background: #777;
 }
 
+.viewJournal {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #0066c9;
+  font: 400 12px/20px var(--font-hind);
+  white-space: nowrap;
+}
+
 @media (max-width: 700px) {
   .card.card {
-    width: min(287px, 100%);
+    width: 100%;
     justify-self: center;
   }
 
@@ -265,15 +297,3 @@
   }
 }
 
-@media (max-width: 374px) {
-  .card.card {
-    padding: 16px;
-  }
-
-  .cover {
-    width: 100%;
-    height: auto;
-    flex-basis: auto;
-    aspect-ratio: 239 / 326;
-  }
-}
