@@ -1,0 +1,141 @@
+.button {
+  --button-blue: #0875d1;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: 500 14px/1 Arial, Helvetica, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--button-blue) 55%, white);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sizeSm {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.sizeMd {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.sizeLg {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.trailingIcon {
+  margin-left: -3px;
+}
+
+.iconButton {
+  width: 36px;
+  padding: 0;
+  color: #fff;
+  background: var(--button-blue);
+}
+
+.iconButton.sizeSm {
+  width: 32px;
+}
+
+.iconButton.sizeLg {
+  width: 44px;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: #0565b7;
+}
+
+.tertiary {
+  padding-inline: 4px;
+  color: var(--button-blue);
+  background: transparent;
+}
+
+.tertiary:hover:not(:disabled) {
+  color: #045da9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.secondary {
+  color: #0875d1;
+  background: #e1f0ff;
+}
+
+.secondary:hover:not(:disabled) {
+  background: #cce5ff;
+}
+
+.primary {
+  border-color: #0875d1;
+  color: #0875d1;
+  background: #06111d;
+}
+
+.primary:hover:not(:disabled) {
+  background: #102235;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 1.5s;
+  }
+}

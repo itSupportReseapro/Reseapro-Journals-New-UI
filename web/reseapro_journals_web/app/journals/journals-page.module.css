@@ -1,0 +1,312 @@
+.page {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding: 64px 24px 120px;
+  background: #fafafd;
+  color: #4d4d4d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container,
+.footerInner {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+}
+
+.intro h1 {
+  color: #0669ca;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.searchForm {
+  display: flex;
+  width: min(746px, 100%);
+  flex-direction: column;
+  margin-top: 34px;
+}
+
+.searchLabel {
+  margin-bottom: 16px;
+  color: #4b4b4b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.searchControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inputWrap {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.searchInput .searchControl {
+  height: 48px;
+  min-height: 48px;
+  padding-right: 44px;
+  border-color: #d3dceb;
+  border-radius: 5px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 14px;
+  right: 13px;
+  pointer-events: none;
+}
+
+.searchControls .findButton {
+  height: 48px;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: 4px;
+}
+
+.searchHint {
+  margin-top: 14px;
+  color: #555;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.letterButton {
+  position: relative;
+  min-width: 13px;
+  padding: 0 0 4px;
+  border: 0;
+  color: #4e4e4e;
+  background: transparent;
+  font: 400 16px/20px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.letterButton:focus-visible {
+  outline: 2px solid rgb(4 102 200 / 50%);
+  outline-offset: 3px;
+}
+
+.activeLetter {
+  color: #006acb;
+  font-weight: 600;
+}
+
+.activeLetter::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #006acb;
+  content: "";
+}
+
+.journalGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 287px);
+  justify-content: space-between;
+  row-gap: 60px;
+  margin-top: 82px;
+}
+
+.emptyState {
+  padding: 80px 0 140px;
+  color: #5c6672;
+  font-size: 16px;
+}
+
+.footer {
+  padding: 54px 24px 26px;
+  background: #0868c7;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  padding-bottom: 28px;
+  border-bottom: 1px dashed rgb(255 255 255 / 70%);
+}
+
+.footerBrandBlock {
+  max-width: 590px;
+}
+
+.footerLogo {
+  margin-bottom: 17px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: 1.5px;
+}
+
+.footerLogo span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.footerBrandBlock > p:last-child {
+  max-width: 590px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.subscribe h2 {
+  margin-bottom: 14px;
+  font: 600 25px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.subscribeForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.subscribeForm > div {
+  flex: 1;
+}
+
+.subscribeForm .subscribeButton {
+  height: 48px;
+  min-height: 48px;
+  border-radius: 4px;
+}
+
+.footerLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
+  gap: 42px;
+  padding: 26px 0 36px;
+}
+
+.footerLinks > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footerLinks h3 {
+  margin-bottom: 4px;
+  font: 600 17px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.footerLinks a,
+.footerLinks p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 21px;
+  border-top: 1px dashed rgb(255 255 255 / 70%);
+  font-size: 12px;
+}
+
+@media (max-width: 1280px) {
+  .journalGrid {
+    grid-template-columns: repeat(3, 287px);
+    justify-content: space-around;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 950px) {
+  .page {
+    padding-top: 48px;
+  }
+
+  .journalGrid {
+    grid-template-columns: repeat(2, 287px);
+    justify-content: space-evenly;
+  }
+
+  .footerTop {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footerLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 36px 16px 80px;
+  }
+
+  .intro h1 {
+    font-size: 26px;
+  }
+
+  .searchControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .findButton {
+    align-self: flex-start;
+  }
+
+  .alphabet {
+    gap: 14px;
+  }
+
+  .journalGrid {
+    grid-template-columns: minmax(0, 287px);
+    justify-content: center;
+    row-gap: 32px;
+    margin-top: 48px;
+  }
+
+  .footer {
+    padding: 40px 18px 22px;
+  }
+
+  .subscribeForm {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .subscribeForm .subscribeButton {
+    align-self: flex-start;
+  }
+
+  .footerLinks {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+  }
+}
