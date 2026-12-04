@@ -24,12 +24,22 @@
   isolation: isolate;
 }
 
+.coverImage {
+  z-index: -1;
+  object-fit: cover;
+}
+
 .cover::before,
 .cover::after,
 .artwork {
   position: absolute;
   z-index: -1;
   content: "";
+}
+
+.cover.coverWithImage::before,
+.cover.coverWithImage::after {
+  content: none;
 }
 
 .cover::before {

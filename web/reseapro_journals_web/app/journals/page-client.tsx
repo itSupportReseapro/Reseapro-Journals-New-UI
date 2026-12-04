@@ -7,40 +7,29 @@ import { PrimaryButton } from "@/assets/buttons";
 import { InputField } from "@/assets/textbox";
 import SearchIcon from "@/assets/icons/journal-icon/search.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
+import type { Journal } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
-
-const journalTypes = [
-  {
-    title: "Journal of Agriculture and Livestock Farming",
-    cover: "agriculture" as const,
-  },
-  {
-    title: "Journal of Artificial Intelligence and Robotics",
-    cover: "robotics" as const,
-  },
-  {
-    title: "Journal of Biochemical Sciences",
-    cover: "biochemistry" as const,
-  },
-  {
-    title: "Archives of Bioinformatics and Computational Biology",
-    cover: "bioinformatics" as const,
-  },
-];
-
-const journals = Array.from({ length: 24 }, (_, index) => ({
-  ...journalTypes[index % journalTypes.length],
-  id: index + 1,
-}));
 
 const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
-export default function AllJournalsPage() {
+export default function AllJournalsPage({
+  journals,
+  loadError,
+}: {
+  journals: Journal[];
+  loadError?: string;
+}) {
   const [query, setQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
 
   const filteredJournals = journals.filter((journal) => {
-    const searchText = `${journal.title} Life Science Open Access ${journal.cover}`.toLowerCase();
+    const searchText = [
+      journal.title,
+      journal.subject,
+      journal.access,
+      journal.coverTheme,
+      ...journal.keywords,
+    ].join(" ").toLowerCase();
     const matchesQuery = searchText.includes(query.trim().toLowerCase());
     const matchesLetter = activeLetter === "All" || journal.title.toUpperCase().startsWith(activeLetter);
     return matchesQuery && matchesLetter;
@@ -102,15 +91,20 @@ export default function AllJournalsPage() {
             </nav>
           </header>
 
-          {filteredJournals.length > 0 ? (
+          {loadError ? (
+            <p className={styles.emptyState} role="alert">{loadError}</p>
+          ) : filteredJournals.length > 0 ? (
             <section aria-label="Journal results" className={styles.journalGrid}>
               {filteredJournals.map((journal) => (
                 <JournalCard
-                  cover={journal.cover}
+                  access={journal.access}
+                  coverImage={journal.coverImage}
+                  coverTheme={journal.coverTheme}
                   key={journal.id}
+                  issue={journal.issue}
+                  subject={journal.subject}
                   title={journal.title}
-                  volume="3"
-                  issue="1"
+                  volume={journal.volume}
                 />
               ))}
             </section>

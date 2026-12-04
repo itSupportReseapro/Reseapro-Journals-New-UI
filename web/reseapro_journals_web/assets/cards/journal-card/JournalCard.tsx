@@ -2,15 +2,17 @@ import Image from "next/image";
 import { Card } from "@/assets/cards";
 import IssueIcon from "@/assets/icons/journal-icon/issue.svg";
 import VolumeIcon from "@/assets/icons/journal-icon/volume.svg";
+import type { JournalCoverTheme } from "@/lib/journals/types";
 import styles from "./journal-card.module.css";
 
 export type JournalCardProps = {
   title: string;
-  cover: "agriculture" | "robotics" | "biochemistry" | "bioinformatics";
-  subject?: string;
-  access?: string;
-  volume?: string;
-  issue?: string;
+  coverTheme: JournalCoverTheme;
+  coverImage?: string;
+  subject: string;
+  access: string;
+  volume: string;
+  issue: string;
 };
 
 const coverLabels = {
@@ -29,11 +31,12 @@ const coverMarks = {
 
 export default function JournalCard({
   title,
-  cover,
-  subject = "Life Science",
-  access = "Open Access",
-  volume = "3",
-  issue = "1",
+  coverTheme,
+  coverImage,
+  subject,
+  access,
+  volume,
+  issue,
 }: JournalCardProps) {
   return (
     <Card
@@ -45,19 +48,32 @@ export default function JournalCard({
       variant="plain"
     >
       <div
-        aria-label={`${coverLabels[cover]} journal cover artwork`}
-        className={`${styles.cover} ${styles[cover]}`}
+        aria-label={`${title} journal cover`}
+        className={`${styles.cover} ${styles[coverTheme]} ${coverImage ? styles.coverWithImage : ""}`}
         role="img"
       >
-        <div className={styles.coverTopline}>
-          <span className={styles.coverBrand}>RESEAPRO<br />JOURNALS</span>
-          <span aria-hidden="true" className={styles.coverSeal}>
-            {coverMarks[cover]}
-          </span>
-        </div>
-        <span className={styles.coverTitle}>{coverLabels[cover]}</span>
-        <span className={styles.coverUrl}>www.reseaprojournals.com</span>
-        <span aria-hidden="true" className={styles.artwork} />
+        {coverImage ? (
+          <Image
+            alt=""
+            className={styles.coverImage}
+            fill
+            sizes="(max-width: 700px) 239px, 239px"
+            src={coverImage}
+            unoptimized
+          />
+        ) : (
+          <>
+            <div className={styles.coverTopline}>
+              <span className={styles.coverBrand}>RESEAPRO<br />JOURNALS</span>
+              <span aria-hidden="true" className={styles.coverSeal}>
+                {coverMarks[coverTheme]}
+              </span>
+            </div>
+            <span className={styles.coverTitle}>{coverLabels[coverTheme]}</span>
+            <span className={styles.coverUrl}>www.reseaprojournals.com</span>
+            <span aria-hidden="true" className={styles.artwork} />
+          </>
+        )}
       </div>
 
       <div className={styles.details}>
