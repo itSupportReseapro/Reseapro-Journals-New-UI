@@ -1,5 +1,6 @@
 :root {
   --background: #ffffff;
+  --bg: #F0EFEB;
   --foreground: #171717;
   --text-secondary: #4d4d4d;
   --font-family-body: var(--font-hind);
@@ -22,6 +23,11 @@
   --letter-color: #4d4d4d;
   --label-font-size: 16px;
   --label-line-height: 140%;
+  --nav-font-family: var(--font-hind);
+  --nav-font-size: 14px;
+  --nav-font-weight: 500;
+  --nav-line-height: 140%;
+  --nav-color: #4d4d4d;
   --heading-font-family: var(--font-cardo);
   --heading-font-size: 24px;
   --heading-font-weight: 700;

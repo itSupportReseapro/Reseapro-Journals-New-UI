@@ -83,7 +83,12 @@
   border: 0;
   color: #454545;
   background: transparent;
-  font: 400 13px/20px var(--font-hind);
+  color: var(--nav-color);
+  font-family: var(--nav-font-family);
+  font-size: var(--nav-font-size);
+  font-style: normal;
+  font-weight: var(--nav-font-weight);
+  line-height: var(--nav-line-height);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -171,6 +176,11 @@
   margin-left: auto;
 }
 
+.mobileActions,
+.mobileMenu {
+  display: none;
+}
+
 .actions .loginButton {
   width: 149px;
   min-width: 149px;
@@ -179,7 +189,10 @@
   gap: 8px;
   border: 1px solid #0466c8;
   border-radius: 4px;
-  font-size: 13px;
+  font-family: var(--nav-font-family);
+  font-size: var(--nav-font-size);
+  font-weight: var(--nav-font-weight);
+  line-height: var(--nav-line-height);
   color: #0466c8;
   background: #fff;
 }
@@ -196,7 +209,10 @@
   gap: 8px;
   border: 1px solid #0466c8;
   border-radius: 4px;
-  font-size: 13px;
+  font-family: var(--nav-font-family);
+  font-size: var(--nav-font-size);
+  font-weight: var(--nav-font-weight);
+  line-height: var(--nav-line-height);
   color: #fff;
   background: #0466c8;
 }
@@ -380,6 +396,11 @@
 
 @media (max-width: 560px) {
   .mainInner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .mainInner {
     width: calc(100% - 28px);
   }
 
@@ -450,6 +471,21 @@
     grid-column: 3;
     grid-row: 1;
   }
+}
+
+@media (max-width: 560px) {
+  .mainInner { width: 100%; min-height: 60px; padding: 16px 20px; }
+  .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
+  .logo, .logoImage { width: 160px; height: auto; margin: 0; }
+  .navigation, .actions { display: none; }
+  .mobileActions { display: flex; align-items: center; gap: 20px; }
+  .mobileSearchButton, .mobileMenuButton { display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .mobileMenuButton img { display: block; }
+  .mobileMenu { display: block; padding: 16px 20px 20px; border-top: 1px solid #dbdbdb; background: #fff; }
+  .mobileNavigation { display: grid; gap: 4px; }
+  .mobileNavigation .navEntry { justify-content: space-between; padding: 12px 0; }
+  .mobileMenuActions { display: grid; gap: 10px; margin-top: 12px; }
+  .mobileMenuActions button { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

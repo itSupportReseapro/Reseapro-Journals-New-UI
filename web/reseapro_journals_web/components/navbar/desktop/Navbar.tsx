@@ -16,6 +16,8 @@ import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
 import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
 import ChevronIcon from "@/assets/icons/navbar-icon/dropdown-arrow.svg";
 import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
+import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
+import MobileSearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import styles from "./navbar.module.css";
@@ -90,6 +92,7 @@ export default function Navbar({
   onSearch,
 }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
@@ -169,8 +172,31 @@ export default function Navbar({
               {submitLabel}
             </PrimaryButton>
           </div>
+
+          <div className={styles.mobileActions}>
+            <button aria-label="Search" className={styles.mobileSearchButton} onClick={() => setSearchOpen((open) => !open)} type="button">
+              <Image src={MobileSearchIcon} width={24} height={24} alt="" aria-hidden="true" />
+            </button>
+            <button aria-expanded={mobileMenuOpen} aria-label="Open menu" className={styles.mobileMenuButton} onClick={() => setMobileMenuOpen((open) => !open)} type="button">
+              <Image src={SideMenuIcon} width={24} height={24} alt="" aria-hidden="true" />
+            </button>
+          </div>
+
         </div>
       </div>
+
+      {mobileMenuOpen && (
+        <div className={styles.mobileMenu}>
+          <nav aria-label="Mobile navigation" className={styles.mobileNavigation}>
+            {navigationItems.map((item, index) => <NavEntry item={item} key={item.id ?? `${item.label}-${index}`} />)}
+          </nav>
+          <div className={styles.mobileMenuActions}>
+            <SecondaryButton className={styles.loginButton} leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />} onClick={() => navigateTo(loginHref)} size="md">{loginLabel}</SecondaryButton>
+            <PrimaryButton className={styles.submitButton} leftIcon={null} onClick={() => navigateTo(submitHref)} rightIcon={<Image src={SubmitArrowIcon} width={20} height={20} alt="" />} size="md">{submitLabel}</PrimaryButton>
+            <SecondaryButton className={styles.advanceButton} leftIcon={<Image src={AdvancedSearchIcon} width={20} height={20} alt="" />} onClick={() => navigateTo(advanceSearchHref)} rightIcon={null} size="md">{advanceSearchLabel}</SecondaryButton>
+          </div>
+        </div>
+      )}
 
       <div
         aria-hidden={!searchOpen}

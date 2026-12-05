@@ -1,7 +1,7 @@
 .page {
   flex: 1 0 auto;
   min-height: 0;
-  padding: 32px 24px 40px;
+  padding: 16px 24px 40px;
   background: #f0efeb;
   color: #4d4d4d;
   font-family: var(--font-hind);
@@ -57,7 +57,7 @@
 }
 
 .searchLabel {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   color: var(--text-secondary);
   font-family: var(--font-hind);
   font-size: var(--label-font-size);
@@ -168,8 +168,8 @@
 
 .letterHeading {
   display: inline-block;
-  margin: 0 0 12px;
-  padding-bottom: 3px;
+  margin: 6px 0 6px;
+  padding-bottom: 0;
   color: #0669ca;
   font-size: 16px;
   font-weight: 600;
@@ -179,7 +179,7 @@
 
 .journalGroupCards {
   display: grid;
-  gap: 32px;
+  gap: 8px;
 }
 
 .emptyState {
@@ -331,7 +331,7 @@
 
 @media (max-width: 950px) {
   .page {
-    padding-top: 32px;
+    padding-top: 16px;
   }
 
   .journalGrid {
@@ -355,7 +355,7 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 36px 16px 80px;
+    padding: 16px 16px 80px;
   }
 
   .searchSection h1 {
@@ -372,7 +372,10 @@
   }
 
   .alphabet {
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(12, max-content);
+    column-gap: 16px;
+    row-gap: 20px;
   }
 
   .journalGrid {
@@ -387,9 +390,10 @@
   }
 
   .alphabet {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(12, max-content);
+    column-gap: 16px;
+    row-gap: 20px;
     margin-top: 24px;
   }
 
