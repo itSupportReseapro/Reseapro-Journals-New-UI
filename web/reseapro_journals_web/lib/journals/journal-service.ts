@@ -214,3 +214,16 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   };
 });
 
+/** Resolves a journal route identifier as either its public id or slug. */
+export const getJournalByIdentifier = cache(async function getJournalByIdentifier(identifier: string): Promise<Journal | null> {
+  const bySlug = await getJournalBySlug(identifier);
+  if (bySlug) return bySlug;
+  if (!isJournalApiConfigured()) return null;
+
+  const response = await fetchPublicJournals({ limit: 1000 });
+  const record = response.data.find(
+    (journal) => journal.public_id === identifier || journal.journal_code === identifier,
+  );
+  return record ? getJournalBySlug(record.slug) : null;
+});
+

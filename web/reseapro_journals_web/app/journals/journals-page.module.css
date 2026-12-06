@@ -13,7 +13,7 @@
 }
 
 .footerInner {
-  width: min(1280px, 100%);
+  width: min(1140px, 100%);
   margin-inline: auto;
 }
 
@@ -154,7 +154,6 @@
 .journalGrid {
   display: grid;
   width: min(1140px, 100%);
-  min-height: 1264px;
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   justify-items: center;
@@ -202,21 +201,6 @@
   margin-top: 16px;
   color: #5c6672;
   font-size: 14px;
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 32px;
-  color: #4d4d4d;
-  font-size: 14px;
-}
-
-.pagination > div {
-  display: flex;
-  gap: 10px;
 }
 
 .footer {
@@ -323,10 +307,6 @@
     justify-content: stretch;
   }
 
-  .pagination {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 @media (max-width: 950px) {

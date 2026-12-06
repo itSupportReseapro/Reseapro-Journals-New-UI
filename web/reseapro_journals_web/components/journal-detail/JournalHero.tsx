@@ -11,7 +11,6 @@ export default function JournalHero({ journal }: { journal: Journal }) {
         <div className={styles.heroCover}>
           <JournalCover
             coverImage={journal.coverImage}
-            coverTheme={journal.coverTheme}
             title={journal.title}
             variant="hero"
           />

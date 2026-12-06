@@ -18,7 +18,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
           <JournalBreadcrumbs title={journal.title} />
         </div>
         <JournalHero journal={journal} />
-        <JournalNavigation items={journal.navigation} />
+        <JournalNavigation items={journal.navigation} journalId={journal.id} />
         <div className={styles.container}>
           <div className={styles.overviewGrid}>
             <JournalAbout aimAndScope={journal.aimAndScope} paragraphs={journal.about} />

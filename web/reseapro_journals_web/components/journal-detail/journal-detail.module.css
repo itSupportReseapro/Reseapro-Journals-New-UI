@@ -102,7 +102,7 @@
   min-height: 56px;
   align-items: center;
   gap: 26px;
-  overflow-x: auto;
+  overflow: visible;
   margin-inline: auto;
   scrollbar-width: thin;
 }
@@ -117,6 +117,59 @@
   color: #4c4c4c;
   font-size: 14px;
   white-space: nowrap;
+}
+
+.journalNavDropdown {
+  position: relative;
+  display: flex;
+  height: 56px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.journalNavDropdown > summary {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.journalNavDropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.journalNavMenu {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  min-width: 180px;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgb(27 41 58 / 12%);
+}
+
+.journalNavMenu a {
+  padding: 8px 10px;
+  color: #4c4c4c;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.journalNavMenu a:hover {
+  color: #0466c8;
+  background: #f2f8ff;
+}
+
+.activeJournalNavOption {
+  color: #0466c8 !important;
+  background: #f2f8ff;
+  font-weight: 600;
 }
 
 .activeJournalNavLink {
@@ -386,6 +439,173 @@ a.indexingItem:hover {
   color: #0466c8;
   font-weight: 600;
 }
+
+.editorProfileCard {
+  position: relative;
+  width: 100%;
+  margin-top: 0;
+  padding: 16px;
+  border: 1.5px solid #dedede;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.editorProfileCardCollapsed {
+  height: 197px;
+  min-height: 197px;
+}
+
+.editorProfileCardCollapsed .editorProfileContent {
+  min-height: 0;
+}
+
+.editorProfileList {
+  display: grid;
+  gap: 16px;
+}
+
+.editorIntro {
+  margin: 16px 0;
+  color: var(--editor-intro-color);
+  font-family: var(--editor-intro-font-family);
+  font-size: var(--editor-intro-font-size);
+  font-style: normal;
+  font-weight: var(--editor-intro-font-weight);
+  line-height: var(--editor-intro-line-height);
+  letter-spacing: 0%;
+}
+
+.policySection {
+  margin-top: 9px;
+}
+
+.policySection h2 {
+  color: var(--journal-subtitle-color);
+  font-family: var(--journal-subtitle-font-family);
+  font-size: var(--journal-subtitle-font-size);
+  font-style: normal;
+  font-weight: var(--journal-subtitle-font-weight);
+  line-height: var(--journal-subtitle-line-height);
+  letter-spacing: 0%;
+}
+
+.policyNormalTitle {
+  font-family: var(--journal-paragraph-font-family) !important;
+  font-style: normal !important;
+  font-weight: var(--journal-paragraph-font-weight) !important;
+}
+
+.policySection p {
+  margin-top: 4px;
+  text-align: justify;
+  white-space: normal;
+  color: var(--journal-paragraph-color);
+  font-family: var(--journal-paragraph-font-family);
+  font-size: var(--journal-paragraph-font-size);
+  font-style: normal;
+  font-weight: var(--journal-paragraph-font-weight);
+  line-height: var(--journal-paragraph-line-height);
+  letter-spacing: 0%;
+}
+
+.policyList {
+  margin: 8px 0 0 24px;
+  text-align: left;
+  color: var(--journal-paragraph-color);
+  font-family: var(--journal-paragraph-font-family);
+  font-size: var(--journal-paragraph-font-size);
+  line-height: var(--journal-paragraph-line-height);
+}
+
+.policyList li {
+  padding-left: 4px;
+}
+
+.editorialTitle {
+  margin-top: var(--journal-section-title-margin-top);
+}
+
+.editorProfileContent {
+  display: grid;
+  width: 1097px;
+  max-width: 100%;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  margin-inline: auto;
+}
+
+.editorProfileDetails {
+  min-width: 0;
+}
+
+.editorProfileHeader {
+  display: flex;
+  align-items: flex-start;
+}
+
+.editorAvatar {
+  display: grid;
+  width: 108px;
+  height: 126px;
+  flex: 0 0 108px;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #163e62, #1687c9);
+  color: #fff;
+  font: 700 18px/1 var(--heading-font-family);
+}
+
+.editorIdentity { min-width: 0; }
+.editorSubtitle {
+  color: var(--editor-subtitle-color) !important;
+  font-family: var(--editor-subtitle-font-family) !important;
+  font-size: var(--editor-subtitle-font-size) !important;
+  font-style: normal;
+  font-weight: var(--editor-subtitle-font-weight) !important;
+  line-height: var(--editor-subtitle-line-height) !important;
+  letter-spacing: var(--editor-subtitle-letter-spacing);
+}
+.editorIdentity h2 {
+  color: var(--editor-profile-title-color);
+  font-family: var(--editor-profile-title-font-family);
+  font-size: var(--editor-profile-title-font-size);
+  font-weight: var(--editor-profile-title-font-weight);
+  line-height: var(--editor-profile-title-line-height);
+  letter-spacing: var(--editor-profile-title-letter-spacing);
+}
+.editorIdentity p, .editorIdentity a { display: block; margin-top: 5px; color: #4d4d4d; font-size: 12px; line-height: 1.4; }
+.editorIdentity a { display: inline-flex; align-items: center; gap: 4px; color: #777; text-decoration: none; }
+.editorContactLabel,
+.editorContactValue {
+  font-family: var(--editor-contact-font-family);
+  font-size: var(--editor-contact-font-size);
+  font-style: normal;
+  line-height: var(--editor-contact-line-height);
+  letter-spacing: 0%;
+  color: var(--editor-contact-color);
+}
+
+.editorContactLabel { font-weight: var(--editor-contact-label-weight); }
+.editorContactValue { font-weight: var(--editor-contact-value-weight); }
+.editorBiography { margin-top: 12px; padding-top: 8px; padding-bottom: 16px; border-top: 1px solid #0466c8; }
+.editorBiography h3 {
+  color: var(--editor-biography-heading-color);
+  font-family: var(--editor-biography-heading-font-family);
+  font-size: var(--editor-biography-heading-font-size);
+  font-style: normal;
+  font-weight: var(--editor-biography-heading-font-weight);
+  line-height: var(--editor-biography-heading-line-height);
+}
+.editorBiography p {
+  margin-top: 8px;
+  color: var(--editor-biography-content-color);
+  font-family: var(--editor-biography-content-font-family);
+  font-size: var(--editor-biography-content-font-size);
+  font-style: normal;
+  font-weight: var(--editor-biography-content-font-weight);
+  line-height: var(--editor-biography-content-line-height);
+}
+.editorToggle { position: absolute; right: 14px; bottom: 10px; font-size: 11px; }
 
 @media (max-width: 1100px) {
   .overviewGrid {

@@ -20,6 +20,7 @@ export type JournalNavigationItem = {
   label: string;
   href?: string;
   hasDropdown?: boolean;
+  children?: Array<{ id: string; label: string; href?: string }>;
 };
 
 export type JournalIndexingDatabase = {
@@ -44,6 +45,17 @@ export type JournalContentBlock = {
   isHtml: boolean;
   seoTitle?: string;
   seoDescription?: string;
+  items?: string[];
+  listType?: "bullet" | "ordered";
+};
+
+export type EditorialProfile = {
+  id: string;
+  name: string;
+  designation: string;
+  email?: string;
+  biography?: string;
+  image?: string;
 };
 
 export type LatestJournalArticle = {
@@ -78,6 +90,10 @@ export type Journal = {
   indexingDatabases?: JournalIndexingDatabase[];
   metrics?: JournalMetric[];
   latestArticles?: LatestJournalArticle[];
+  editorialInChief?: EditorialProfile[];
+  editorialBoard?: EditorialProfile[];
+  editorialPanel?: JournalContentBlock[];
+  publicationPolicies?: Record<string, JournalContentBlock[]>;
 };
 
 export type JournalSummary = Pick<Journal, "id" | "title" | "coverTheme" | "access" | "keywords"> & {

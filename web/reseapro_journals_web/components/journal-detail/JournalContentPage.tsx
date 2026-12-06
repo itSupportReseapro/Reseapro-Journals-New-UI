@@ -1,0 +1,43 @@
+import type { Journal } from "@/lib/journals/types";
+import SiteFooter from "@/components/site-footer/SiteFooter";
+import JournalBreadcrumbs from "./JournalBreadcrumbs";
+import JournalHero from "./JournalHero";
+import JournalNavigation from "./JournalNavigation";
+import styles from "./journal-detail.module.css";
+
+export default function JournalContentPage({
+  journal,
+  title,
+  activeId,
+  content = "This information will be supplied by the journal API.",
+  sections,
+  orderedLists = false,
+}: {
+  journal: Journal;
+  title: string;
+  activeId: string;
+  content?: string;
+  sections?: Array<{ title: string; content: string; items?: string[]; normalTitle?: boolean }>;
+  orderedLists?: boolean;
+}) {
+  return (
+    <>
+      <main className={styles.page}>
+        <div className={styles.container}><JournalBreadcrumbs title={journal.title} /></div>
+        <JournalHero journal={journal} />
+        <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} />
+        <div className={styles.container}>
+          <section className={styles.aboutSection} id={activeId}>
+            <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>{title}</h1>
+            {sections?.length ? sections.filter((section, index, all) => all.findIndex((candidate) => candidate.title === section.title && candidate.content === section.content && candidate.items?.join("|") === section.items?.join("|")) === index).map((section, sectionIndex) => <section className={styles.policySection} key={`${section.title || "section"}-${sectionIndex}`}>
+              {section.title ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
+              <p>{section.content}</p>
+              {section.items?.length ? (orderedLists ? <ol className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ol> : <ul className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>) : null}
+            </section>) : <section className={styles.policySection}><p>{content}</p></section>}
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
