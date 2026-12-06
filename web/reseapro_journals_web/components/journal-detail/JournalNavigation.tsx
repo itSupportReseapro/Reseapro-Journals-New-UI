@@ -49,10 +49,14 @@ export default function JournalNavigation({
   activeId?: string;
 }) {
   const pathname = usePathname();
+  const fallbackMenuIds = ["aim-scope", "editorial-panel", "publication-policies"];
   const sourceItems = items?.length
-    ? items.some((item) => item.id === "editorial-panel")
-      ? items
-      : [...items, defaultItems.find((item) => item.id === "editorial-panel")!]
+    ? [
+        ...items,
+        ...fallbackMenuIds
+          .filter((id) => !items.some((item) => item.id === id))
+          .map((id) => defaultItems.find((item) => item.id === id)!),
+      ]
     : defaultItems;
   const fallbackItems = new Map(defaultItems.map((item) => [item.id, item]));
   const navigationItems = sourceItems.map((item) => {

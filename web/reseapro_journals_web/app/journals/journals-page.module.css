@@ -1,10 +1,10 @@
 .page {
   flex: 1 0 auto;
   min-height: 0;
-  padding: 16px 24px 40px;
-  background: #f0efeb;
-  color: #4d4d4d;
-  font-family: var(--font-hind);
+  padding: var(--spacing-16) var(--spacing-24) var(--spacing-40);
+  background: var(--color-f0efeb);
+  color: var(--4d4d4d);
+  font-family: var(--font-family-body);
 }
 
 .container {
@@ -27,7 +27,7 @@
   width: 100%;
   height: 70px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
+  gap: var(--spacing-48);
   align-items: start;
 }
 
@@ -37,16 +37,16 @@
   left: 50%;
   width: 1px;
   height: 70px;
-  background: #b8b8b8;
+  background: var(--b8b8b8);
   content: "";
   transform: translateX(-50%);
 }
 
 .searchSection h1 {
-  color: #0669ca;
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1.25;
+  color: var(--color-0669ca);
+  font-size: var(--font-size-30);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-1-25);
 }
 
 .searchForm {
@@ -57,9 +57,9 @@
 }
 
 .searchLabel {
-  margin-bottom: 4px;
+  margin-bottom: var(--spacing-4);
   color: var(--text-secondary);
-  font-family: var(--font-hind);
+  font-family: var(--font-family-body);
   font-size: var(--label-font-size);
   font-style: normal;
   font-weight: var(--font-weight-regular);
@@ -69,7 +69,7 @@
 .searchControls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-12);
 }
 
 .inputWrap {
@@ -97,13 +97,13 @@
   height: 48px;
   min-height: 48px;
   padding-inline: 16px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .searchHint {
   display: none;
-  color: #555;
-  font-size: 14px;
+  color: var(--color-555);
+  font-size: var(--font-size-b2);
   line-height: 20px;
 }
 
@@ -111,14 +111,14 @@
   display: grid;
   grid-template-columns: repeat(16, max-content);
   align-items: center;
-  gap: 20px;
+  gap: var(--spacing-20);
   margin-top: 0;
 }
 
 .letterButton {
   position: relative;
   min-width: 13px;
-  padding: 0 0 4px;
+  padding: 0 0 var(--spacing-4);
   border: 0;
   color: var(--letter-color);
   background: transparent;
@@ -132,13 +132,13 @@
 }
 
 .letterButton:focus-visible {
-  outline: 2px solid rgb(4 102 200 / 50%);
+  outline: 2px solid var(--color-rgb-4-102-200-50);
   outline-offset: 3px;
 }
 
 .activeLetter {
-  color: #006acb;
-  font-weight: 600;
+  color: var(--color-006acb);
+  font-weight: var(--font-weight-semibold);
 }
 
 .activeLetter::after {
@@ -147,7 +147,7 @@
   bottom: 0;
   left: 0;
   height: 1px;
-  background: #006acb;
+  background: var(--color-006acb);
   content: "";
 }
 
@@ -157,7 +157,7 @@
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   justify-items: center;
-  gap: 32px;
+  gap: var(--spacing-32);
   margin-top: 0;
 }
 
@@ -167,24 +167,24 @@
 
 .letterHeading {
   display: inline-block;
-  margin: 6px 0 6px;
+  margin: var(--spacing-6) 0 var(--spacing-6);
   padding-bottom: 0;
-  color: #0669ca;
-  font-size: 16px;
-  font-weight: 600;
+  color: var(--color-0669ca);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-semibold);
   line-height: 20px;
-  border-bottom: 1px solid #0669ca;
+  border-bottom: 1px solid var(--color-0669ca);
 }
 
 .journalGroupCards {
   display: grid;
-  gap: 8px;
+  gap: var(--spacing-8);
 }
 
 .emptyState {
   padding: 80px 0 140px;
-  color: #5c6672;
-  font-size: 16px;
+  color: var(--color-5c6672);
+  font-size: var(--font-size-b1);
 }
 
 .apiState {
@@ -193,29 +193,29 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 14px;
-  color: #5c6672;
+  gap: var(--spacing-14);
+  color: var(--color-5c6672);
 }
 
 .loadingStatus {
-  margin-top: 16px;
-  color: #5c6672;
-  font-size: 14px;
+  margin-top: var(--spacing-16);
+  color: var(--color-5c6672);
+  font-size: var(--font-size-b2);
 }
 
 .footer {
-  padding: 54px 24px 26px;
-  background: #0868c7;
-  color: #fff;
-  font-family: var(--font-hind);
+  padding: var(--spacing-54) var(--spacing-24) var(--spacing-26);
+  background: var(--color-0868c7);
+  color: var(--ffffff);
+  font-family: var(--font-family-body);
 }
 
 .footerTop {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 72px;
-  padding-bottom: 28px;
-  border-bottom: 1px dashed rgb(255 255 255 / 70%);
+  padding-bottom: var(--spacing-28);
+  border-bottom: 1px dashed var(--color-rgb-255-255-255-70);
 }
 
 .footerBrandBlock {
@@ -224,37 +224,37 @@
 
 .footerLogo {
   margin-bottom: 17px;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-bold);
   line-height: 21px;
   letter-spacing: 1.5px;
 }
 
 .footerLogo span {
-  font-family: var(--font-cardo);
-  font-size: 36px;
-  font-weight: 700;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-36);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0;
 }
 
 .footerBrandBlock > p:last-child {
   max-width: 590px;
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: var(--font-size-b1);
+  line-height: var(--line-height-1-8);
 }
 
 .subscribe h2 {
-  margin-bottom: 14px;
-  font: 600 25px/1.3 var(--font-cardo);
+  margin-bottom: var(--spacing-14);
+  font: var(--font-weight-semibold) var(--font-size-25)/var(--line-height-1-3) var(--font-family-heading);
 }
 
 .subscribeForm {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 4px;
-  background: #fff;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-sm);
+  background: var(--ffffff);
 }
 
 .subscribeForm > div {
@@ -264,41 +264,41 @@
 .subscribeForm .subscribeButton {
   height: 48px;
   min-height: 48px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .footerLinks {
   display: grid;
   grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
   gap: 42px;
-  padding: 26px 0 36px;
+  padding: var(--spacing-26) 0 var(--spacing-36);
 }
 
 .footerLinks > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--spacing-14);
 }
 
 .footerLinks h3 {
-  margin-bottom: 4px;
-  font: 600 17px/1.3 var(--font-cardo);
+  margin-bottom: var(--spacing-4);
+  font: var(--font-weight-semibold) var(--font-size-17)/var(--line-height-1-3) var(--font-family-heading);
 }
 
 .footerLinks a,
 .footerLinks p {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--font-size-b2);
+  line-height: var(--line-height-1-6);
 }
 
 .footerBottom {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--spacing-20);
   padding-top: 21px;
-  border-top: 1px dashed rgb(255 255 255 / 70%);
-  font-size: 12px;
+  border-top: 1px dashed var(--color-rgb-255-255-255-70);
+  font-size: var(--font-size-b3);
 }
 
 @media (max-width: 1280px) {
@@ -311,7 +311,7 @@
 
 @media (max-width: 950px) {
   .page {
-    padding-top: 16px;
+    padding-top: var(--spacing-16);
   }
 
   .journalGrid {
@@ -325,7 +325,7 @@
 
   .footerTop {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: var(--spacing-32);
   }
 
   .footerLinks {
@@ -335,11 +335,11 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 16px 16px 80px;
+    padding: var(--spacing-16) var(--spacing-16) 80px;
   }
 
   .searchSection h1 {
-    font-size: 26px;
+    font-size: var(--font-size-26);
   }
 
   .searchControls {
@@ -354,15 +354,15 @@
   .alphabet {
     display: grid;
     grid-template-columns: repeat(12, max-content);
-    column-gap: 16px;
-    row-gap: 20px;
+    column-gap: var(--spacing-16);
+    row-gap: var(--spacing-20);
   }
 
   .journalGrid {
     grid-template-columns: minmax(0, 1fr);
     justify-content: stretch;
-    row-gap: 16px;
-    margin-top: 48px;
+    row-gap: var(--spacing-16);
+    margin-top: var(--spacing-48);
   }
 
   .searchSection {
@@ -372,13 +372,13 @@
   .alphabet {
     display: grid;
     grid-template-columns: repeat(12, max-content);
-    column-gap: 16px;
-    row-gap: 20px;
-    margin-top: 24px;
+    column-gap: var(--spacing-16);
+    row-gap: var(--spacing-20);
+    margin-top: var(--spacing-24);
   }
 
   .footer {
-    padding: 40px 18px 22px;
+    padding: var(--spacing-40) var(--spacing-18) 22px;
   }
 
   .subscribeForm {
@@ -392,7 +392,7 @@
 
   .footerLinks {
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: var(--spacing-26);
   }
 
   .footerBottom {

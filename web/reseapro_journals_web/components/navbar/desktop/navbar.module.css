@@ -2,13 +2,13 @@
   position: relative;
   z-index: 20;
   width: 100%;
-  background: #fff;
-  color: #444;
-  font-family: var(--font-hind);
+  background: var(--ffffff);
+  color: var(--color-444);
+  font-family: var(--font-family-body);
 }
 
 .mainRow {
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--color-e5e5e5);
 }
 
 .mainInner {
@@ -23,7 +23,7 @@
   display: flex;
   flex: 0 0 655.3665px;
   align-items: center;
-  gap: 40px;
+  gap: var(--spacing-40);
   min-width: 0;
 }
 
@@ -78,10 +78,10 @@
   min-height: 20px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--spacing-8);
   padding: 0;
   border: 0;
-  color: #454545;
+  color: var(--color-454545);
   background: transparent;
   color: var(--nav-color);
   font-family: var(--nav-font-family);
@@ -106,7 +106,7 @@
 }
 
 .searchActive {
-  color: #0875d1;
+  color: var(--color-0875d1);
 }
 
 .searchActive::after {
@@ -115,13 +115,13 @@
   bottom: 0;
   left: 0;
   height: 1px;
-  background: #0875d1;
+  background: var(--color-0875d1);
   content: "";
 }
 
 .searchToggle:focus-visible,
 .navEntry:focus-visible {
-  outline: 2px solid rgb(4 102 200 / 45%);
+  outline: 2px solid var(--color-rgb-4-102-200-45);
   outline-offset: 3px;
 }
 
@@ -141,38 +141,38 @@
   display: flex;
   min-width: 180px;
   flex-direction: column;
-  padding: 6px;
-  border: 1px solid #e2e7ed;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgb(20 40 60 / 12%);
+  padding: var(--spacing-6);
+  border: 1px solid var(--color-e2e7ed);
+  border-radius: var(--radius-6);
+  background: var(--ffffff);
+  box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
 }
 
 .dropdownLink {
-  padding: 9px 10px;
-  border-radius: 4px;
-  color: #414b56;
-  font-size: 13px;
+  padding: 9px var(--spacing-10);
+  border-radius: var(--radius-sm);
+  color: var(--color-414b56);
+  font-size: var(--font-size-13);
   text-decoration: none;
 }
 
 .dropdownTitle {
-  padding: 9px 10px 7px;
-  color: #0466c8;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 9px var(--spacing-10) 7px;
+  color: var(--0466c8);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
 }
 
 .dropdownLink:hover {
-  background: #f1f7fd;
-  color: #0875d1;
+  background: var(--color-f1f7fd);
+  color: var(--color-0875d1);
 }
 
 .actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-12);
   margin-left: auto;
 }
 
@@ -185,41 +185,41 @@
   width: 149px;
   min-width: 149px;
   height: 36px;
-  padding: 8px 12px;
-  gap: 8px;
-  border: 1px solid #0466c8;
-  border-radius: 4px;
+  padding: var(--spacing-8) var(--spacing-12);
+  gap: var(--spacing-8);
+  border: 1px solid var(--0466c8);
+  border-radius: var(--radius-sm);
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
   line-height: var(--nav-line-height);
-  color: #0466c8;
-  background: #fff;
+  color: var(--0466c8);
+  background: var(--ffffff);
 }
 
 .actions .loginButton:hover:not(:disabled) {
-  background: #f2f8ff;
+  background: var(--color-f2f8ff);
 }
 
 .actions .submitButton {
   width: 168px;
   min-width: 168px;
   height: 36px;
-  padding: 8px 12px;
-  gap: 8px;
-  border: 1px solid #0466c8;
-  border-radius: 4px;
+  padding: var(--spacing-8) var(--spacing-12);
+  gap: var(--spacing-8);
+  border: 1px solid var(--0466c8);
+  border-radius: var(--radius-sm);
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
   line-height: var(--nav-line-height);
-  color: #fff;
-  background: #0466c8;
+  color: var(--ffffff);
+  background: var(--0466c8);
 }
 
 .actions .submitButton:hover:not(:disabled) {
-  border-color: #0459ad;
-  background: #0459ad;
+  border-color: var(--color-0459ad);
+  background: var(--color-0459ad);
 }
 
 .actions .submitButton > span:last-child {
@@ -242,7 +242,7 @@
 .searchPanelOpen {
   grid-template-rows: 1fr;
   border-bottom-width: 1px;
-  border-bottom-color: #e5e5e5;
+  border-bottom-color: var(--color-e5e5e5);
   opacity: 1;
   visibility: visible;
 }
@@ -259,7 +259,7 @@
   min-height: 60px;
   grid-template-columns: minmax(0, 600px) 36px 150px minmax(20px, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-12);
   margin-inline: auto;
   padding-left: 165px;
   transform: translateY(-7px);
@@ -279,10 +279,10 @@
   width: 100%;
   height: 36px;
   min-height: 36px;
-  gap: 10px;
-  padding: 0 12px;
-  border: 1px solid #dbdbdb;
-  border-radius: 4px;
+  gap: var(--spacing-10);
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--dbdbdb);
+  border-radius: var(--radius-sm);
 }
 
 .searchForm .searchSubmit {
@@ -290,11 +290,11 @@
   height: 36px;
   min-height: 36px;
   gap: 0;
-  background: #0466c8;
+  background: var(--0466c8);
 }
 
 .searchForm .searchSubmit:hover:not(:disabled) {
-  background: #0459ad;
+  background: var(--color-0459ad);
 }
 
 .searchForm .advanceButton {
@@ -302,16 +302,16 @@
   min-width: 150px;
   height: 36px;
   min-height: 36px;
-  padding: 0 12px;
-  gap: 8px;
-  border: 1px solid #0466c8;
-  border-radius: 4px;
-  color: #0466c8;
-  background: #fff;
+  padding: 0 var(--spacing-12);
+  gap: var(--spacing-8);
+  border: 1px solid var(--0466c8);
+  border-radius: var(--radius-sm);
+  color: var(--0466c8);
+  background: var(--ffffff);
 }
 
 .searchForm .advanceButton:hover:not(:disabled) {
-  background: #f2f8ff;
+  background: var(--color-f2f8ff);
 }
 
 .closeSearch {
@@ -329,7 +329,7 @@
 @media (max-width: 1050px) {
   .brandAndNav {
     flex: 1 1 auto;
-    gap: 20px;
+    gap: var(--spacing-20);
   }
 
   .logo {
@@ -344,7 +344,7 @@
   }
 
   .actions {
-    gap: 8px;
+    gap: var(--spacing-8);
   }
 
   .actions .loginButton {
@@ -373,11 +373,11 @@
     flex: 1 1 100%;
     width: 100%;
     justify-content: center;
-    gap: 24px;
+    gap: var(--spacing-24);
   }
 
   .actions {
-    margin: 12px auto 0;
+    margin: var(--spacing-12) auto 0;
   }
 
   .navigation {
@@ -385,7 +385,7 @@
   }
 
   .navItems {
-    gap: 8px;
+    gap: var(--spacing-8);
   }
 
   .searchForm {
@@ -409,7 +409,7 @@
     align-self: center;
     width: 189.3665px;
     height: 36px;
-    margin-bottom: 12px;
+    margin-bottom: var(--spacing-12);
   }
 
   .logoImage {
@@ -419,7 +419,7 @@
 
   .brandAndNav {
     flex-direction: column;
-    gap: 14px;
+    gap: var(--spacing-14);
   }
 
   .actions {
@@ -441,13 +441,13 @@
 
   .navItems {
     justify-content: center;
-    gap: 6px;
+    gap: var(--spacing-6);
   }
 
   .navEntry,
   .searchToggle {
-    gap: 4px;
-    font-size: 12px;
+    gap: var(--spacing-4);
+    font-size: var(--font-size-b3);
   }
 
   .navDivider {
@@ -457,7 +457,7 @@
   .searchForm {
     width: calc(100% - 28px);
     grid-template-columns: minmax(0, 1fr) 36px 20px;
-    gap: 8px;
+    gap: var(--spacing-8);
     padding-block: 12px;
   }
 
@@ -481,7 +481,7 @@
   .mobileActions { display: flex; align-items: center; gap: 20px; }
   .mobileSearchButton, .mobileMenuButton { display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
   .mobileMenuButton img { display: block; }
-  .mobileMenu { display: block; padding: 16px 20px 20px; border-top: 1px solid #dbdbdb; background: #fff; }
+  .mobileMenu { display: block; padding: 16px 20px 20px; border-top: 1px solid var(--dbdbdb); background: var(--ffffff); }
   .mobileNavigation { display: grid; gap: 4px; }
   .mobileNavigation .navEntry { justify-content: space-between; padding: 12px 0; }
   .mobileMenuActions { display: grid; gap: 10px; margin-top: 12px; }

@@ -1,8 +1,8 @@
 .page {
   flex: 1 0 auto;
-  padding: 24px 24px 60px;
-  background: #fafafd;
-  color: #4d4d4d;
+  padding: var(--spacing-24) var(--spacing-24) var(--spacing-60);
+  background: var(--color-fafafd);
+  color: var(--4d4d4d);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -18,30 +18,30 @@
   height: 17px;
   min-height: 17px;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-12);
   overflow: hidden;
-  color: #414141;
-  font-size: 13px;
+  color: var(--color-414141);
+  font-size: var(--font-size-13);
   line-height: 17px;
   white-space: nowrap;
 }
 
 .breadcrumbs a:hover {
-  color: #0466c8;
+  color: var(--0466c8);
 }
 
 .breadcrumbChevron {
   width: 8px;
   height: 8px;
   flex: 0 0 auto;
-  border-top: 1px solid #b6b6b6;
-  border-right: 1px solid #b6b6b6;
+  border-top: 1px solid var(--color-b6b6b6);
+  border-right: 1px solid var(--color-b6b6b6);
   transform: rotate(45deg);
 }
 
 .currentBreadcrumb {
   overflow: hidden;
-  color: #aaa;
+  color: var(--color-aaa);
   text-overflow: ellipsis;
 }
 
@@ -49,7 +49,7 @@
   height: 160px;
   margin-top: 91px;
   margin-inline: -24px;
-  background: #d9e9f9;
+  background: var(--color-d9e9f9);
 }
 
 .heroInner {
@@ -73,14 +73,14 @@
 }
 
 .heroDetails h1 {
-  color: #0068c9;
-  font: 500 34px/1.25 Georgia, "Times New Roman", serif;
+  color: var(--color-0068c9);
+  font: var(--font-weight-medium) var(--font-size-34)/var(--line-height-1-25) var(--font-family-heading);
 }
 
 .heroDetails p {
-  margin-top: 16px;
-  color: #555;
-  font-size: 16px;
+  margin-top: var(--spacing-16);
+  color: var(--color-555);
+  font-size: var(--font-size-b1);
 }
 
 .openAccess {
@@ -91,9 +91,9 @@
 .journalNav {
   width: calc(100% + 48px);
   margin-inline: -24px;
-  border-bottom: 1px solid #dedede;
-  background: #fff;
-  box-shadow: 0 5px 14px rgb(27 41 58 / 7%);
+  border-bottom: 1px solid var(--color-dedede);
+  background: var(--ffffff);
+  box-shadow: 0 5px 14px var(--color-rgb-27-41-58-7);
 }
 
 .journalNavInner {
@@ -101,7 +101,7 @@
   width: min(1140px, calc(100% - 48px));
   min-height: 56px;
   align-items: center;
-  gap: 26px;
+  gap: var(--spacing-26);
   overflow: visible;
   margin-inline: auto;
   scrollbar-width: thin;
@@ -113,9 +113,9 @@
   min-height: 56px;
   flex: 0 0 auto;
   align-items: center;
-  gap: 8px;
-  color: #4c4c4c;
-  font-size: 14px;
+  gap: var(--spacing-8);
+  color: var(--color-4c4c4c);
+  font-size: var(--font-size-b2);
   white-space: nowrap;
 }
 
@@ -146,34 +146,34 @@
   z-index: 5;
   display: grid;
   min-width: 180px;
-  gap: 4px;
-  padding: 8px;
-  border: 1px solid #dedede;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 5px 14px rgb(27 41 58 / 12%);
+  gap: var(--spacing-4);
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-dedede);
+  border-radius: var(--radius-sm);
+  background: var(--ffffff);
+  box-shadow: 0 5px 14px var(--color-rgb-27-41-58-12);
 }
 
 .journalNavMenu a {
-  padding: 8px 10px;
-  color: #4c4c4c;
-  font-size: 13px;
+  padding: var(--spacing-8) var(--spacing-10);
+  color: var(--color-4c4c4c);
+  font-size: var(--font-size-13);
   white-space: nowrap;
 }
 
 .journalNavMenu a:hover {
-  color: #0466c8;
-  background: #f2f8ff;
+  color: var(--0466c8);
+  background: var(--color-f2f8ff);
 }
 
 .activeJournalNavOption {
-  color: #0466c8 !important;
-  background: #f2f8ff;
-  font-weight: 600;
+  color: var(--0466c8) !important;
+  background: var(--color-f2f8ff);
+  font-weight: var(--font-weight-semibold);
 }
 
 .activeJournalNavLink {
-  color: #0068c9;
+  color: var(--color-0068c9);
 }
 
 .activeJournalNavLink::after {
@@ -182,7 +182,7 @@
   bottom: 17px;
   left: 0;
   height: 1px;
-  background: #0068c9;
+  background: var(--color-0068c9);
   content: "";
 }
 
@@ -199,8 +199,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
   align-items: start;
-  gap: 64px;
-  margin-top: 32px;
+  gap: var(--spacing-64);
+  margin-top: var(--spacing-32);
 }
 
 .aboutSection {
@@ -209,11 +209,11 @@
 
 .sectionTitle {
   position: relative;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #ddd;
-  color: #0669ca;
-  font: 500 34px/1.2 Georgia, "Times New Roman", serif;
+  margin-bottom: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+  border-bottom: 1px solid var(--color-ddd);
+  color: var(--color-0669ca);
+  font: var(--font-weight-medium) var(--font-size-34)/var(--line-height-1-2) var(--font-family-heading);
 }
 
 .sectionTitle::after {
@@ -223,15 +223,15 @@
   width: 60px;
   height: 4px;
   border-radius: 2px;
-  background: #0875d1;
+  background: var(--color-0875d1);
   content: "";
 }
 
 .aboutCopy {
-  margin: 0 0 12px;
-  color: #555;
-  font-size: 16px;
-  line-height: 1.82;
+  margin: 0 0 var(--spacing-12);
+  color: var(--color-555);
+  font-size: var(--font-size-b1);
+  line-height: var(--line-height-1-82);
 }
 
 .aboutContent {
@@ -246,28 +246,28 @@
 }
 
 .mutedCopy {
-  color: #777;
-  font-size: 15px;
-  line-height: 1.7;
+  color: var(--color-777);
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-1-7);
 }
 
 .authorCard.authorCard {
   width: 100%;
   padding: 22px 23px 23px;
-  border-color: #dedede;
-  border-radius: 16px;
+  border-color: var(--color-dedede);
+  border-radius: var(--radius-xl);
 }
 
 .authorTitle {
-  color: #0868c7;
-  font: 500 24px/1.3 Georgia, "Times New Roman", serif;
+  color: var(--color-0868c7);
+  font: var(--font-weight-medium) var(--font-size-h4)/var(--line-height-1-3) var(--font-family-heading);
 }
 
 .authorDescription {
-  margin-top: 10px;
-  color: #5a5a5a;
-  font-size: 16px;
-  line-height: 1.75;
+  margin-top: var(--spacing-10);
+  color: var(--color-5a5a5a);
+  font-size: var(--font-size-b1);
+  line-height: var(--line-height-1-75);
 }
 
 .authorForm {
@@ -278,8 +278,8 @@
 }
 
 .authorForm > div > label {
-  color: #505050;
-  font-weight: 600;
+  color: var(--color-505050);
+  font-weight: var(--font-weight-semibold);
 }
 
 .authorForm > div > div {
@@ -295,9 +295,9 @@
 
 .formMessage {
   margin-top: -10px;
-  color: #76510a;
-  font-size: 12px;
-  line-height: 1.5;
+  color: var(--color-76510a);
+  font-size: var(--font-size-b3);
+  line-height: var(--line-height-1-5);
 }
 
 .dataSection {
@@ -306,9 +306,9 @@
 
 .indexingCard,
 .glanceCard {
-  padding: 20px;
-  border-color: #dedede;
-  border-radius: 8px;
+  padding: var(--spacing-20);
+  border-color: var(--color-dedede);
+  border-radius: var(--radius-md);
 }
 
 .indexingGrid {
@@ -321,18 +321,18 @@
   display: grid;
   min-height: 68px;
   place-items: center;
-  padding: 10px 16px;
-  border: 1px solid #dedede;
-  border-radius: 6px;
-  background: #fff;
+  padding: var(--spacing-10) var(--spacing-16);
+  border: 1px solid var(--color-dedede);
+  border-radius: var(--radius-6);
+  background: var(--ffffff);
   color: inherit;
   text-decoration: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 a.indexingItem:hover {
-  border-color: #9fc7ed;
-  box-shadow: 0 4px 12px rgb(18 42 69 / 8%);
+  border-color: var(--color-9fc7ed);
+  box-shadow: 0 4px 12px var(--color-rgb-18-42-69-8);
 }
 
 .indexingLogo {
@@ -342,15 +342,15 @@ a.indexingItem:hover {
 }
 
 .indexingName {
-  color: #515a60;
-  font-size: 19px;
-  font-weight: 600;
+  color: var(--color-515a60);
+  font-size: var(--font-size-19);
+  font-weight: var(--font-weight-semibold);
 }
 
 .metricsGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--spacing-24);
 }
 
 .metricCard.metricCard {
@@ -358,10 +358,10 @@ a.indexingItem:hover {
   min-width: 0;
   min-height: 84px;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-color: #dedede;
-  border-radius: 8px;
+  gap: var(--spacing-12);
+  padding: var(--spacing-10) var(--spacing-12);
+  border-color: var(--color-dedede);
+  border-radius: var(--radius-md);
 }
 
 .metricIconWrap {
@@ -371,7 +371,7 @@ a.indexingItem:hover {
   flex: 0 0 50px;
   place-items: center;
   border-radius: 50%;
-  background: #dceafa;
+  background: var(--color-dceafa);
 }
 
 .metricCopy {
@@ -384,18 +384,18 @@ a.indexingItem:hover {
 
 .metricLabel {
   overflow: hidden;
-  color: #999;
-  font-size: 12px;
-  line-height: 1.25;
+  color: var(--color-999);
+  font-size: var(--font-size-b3);
+  line-height: var(--line-height-1-25);
   text-overflow: ellipsis;
 }
 
 .metricValue {
   overflow: hidden;
-  color: #555;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
+  color: var(--color-555);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-1-25);
   text-overflow: ellipsis;
 }
 
@@ -409,45 +409,45 @@ a.indexingItem:hover {
   min-height: 420px;
   flex: 1 0 auto;
   place-items: center;
-  padding: 48px 24px;
-  background: #fafafd;
+  padding: var(--spacing-48) var(--spacing-24);
+  background: var(--color-fafafd);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .unavailableCard.unavailableCard {
   width: min(560px, 100%);
-  padding: 32px;
-  border-color: #dedede;
-  background: #fff;
+  padding: var(--spacing-32);
+  border-color: var(--color-dedede);
+  background: var(--ffffff);
 }
 
 .unavailableCard h1 {
-  color: #0669ca;
-  font: 500 28px/1.3 Georgia, "Times New Roman", serif;
+  color: var(--color-0669ca);
+  font: var(--font-weight-medium) var(--font-size-h3)/var(--line-height-1-3) var(--font-family-heading);
 }
 
 .unavailableCard p {
-  margin-top: 12px;
-  color: #555;
-  font-size: 15px;
-  line-height: 1.6;
+  margin-top: var(--spacing-12);
+  color: var(--color-555);
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-1-6);
 }
 
 .unavailableCard a {
   display: inline-flex;
-  margin-top: 20px;
-  color: #0466c8;
-  font-weight: 600;
+  margin-top: var(--spacing-20);
+  color: var(--0466c8);
+  font-weight: var(--font-weight-semibold);
 }
 
 .editorProfileCard {
   position: relative;
   width: 100%;
   margin-top: 0;
-  padding: 16px;
-  border: 1.5px solid #dedede;
-  border-radius: 16px;
-  background: #fff;
+  padding: var(--spacing-16);
+  border: 1.5px solid var(--color-dedede);
+  border-radius: var(--radius-xl);
+  background: var(--ffffff);
 }
 
 .editorProfileCardCollapsed {
@@ -461,11 +461,11 @@ a.indexingItem:hover {
 
 .editorProfileList {
   display: grid;
-  gap: 16px;
+  gap: var(--spacing-16);
 }
 
 .editorIntro {
-  margin: 16px 0;
+  margin: var(--spacing-16) 0;
   color: var(--editor-intro-color);
   font-family: var(--editor-intro-font-family);
   font-size: var(--editor-intro-font-size);
@@ -496,7 +496,7 @@ a.indexingItem:hover {
 }
 
 .policySection p {
-  margin-top: 4px;
+  margin-top: var(--spacing-4);
   text-align: justify;
   white-space: normal;
   color: var(--journal-paragraph-color);
@@ -509,7 +509,7 @@ a.indexingItem:hover {
 }
 
 .policyList {
-  margin: 8px 0 0 24px;
+  margin: var(--spacing-8) 0 0 var(--spacing-24);
   text-align: left;
   color: var(--journal-paragraph-color);
   font-family: var(--journal-paragraph-font-family);
@@ -518,7 +518,7 @@ a.indexingItem:hover {
 }
 
 .policyList li {
-  padding-left: 4px;
+  padding-left: var(--spacing-4);
 }
 
 .editorialTitle {
@@ -530,7 +530,7 @@ a.indexingItem:hover {
   width: 1097px;
   max-width: 100%;
   grid-template-columns: 108px minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--spacing-16);
   margin-inline: auto;
 }
 
@@ -549,10 +549,10 @@ a.indexingItem:hover {
   height: 126px;
   flex: 0 0 108px;
   place-items: center;
-  border-radius: 4px;
-  background: linear-gradient(145deg, #163e62, #1687c9);
-  color: #fff;
-  font: 700 18px/1 var(--heading-font-family);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(145deg, var(--color-163e62), var(--color-1687c9));
+  color: var(--ffffff);
+  font: var(--font-weight-bold) var(--font-size-18)/var(--line-height-1) var(--heading-font-family);
 }
 
 .editorIdentity { min-width: 0; }
@@ -573,8 +573,8 @@ a.indexingItem:hover {
   line-height: var(--editor-profile-title-line-height);
   letter-spacing: var(--editor-profile-title-letter-spacing);
 }
-.editorIdentity p, .editorIdentity a { display: block; margin-top: 5px; color: #4d4d4d; font-size: 12px; line-height: 1.4; }
-.editorIdentity a { display: inline-flex; align-items: center; gap: 4px; color: #777; text-decoration: none; }
+.editorIdentity p, .editorIdentity a { display: block; margin-top: 5px; color: var(--4d4d4d); font-size: var(--font-size-b3); line-height: var(--line-height-1-4); }
+.editorIdentity a { display: inline-flex; align-items: center; gap: 4px; color: var(--color-777); text-decoration: none; }
 .editorContactLabel,
 .editorContactValue {
   font-family: var(--editor-contact-font-family);
@@ -587,7 +587,7 @@ a.indexingItem:hover {
 
 .editorContactLabel { font-weight: var(--editor-contact-label-weight); }
 .editorContactValue { font-weight: var(--editor-contact-value-weight); }
-.editorBiography { margin-top: 12px; padding-top: 8px; padding-bottom: 16px; border-top: 1px solid #0466c8; }
+.editorBiography { margin-top: 12px; padding-top: 8px; padding-bottom: 16px; border-top: 1px solid var(--0466c8); }
 .editorBiography h3 {
   color: var(--editor-biography-heading-color);
   font-family: var(--editor-biography-heading-font-family);
@@ -597,7 +597,7 @@ a.indexingItem:hover {
   line-height: var(--editor-biography-heading-line-height);
 }
 .editorBiography p {
-  margin-top: 8px;
+  margin-top: var(--spacing-8);
   color: var(--editor-biography-content-color);
   font-family: var(--editor-biography-content-font-family);
   font-size: var(--editor-biography-content-font-size);
@@ -605,12 +605,12 @@ a.indexingItem:hover {
   font-weight: var(--editor-biography-content-font-weight);
   line-height: var(--editor-biography-content-line-height);
 }
-.editorToggle { position: absolute; right: 14px; bottom: 10px; font-size: 11px; }
+.editorToggle { position: absolute; right: 14px; bottom: 10px; font-size: var(--font-size-11); }
 
 @media (max-width: 1100px) {
   .overviewGrid {
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 32px;
+    gap: var(--spacing-32);
   }
 
   .metricsGrid {
@@ -618,7 +618,7 @@ a.indexingItem:hover {
   }
 
   .heroDetails h1 {
-    font-size: 29px;
+    font-size: var(--font-size-29);
   }
 }
 
@@ -639,12 +639,12 @@ a.indexingItem:hover {
   .heroBand {
     height: auto;
     min-height: 160px;
-    margin-top: 40px;
+    margin-top: var(--spacing-40);
   }
 
   .heroInner {
     min-height: 160px;
-    padding: 20px 0 20px 140px;
+    padding: var(--spacing-20) 0 var(--spacing-20) 140px;
   }
 
   .heroCover {
@@ -653,11 +653,11 @@ a.indexingItem:hover {
   }
 
   .heroDetails {
-    margin-left: 20px;
+    margin-left: var(--spacing-20);
   }
 
   .heroDetails h1 {
-    font-size: 25px;
+    font-size: var(--font-size-25);
   }
 
   .openAccess {
@@ -676,7 +676,7 @@ a.indexingItem:hover {
 
 @media (max-width: 560px) {
   .page {
-    padding: 18px 16px 44px;
+    padding: var(--spacing-18) var(--spacing-16) 44px;
   }
 
   .heroBand {
@@ -690,19 +690,19 @@ a.indexingItem:hover {
 
   .breadcrumbs {
     gap: 9px;
-    font-size: 12px;
+    font-size: var(--font-size-b3);
   }
 
   .heroBand {
     min-height: 190px;
-    margin-top: 32px;
+    margin-top: var(--spacing-32);
   }
 
   .heroInner {
     min-height: 190px;
     flex-wrap: wrap;
     align-content: center;
-    padding: 20px 0 20px 112px;
+    padding: var(--spacing-20) 0 var(--spacing-20) 112px;
   }
 
   .heroCover {
@@ -712,52 +712,52 @@ a.indexingItem:hover {
   }
 
   .heroDetails {
-    margin-left: 10px;
+    margin-left: var(--spacing-10);
   }
 
   .heroDetails h1 {
-    font-size: 21px;
+    font-size: var(--font-size-21);
   }
 
   .heroDetails p {
     margin-top: 9px;
-    font-size: 14px;
+    font-size: var(--font-size-b2);
   }
 
   .openAccess {
     width: 98px;
-    margin: 10px 0 0 10px;
+    margin: var(--spacing-10) 0 0 var(--spacing-10);
   }
 
   .journalNavInner {
     width: calc(100% - 32px);
-    gap: 20px;
+    gap: var(--spacing-20);
   }
 
   .sectionTitle {
-    font-size: 29px;
+    font-size: var(--font-size-29);
   }
 
   .aboutSection > p {
-    font-size: 15px;
+    font-size: var(--font-size-15);
   }
 
   .authorCard {
-    padding: 20px 17px;
+    padding: var(--spacing-20) 17px;
   }
 
   .indexingGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--spacing-12);
   }
 
   .metricsGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--spacing-12);
   }
 
   .indexingCard,
   .glanceCard {
-    padding: 14px;
+    padding: var(--spacing-14);
   }
 }

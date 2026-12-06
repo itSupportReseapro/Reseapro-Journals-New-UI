@@ -3,7 +3,7 @@
   display: flex;
   flex: 0 0 auto;
   overflow: hidden;
-  background: #ededed;
+  background: var(--ededed);
 }
 
 .card {

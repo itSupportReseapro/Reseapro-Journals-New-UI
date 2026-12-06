@@ -6,6 +6,7 @@ import {
   fetchPublicJournals,
   isJournalApiConfigured,
 } from "./public-api";
+import { JournalApiError } from "./public-api";
 import type {
   Journal,
   JournalContentBlock,
@@ -216,14 +217,27 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
 
 /** Resolves a journal route identifier as either its public id or slug. */
 export const getJournalByIdentifier = cache(async function getJournalByIdentifier(identifier: string): Promise<Journal | null> {
-  const bySlug = await getJournalBySlug(identifier);
+  let bySlug: Journal | null = null;
+  try {
+    bySlug = await getJournalBySlug(identifier);
+  } catch (error) {
+    if (!(error instanceof JournalApiError) || error.status !== 404) throw error;
+  }
   if (bySlug) return bySlug;
   if (!isJournalApiConfigured()) return null;
 
-  const response = await fetchPublicJournals({ limit: 1000 });
-  const record = response.data.find(
-    (journal) => journal.public_id === identifier || journal.journal_code === identifier,
-  );
-  return record ? getJournalBySlug(record.slug) : null;
+  const limit = 100;
+  let offset = 0;
+
+  while (true) {
+    const response = await fetchPublicJournals({ limit, offset, sort: "name", order: "asc" });
+    const record = response.data.find(
+      (journal) => journal.public_id === identifier || journal.journal_code === identifier,
+    );
+    if (record) return getJournalBySlug(record.slug);
+
+    offset += response.data.length;
+    if (response.data.length === 0 || offset >= response.pagination.total) return null;
+  }
 });
 

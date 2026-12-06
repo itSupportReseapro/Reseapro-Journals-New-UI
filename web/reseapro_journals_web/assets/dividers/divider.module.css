@@ -3,6 +3,6 @@
   display: inline-block;
   flex: 0 0 1px;
   width: 1px;
-  border-left: 1px solid #dbdbdb;
+  border-left: 1px solid var(--dbdbdb);
   vertical-align: middle;
 }

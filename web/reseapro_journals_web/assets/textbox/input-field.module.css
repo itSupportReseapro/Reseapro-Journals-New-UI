@@ -1,27 +1,27 @@
 .field {
   width: 100%;
   min-width: 0;
-  color: #4e4e4e;
-  font-family: var(--font-hind);
+  color: var(--color-4e4e4e);
+  font-family: var(--font-family-body);
 }
 
 .label {
   display: block;
-  margin-bottom: 6px;
-  color: #555;
-  font-size: 13px;
-  line-height: 1.3;
+  margin-bottom: var(--spacing-6);
+  color: var(--color-555);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-1-3);
 }
 
 .control {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  border: 1px solid #d4d4d4;
-  border-radius: 4px;
-  background: #fff;
+  gap: var(--spacing-10);
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--color-d4d4d4);
+  border-radius: var(--radius-sm);
+  background: var(--ffffff);
   transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
@@ -44,46 +44,46 @@
   padding: 0;
   border: 0;
   outline: 0;
-  color: #454545;
+  color: var(--color-454545);
   background: transparent;
-  font: 400 13px/1.4 var(--font-hind);
+  font: var(--font-weight-regular) var(--font-size-13)/var(--line-height-1-4) var(--font-family-body);
 }
 
 .input::placeholder {
-  color: #b6b6b6;
+  color: var(--color-b6b6b6);
   opacity: 1;
 }
 
 .control:hover:not(.disabled):not(.readOnly),
 .previewHover .control {
-  border-color: #b4b4b4;
+  border-color: var(--color-b4b4b4);
 }
 
 .control:focus-within,
 .previewFocused .control {
-  border-color: #0875ff;
-  box-shadow: 0 0 0 1px rgb(8 117 255 / 12%);
+  border-color: var(--color-0875ff);
+  box-shadow: 0 0 0 1px var(--color-rgb-8-117-255-12);
 }
 
 .statusError {
-  border-color: #ff3434;
+  border-color: var(--color-ff3434);
 }
 
 .statusSuccess {
-  border-color: #08b844;
+  border-color: var(--color-08b844);
 }
 
 .statusLoading {
-  border-color: #d4d4d4;
+  border-color: var(--color-d4d4d4);
 }
 
 .disabled {
-  border-color: #bdbdbd;
-  background: #eee;
+  border-color: var(--color-bdbdbd);
+  background: var(--color-eee);
 }
 
 .disabled .input {
-  color: #999;
+  color: var(--color-999);
   cursor: not-allowed;
 }
 
@@ -104,7 +104,7 @@
 .spinner {
   width: 14px;
   height: 14px;
-  border: 1.5px solid #777;
+  border: 1.5px solid var(--color-777);
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 750ms linear infinite;
@@ -113,21 +113,21 @@
 .message {
   min-height: 16px;
   margin-top: 5px;
-  color: #555;
-  font-size: 11px;
-  line-height: 1.4;
+  color: var(--color-555);
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-1-4);
 }
 
 .messageError {
-  color: #ff3434;
+  color: var(--color-ff3434);
 }
 
 .messageSuccess {
-  color: #08a83e;
+  color: var(--color-08a83e);
 }
 
 .messageLoading {
-  color: #555;
+  color: var(--color-555);
 }
 
 @keyframes spin {

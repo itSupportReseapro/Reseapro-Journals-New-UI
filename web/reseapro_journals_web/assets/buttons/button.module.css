@@ -1,13 +1,13 @@
 .button {
-  --button-blue: #0875d1;
+  --button-blue: var(--color-0875d1);
   display: inline-flex;
   min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--spacing-8);
   border: 1px solid transparent;
-  border-radius: 4px;
-  font: 500 14px/1 var(--font-hind);
+  border-radius: var(--radius-sm);
+  font: var(--font-weight-medium) var(--font-size-b2)/var(--line-height-1) var(--font-family-body);
   white-space: nowrap;
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease,
@@ -26,19 +26,19 @@
 
 .sizeSm {
   min-height: 32px;
-  padding: 0 10px;
-  font-size: 13px;
+  padding: 0 var(--spacing-10);
+  font-size: var(--font-size-13);
 }
 
 .sizeMd {
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 var(--spacing-14);
 }
 
 .sizeLg {
   min-height: 44px;
-  padding: 0 18px;
-  font-size: 15px;
+  padding: 0 var(--spacing-18);
+  font-size: var(--font-size-15);
 }
 
 .icon {
@@ -56,7 +56,7 @@
 .iconButton {
   width: 36px;
   padding: 0;
-  color: #fff;
+  color: var(--ffffff);
   background: var(--button-blue);
 }
 
@@ -69,7 +69,7 @@
 }
 
 .iconButton:hover:not(:disabled) {
-  background: #0565b7;
+  background: var(--color-0565b7);
 }
 
 .tertiary {
@@ -79,28 +79,28 @@
 }
 
 .tertiary:hover:not(:disabled) {
-  color: #045da9;
+  color: var(--color-045da9);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .secondary {
-  color: #0875d1;
-  background: #e1f0ff;
+  color: var(--color-0875d1);
+  background: var(--color-e1f0ff);
 }
 
 .secondary:hover:not(:disabled) {
-  background: #cce5ff;
+  background: var(--color-cce5ff);
 }
 
 .primary {
-  border-color: #0875d1;
-  color: #0875d1;
-  background: #06111d;
+  border-color: var(--color-0875d1);
+  color: var(--color-0875d1);
+  background: var(--color-06111d);
 }
 
 .primary:hover:not(:disabled) {
-  background: #102235;
+  background: var(--color-102235);
 }
 
 .spinner {

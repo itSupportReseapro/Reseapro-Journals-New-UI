@@ -1,20 +1,20 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  --background: var(--color-fafafa);
+  --foreground: var(--ffffff);
 
-  --text-primary: #000;
-  --text-secondary: #666;
+  --text-primary: var(--000000);
+  --text-secondary: var(--color-666);
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+  --button-primary-hover: var(--color-383838);
+  --button-secondary-hover: var(--color-f2f2f2);
+  --button-secondary-border: var(--color-ebebeb);
 
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-hind);
+  font-family: var(--font-family-body);
   background-color: var(--background);
 }
 
@@ -27,7 +27,7 @@
   align-items: flex-start;
   justify-content: space-between;
   background-color: var(--foreground);
-  padding: 120px 60px;
+  padding: 120px var(--spacing-60);
 }
 
 .intro {
@@ -35,13 +35,13 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: 24px;
+  gap: var(--spacing-24);
 }
 
 .intro h1 {
   max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-semibold);
   line-height: 48px;
   letter-spacing: -2.4px;
   text-wrap: balance;
@@ -50,14 +50,14 @@
 
 .intro p {
   max-width: 440px;
-  font-size: 18px;
+  font-size: var(--font-size-18);
   line-height: 32px;
   text-wrap: balance;
   color: var(--text-secondary);
 }
 
 .intro a {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--text-primary);
 }
 
@@ -66,8 +66,8 @@
   flex-direction: row;
   width: 100%;
   max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  gap: var(--spacing-16);
+  font-size: var(--font-size-b2);
 }
 
 .ctas a {
@@ -75,19 +75,19 @@
   justify-content: center;
   align-items: center;
   height: 40px;
-  padding: 0 16px;
+  padding: 0 var(--spacing-16);
   border-radius: 128px;
   border: 1px solid transparent;
   transition: 0.2s;
   cursor: pointer;
   width: fit-content;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 a.primary {
   background: var(--text-primary);
   color: var(--background);
-  gap: 8px;
+  gap: var(--spacing-8);
 }
 
 a.secondary {
@@ -109,15 +109,15 @@ a.secondary {
 
 @media (max-width: 600px) {
   .main {
-    padding: 48px 24px;
+    padding: var(--spacing-48) var(--spacing-24);
   }
 
   .intro {
-    gap: 16px;
+    gap: var(--spacing-16);
   }
 
   .intro h1 {
-    font-size: 32px;
+    font-size: var(--font-size-h2);
     line-height: 40px;
     letter-spacing: -1.92px;
   }
@@ -129,22 +129,22 @@ a.secondary {
   }
 
   .page {
-    --background: #000;
-    --foreground: #000;
+    --background: var(--000000);
+    --foreground: var(--000000);
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+    --text-primary: var(--ededed);
+    --text-secondary: var(--color-999);
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+    --button-primary-hover: var(--color-ccc);
+    --button-secondary-hover: var(--color-1a1a1a);
+    --button-secondary-border: var(--color-1a1a1a);
   }
 }
 
 .code {
-  font-family: var(--font-hind);
+  font-family: var(--font-family-body);
   font-size: 0.9em;
   background: color-mix(in srgb, currentColor 8%, transparent);
   padding: 0.1em 0.4em;
-  border-radius: 6px;
+  border-radius: var(--radius-6);
 }
