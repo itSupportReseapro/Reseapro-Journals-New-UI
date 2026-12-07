@@ -1,24 +1,41 @@
 "use client";
 
 import Image from "next/image";
+import type { ComponentProps, ReactNode } from "react";
 import SearchIcon from "../../icons/button-icon/search.svg";
 import ButtonBase from "../ButtonBase";
 import styles from "../button.module.css";
-import type { ButtonBaseProps } from "../types";
 
-export type IconButtonProps = Omit<ButtonBaseProps, "children"> & {
+export type IconButtonProps = Omit<
+  ComponentProps<typeof ButtonBase>,
+  "children" | "leadingIcon" | "variant"
+> & {
+  children?: ReactNode;
+  icon?: ReactNode;
   label?: string;
+  text?: ReactNode;
 };
 
-export default function IconButton({ label = "Search", ...props }: IconButtonProps) {
+export default function IconButton({
+  children,
+  icon,
+  label = "Search",
+  text,
+  ...props
+}: IconButtonProps) {
+  const visibleContent = text ?? children;
+  const leadingIcon = icon === undefined && visibleContent === undefined
+    ? <Image src={SearchIcon} alt="" aria-hidden="true" />
+    : icon;
+
   return (
     <ButtonBase
       {...props}
       aria-label={label}
       variant="icon"
-      leadingIcon={<Image src={SearchIcon} alt="" aria-hidden="true" />}
+      leadingIcon={leadingIcon}
     >
-      <span className={styles.visuallyHidden}>{label}</span>
+      {visibleContent ?? <span className={styles.visuallyHidden}>{label}</span>}
     </ButtonBase>
   );
 }

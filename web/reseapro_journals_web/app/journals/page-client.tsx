@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { JournalCard } from "@/assets/cards";
-import { PrimaryButton } from "@/assets/buttons";
-import { InputField } from "@/assets/textbox";
+import { IconButton, PrimaryButton } from "@/assets/buttons";
+import { InputField, SelectField } from "@/assets/textbox";
 import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
+import SiteFooter from "@/components/site-footer/SiteFooter";
 import { useJournals } from "@/hooks/journals/useJournals";
+import { useJournalMasters } from "@/hooks/journals/useJournalMasters";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
@@ -27,16 +29,35 @@ export default function AllJournalsPage({
 }) {
   const [query, setQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
+  const [filters, setFilters] = useState<Pick<JournalListQuery, "subject_id" | "access_type" | "publication_frequency_id" | "indexing_service_id" | "accepts_submissions" | "sort" | "order">>({});
+  const masters = useJournalMasters();
   const journalQuery: JournalListQuery = {
     ...initialQuery,
     q: query.trim() || undefined,
+    subject_id: filters.subject_id,
+    access_type: filters.access_type,
+    publication_frequency_id: filters.publication_frequency_id,
+    indexing_service_id: filters.indexing_service_id,
+    accepts_submissions: filters.accepts_submissions,
+    sort: filters.sort ?? initialQuery.sort,
+    order: filters.order ?? initialQuery.order,
     offset: initialQuery.offset ?? 0,
   };
   const page = useJournals(journalQuery, initialPage, initialError, initialRetryAfter);
 
-  const filteredJournals = page.data.filter((journal) =>
-    activeLetter === "All" || journal.title.trim().toUpperCase().startsWith(activeLetter),
+  const availableLetters = new Set(
+    page.data
+      .map((journal) => journal.title.trim().charAt(0).toUpperCase())
+      .filter((letter) => /^[A-Z]$/.test(letter)),
   );
+  const selectedLetter = activeLetter === "All" || availableLetters.has(activeLetter)
+    ? activeLetter
+    : "All";
+
+  const filteredJournals = page.data.filter((journal) =>
+    selectedLetter === "All" || journal.title.trim().toUpperCase().startsWith(selectedLetter),
+  );
+  const selectedSubject = masters.subjects.find((subject) => String(subject.id) === filters.subject_id)?.name;
 
   const journalGroups = Object.entries(
     filteredJournals.reduce<Record<string, JournalSummary[]>>((groups, journal) => {
@@ -58,7 +79,7 @@ export default function AllJournalsPage({
           <header className={styles.searchSection}>
             <h1>Showing {page.pagination.total} Journals</h1>
             <form className={styles.searchForm} onSubmit={handleSearch} role="search">
-              <label className={styles.searchLabel} htmlFor="journal-search">Search Journals :</label>
+              <label className={styles.searchLabel} htmlFor="journal-search">Search Journals</label>
               <div className={styles.searchControls}>
                 <div className={styles.inputWrap}>
                   <InputField
@@ -67,6 +88,7 @@ export default function AllJournalsPage({
                     controlClassName={styles.searchControl}
                     id="journal-search"
                     inputSize="md"
+                    maxLength={100}
                     name="q"
                     onChange={(event) => {
                       setQuery(event.target.value);
@@ -92,20 +114,101 @@ export default function AllJournalsPage({
 
             <nav className={styles.alphabet} aria-label="Filter journals by first letter">
               {alphabet.map((letter) => (
-                <button
-                  aria-pressed={activeLetter === letter}
-                  className={`${styles.letterButton} ${activeLetter === letter ? styles.activeLetter : ""}`}
+                <IconButton
+                  aria-pressed={selectedLetter === letter}
+                  className={`${styles.letterButton} ${selectedLetter === letter ? styles.activeLetter : ""}`}
+                  disabled={letter !== "All" && !page.loading && !availableLetters.has(letter)}
                   key={letter}
+                  label={letter === "All" ? "Show all journals" : `Filter journals starting with ${letter}`}
                   onClick={() => {
                     setActiveLetter(letter);
                   }}
                   type="button"
-                >
-                  {letter}
-                </button>
+                  icon={null}
+                  text={letter}
+                />
               ))}
             </nav>
           </header>
+
+          {masters.apiConfigured ? (
+            <details className={styles.filtersDisclosure}>
+              <summary>More filters</summary>
+              <div className={styles.filters}>
+                <SelectField
+                  label="Subject"
+                  disabled={masters.loading}
+                  options={masters.subjects.map((subject) => ({ value: String(subject.id), label: subject.name }))}
+                  onChange={(event) => setFilters((current) => ({ ...current, subject_id: event.target.value || undefined }))}
+                  placeholder="All subjects"
+                  value={filters.subject_id ?? ""}
+                />
+                <SelectField
+                  label="Access type"
+                  options={[
+                    { value: "open_access", label: "Open Access" },
+                    { value: "closed_access", label: "Closed Access" },
+                    { value: "hybrid", label: "Hybrid" },
+                  ]}
+                  onChange={(event) => setFilters((current) => ({ ...current, access_type: (event.target.value || undefined) as JournalListQuery["access_type"] }))}
+                  placeholder="Any access type"
+                  value={filters.access_type ?? ""}
+                />
+                <SelectField
+                  label="Publication frequency"
+                  disabled={masters.loading}
+                  options={masters["publication-frequencies"].map((frequency) => ({ value: String(frequency.id), label: frequency.name }))}
+                  onChange={(event) => setFilters((current) => ({ ...current, publication_frequency_id: event.target.value || undefined }))}
+                  placeholder="Any frequency"
+                  value={filters.publication_frequency_id ?? ""}
+                />
+                <SelectField
+                  label="Indexing service"
+                  disabled={masters.loading}
+                  options={masters["indexing-services"].map((service) => ({ value: String(service.id), label: service.name }))}
+                  onChange={(event) => setFilters((current) => ({ ...current, indexing_service_id: event.target.value || undefined }))}
+                  placeholder="Any indexing service"
+                  value={filters.indexing_service_id ?? ""}
+                />
+                <SelectField
+                  label="Accepts submissions"
+                  options={[
+                    { value: "true", label: "Yes" },
+                    { value: "false", label: "No" },
+                  ]}
+                  onChange={(event) => setFilters((current) => ({ ...current, accepts_submissions: (event.target.value || undefined) as JournalListQuery["accepts_submissions"] }))}
+                  placeholder="Any"
+                  value={filters.accepts_submissions ?? ""}
+                />
+                <SelectField
+                  label="Sort by"
+                  options={[
+                    { value: "name", label: "Journal name" },
+                    { value: "short_name", label: "Short name" },
+                    { value: "journal_code", label: "Journal code" },
+                    { value: "established_year", label: "Established year" },
+                  ]}
+                  onChange={(event) => setFilters((current) => ({ ...current, sort: (event.target.value || undefined) as JournalListQuery["sort"] }))}
+                  value={filters.sort ?? initialQuery.sort ?? "name"}
+                />
+                <SelectField
+                  label="Order"
+                  options={[
+                    { value: "asc", label: "Ascending" },
+                    { value: "desc", label: "Descending" },
+                  ]}
+                  onChange={(event) => setFilters((current) => ({ ...current, order: (event.target.value || undefined) as JournalListQuery["order"] }))}
+                  value={filters.order ?? initialQuery.order ?? "asc"}
+                />
+              </div>
+              {masters.error ? (
+                <div className={styles.filterError} role="status">
+                  <span>Some filter options could not be loaded.</span>
+                  <PrimaryButton onClick={masters.retry} size="sm" type="button">Retry</PrimaryButton>
+                </div>
+              ) : null}
+            </details>
+          ) : null}
 
           {page.error ? (
             <div className={styles.apiState} role="alert">
@@ -130,7 +233,7 @@ export default function AllJournalsPage({
                         coverTheme={journal.coverTheme}
                         key={journal.id}
                         issue={journal.issue ?? ""}
-                        subject={journal.subject ?? ""}
+                        subject={journal.subject ?? selectedSubject ?? ""}
                         title={journal.title}
                         volume={journal.volume ?? ""}
                       />
@@ -149,38 +252,7 @@ export default function AllJournalsPage({
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <div className={styles.footerTop}>
-            <div className={styles.footerBrandBlock}>
-              <p className={styles.footerLogo}>RESEAPRO<br /><span>JOURNALS</span></p>
-              <p>Reseapro Journals supports global researchers by publishing peer-reviewed open-access journals with rigorous and impartial peer-review research, DOI assignment, and wide research sharing across academic disciplines.</p>
-            </div>
-            <div className={styles.subscribe}>
-              <h2>Get the latest information</h2>
-              <div className={styles.subscribeForm}>
-                <InputField aria-label="Your email address" placeholder="Enter your email" inputSize="md" />
-                <PrimaryButton
-                  className={styles.subscribeButton}
-                  leftIcon={null}
-                  rightIcon={<Image src={ArrowIcon} width={16} height={16} alt="" aria-hidden="true" />}
-                  size="md"
-                  style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
-                >
-                  Subscribe Now
-                </PrimaryButton>
-              </div>
-            </div>
-          </div>
-          <div className={styles.footerLinks}>
-            <div><h3>Further Information</h3><a href="#">Peer Review Policy</a><a href="#">Registration</a><a href="#">Contact Reseapro Journal</a></div>
-            <div><h3>Roles and Responsibility</h3><a href="#">For Authors</a><a href="#">For Reviewers</a><a href="#">For Editors</a></div>
-            <div><h3>E-mail</h3><a href="mailto:Support@reseaprojournals.com">Support@reseaprojournals.com</a><h3>Contact</h3><a href="tel:+16469938590">+1 (646) 993-8590</a></div>
-            <div><h3>Follow Us</h3><p>LinkedIn | Facebook | Instagram | X</p><h3>Office Address</h3><p>Unit No - DCB-401, 4th Floor, DLF Cyber City,<br />Chandaka Industrial Estate, Patia,<br />Bhubaneswar - 751024, Odisha, India</p></div>
-          </div>
-          <div className={styles.footerBottom}><span>Copyright 2026 - www.reseaprojournals.com. All rights reserved.</span><span>Privacy Policy | Terms and Conditions</span></div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

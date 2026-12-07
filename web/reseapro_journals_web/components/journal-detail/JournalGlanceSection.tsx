@@ -31,7 +31,7 @@ export default function JournalGlanceSection({
                 </span>
                 <span className={styles.metricCopy}>
                   <span className={styles.metricLabel}>{metric.label}</span>
-                  <strong className={styles.metricValue}>{metric.value}</strong>
+                  {metric.value ? <strong className={styles.metricValue}>{metric.value}</strong> : null}
                 </span>
                 <Image
                   alt={metric.description ? `${metric.label}: ${metric.description}` : `About ${metric.label}`}

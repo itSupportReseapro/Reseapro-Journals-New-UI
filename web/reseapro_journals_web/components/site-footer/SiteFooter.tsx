@@ -1,50 +1,129 @@
-import Image from "next/image";
-import PrimaryButton from "@/assets/buttons/primary-button";
-import InputField from "@/assets/textbox/InputField";
-import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
-import styles from "./site-footer.module.css";
+"use client";
 
-export default function SiteFooter() {
+import Image from "next/image";
+import { useState, type FormEvent } from "react";
+import PrimaryButton from "@/assets/buttons/primary-button";
+import ArrowIconBlue from "@/assets/icons/button-icon/arrow-up-right.svg";
+import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
+import FooterLogo from "@/assets/branding/footer/footer-logo.svg";
+import InputField from "@/assets/textbox/InputField";
+import { defaultSiteFooterContent } from "./site-footer-content";
+import styles from "./site-footer.module.css";
+import type { SiteFooterLink, SiteFooterProps } from "./types";
+
+function FooterTextLink({ href, label }: SiteFooterLink) {
+  return href ? <a href={href}>{label}</a> : <span>{label}</span>;
+}
+
+export default function SiteFooter({
+  content = defaultSiteFooterContent,
+  onSubscribe,
+}: SiteFooterProps) {
+  const [email, setEmail] = useState("");
+  const [subscriptionMessage, setSubscriptionMessage] = useState("");
+
+  async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!onSubscribe) return;
+
+    try {
+      await onSubscribe(email.trim());
+      setSubscriptionMessage("Thanks for subscribing.");
+      setEmail("");
+    } catch {
+      setSubscriptionMessage("We could not subscribe you. Please try again.");
+    }
+  }
+
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brandBlock}>
-            <p className={styles.logo}>RESEAPRO<br /><span>JOURNALS</span></p>
-            <p>
-              Reseapro Journals supports global researchers by publishing peer-reviewed
-              open-access journals with rigorous and impartial peer-review research,
-              DOI assignment, and wide research sharing across academic disciplines.
-            </p>
+            <Image alt="Reseapro Journals" className={styles.logo} src={FooterLogo} />
+            <p>{content.brandDescription}</p>
           </div>
+
           <div className={styles.subscribe}>
-            <h2>Get the latest information</h2>
-            <div className={styles.subscribeForm}>
-              <InputField aria-label="Your email address" inputSize="md" placeholder="Enter your email" />
+            <h2>{content.newsletterTitle}</h2>
+            <form className={styles.subscribeForm} onSubmit={handleSubscribe}>
+              <InputField
+                aria-label={content.newsletterPlaceholder}
+                className={styles.subscribeInput}
+                controlClassName={styles.subscribeInputControl}
+                name="email"
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder={content.newsletterPlaceholder}
+                required
+                type="email"
+                value={email}
+                inputSize="sm"
+              />
               <PrimaryButton
                 className={styles.subscribeButton}
                 leftIcon={null}
-                rightIcon={<Image src={ArrowIcon} width={16} height={16} alt="" aria-hidden="true" />}
+                rightIcon={(
+                  <>
+                    <Image alt="" aria-hidden="true" className={styles.subscribeArrowDesktop} height={16} src={ArrowIcon} width={16} />
+                    <Image alt="" aria-hidden="true" className={styles.subscribeArrowMobile} height={16} src={ArrowIconBlue} width={16} />
+                  </>
+                )}
                 size="md"
-                style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
+                type="submit"
               >
-                Subscribe Now
+                {content.newsletterButtonLabel}
               </PrimaryButton>
-            </div>
+            </form>
+            {subscriptionMessage ? <p aria-live="polite" className={styles.subscribeMessage}>{subscriptionMessage}</p> : null}
           </div>
         </div>
-        <div className={styles.links}>
-          <div><h3>Further Information</h3><a href="#">Peer Review Policy</a><a href="#">Registration</a><a href="#">Contact Reseapro Journal</a></div>
-          <div><h3>Roles and Responsibility</h3><a href="#">For Authors</a><a href="#">For Reviewers</a><a href="#">For Editors</a></div>
-          <div><h3>E-mail</h3><a href="mailto:Support@reseaprojournals.com">Support@reseaprojournals.com</a><h3>Contact</h3><a href="tel:+16469938590">+1 (646) 993-8590</a></div>
-          <div><h3>Follow Us</h3><p>LinkedIn | Facebook | Instagram | X</p><h3>Office Address</h3><p>Unit No - DCB-401, 4th Floor, DLF Cyber City,<br />Chandaka Industrial Estate, Patia,<br />Bhubaneswar - 751024, Odisha, India</p></div>
+
+        <div className={styles.columns}>
+          {content.columns.map((column, columnIndex) => (
+            <div className={styles.column} key={`${columnIndex}-${column.sections[0]?.title ?? "footer-column"}`}>
+              {column.sections.map((section) => (
+                <section className={styles.section} key={section.title}>
+                  <h3 data-footer-section={section.title}>{section.title}</h3>
+                  <div className={styles.sectionContent} data-footer-section={section.title}>
+                    {section.links?.length ? (
+                      <div className={styles.textLinks}>
+                        {section.links.map((link) => <FooterTextLink key={link.label} {...link} />)}
+                      </div>
+                    ) : null}
+                    {section.socialLinks?.length ? (
+                      <div aria-label={section.title} className={styles.socialLinks}>
+                        {section.socialLinks.map(({ href, icon, label }) => {
+                          const socialIcon = <Image alt="" height={32} src={icon} width={32} />;
+                          return href ? (
+                            <a aria-label={label} className={styles.socialLink} href={href} key={label}>
+                              {socialIcon}
+                            </a>
+                          ) : (
+                            <span aria-label={label} className={styles.socialLink} key={label} role="img">
+                              {socialIcon}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                    {section.text ? <p className={styles.sectionText}>{section.text}</p> : null}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ))}
         </div>
+
         <div className={styles.bottom}>
-          <span>Copyright 2026 - www.reseaprojournals.com. All rights reserved.</span>
-          <span>Privacy Policy | Terms and Conditions</span>
+          <span>{content.copyright}</span>
+          <nav aria-label="Legal information" className={styles.legalLinks}>
+            {content.legalLinks.map((link) => <FooterTextLink key={link.label} {...link} />)}
+          </nav>
         </div>
       </div>
     </footer>
   );
 }
 
+export { defaultSiteFooterContent };
+export type { SiteFooterContent, SiteFooterProps } from "./types";

@@ -106,6 +106,23 @@ export async function fetchPublicJournals(query: JournalListQuery, signal?: Abor
   return requestPublicJson<PublicJournalListingResponse>(`/journals${queryString}`, signal);
 }
 
+export async function fetchAllPublicJournals(query: JournalListQuery, signal?: AbortSignal) {
+  const limit = Math.max(1, Math.min(100, query.limit ?? 100));
+  let offset = Math.max(0, query.offset ?? 0);
+  const data: PublicJournalListingResponse["data"] = [];
+  let pagination: PublicJournalListingResponse["pagination"] = { total: 0, limit, offset };
+
+  while (true) {
+    const response = await fetchPublicJournals({ ...query, limit, offset }, signal);
+    data.push(...response.data);
+    pagination = response.pagination;
+    offset += response.data.length;
+    if (response.data.length === 0 || offset >= response.pagination.total) break;
+  }
+
+  return { ok: true as const, message: "OK", data, pagination };
+}
+
 export async function fetchPublicJournal(slug: string) {
   return requestPublicJson<PublicJournalDetailResponse>(`/journals/${encodeURIComponent(slug)}`);
 }

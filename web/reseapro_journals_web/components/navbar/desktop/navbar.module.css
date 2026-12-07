@@ -474,12 +474,13 @@
 }
 
 @media (max-width: 560px) {
-  .mainInner { width: 100%; min-height: 60px; padding: 16px 20px; }
+  .mainInner { width: 100%; min-height: 60px; padding: 12px 20px; }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
-  .logo, .logoImage { width: 160px; height: auto; margin: 0; }
+  .logo, .logoImage { width: 126px; height: 24px; margin: 0; }
   .navigation, .actions { display: none; }
   .mobileActions { display: flex; align-items: center; gap: 20px; }
   .mobileSearchButton, .mobileMenuButton { display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .mobileSearchButton img { width: 20px; height: 20px; }
   .mobileMenuButton img { display: block; }
   .mobileMenu { display: block; padding: 16px 20px 20px; border-top: 1px solid var(--dbdbdb); background: var(--ffffff); }
   .mobileNavigation { display: grid; gap: 4px; }

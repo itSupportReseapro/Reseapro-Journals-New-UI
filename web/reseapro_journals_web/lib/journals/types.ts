@@ -33,7 +33,7 @@ export type JournalIndexingDatabase = {
 export type JournalMetric = {
   id: string;
   label: string;
-  value: string;
+  value?: string;
   description?: string;
   icon: JournalMetricIcon;
 };
@@ -85,6 +85,7 @@ export type Journal = {
   seoDescription?: string;
   about?: JournalContentBlock[];
   aimAndScope?: JournalContentBlock[];
+  authorInstructions?: JournalContentBlock[];
   authorInformationText?: string;
   navigation?: JournalNavigationItem[];
   indexingDatabases?: JournalIndexingDatabase[];

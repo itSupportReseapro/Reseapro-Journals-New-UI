@@ -1,6 +1,7 @@
 import type { Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import AuthorInformationForm from "./AuthorInformationForm";
+import AuthorInstructionsSection from "./AuthorInstructionsSection";
 import JournalAbout from "./JournalAbout";
 import JournalBreadcrumbs from "./JournalBreadcrumbs";
 import JournalGlanceSection from "./JournalGlanceSection";
@@ -24,6 +25,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
             <JournalAbout aimAndScope={journal.aimAndScope} paragraphs={journal.about} />
             <AuthorInformationForm description={journal.authorInformationText} />
           </div>
+          {journal.authorInstructions?.length ? <AuthorInstructionsSection blocks={journal.authorInstructions} /> : null}
           <JournalIndexingSection databases={journal.indexingDatabases} />
           <JournalGlanceSection metrics={journal.metrics} />
           <LatestJournalSection articles={journal.latestArticles} />

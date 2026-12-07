@@ -30,7 +30,7 @@ export default async function PublicationPolicyPage({ params }: { params: Promis
     { title: "Submission by an Editor or Editor-in-Chief", content: "Publication decisions on manuscripts submitted by an Editor or Editor-in-Chief will be taken by another Board member. The Editorial team will identify potential members who do not have any conflict of interest with the Editor or Editor-in-Chief. This ensures a fair and ethical review process by international standards for publishing ethics.", normalTitle: true },
   ];
   */
-  const apiSections = journal.publicationPolicies?.[policyId]?.map((block) => ({ title: block.title || "", content: block.content, items: block.items, normalTitle: block.listType === "bullet" }));
+  const apiSections = journal.publicationPolicies?.[policyId]?.map((block) => ({ title: block.title || "", content: block.content, items: block.items, normalTitle: block.listType === "bullet", isHtml: block.isHtml }));
   const orderedLists = policyId === "human-animal-rights" || policyId === "data-sharing-policy" || Boolean(apiSections?.some((section) => section.items?.length && journal.publicationPolicies?.[policyId]?.find((block) => block.title === section.title)?.listType === "ordered"));
-  return <JournalContentPage journal={journal} title={title} activeId="publication-policies" orderedLists={orderedLists} sections={apiSections} />;
+  return <JournalContentPage journal={journal} title={title} activeId="publication-policies" content="Policy information is not available for this journal yet." orderedLists={orderedLists} sections={apiSections} />;
 }

@@ -97,6 +97,7 @@
 .title {
   display: -webkit-box;
   overflow: hidden;
+  line-clamp: 2;
   color: var(--heading-color);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size);
@@ -153,14 +154,86 @@
 .viewJournal > img {
   display: block;
   flex: 0 0 20px;
+  transition: transform 180ms ease;
+}
+
+.cardLink:hover .viewJournal > img,
+.cardLink:focus-visible .viewJournal > img {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewJournal > img {
+    transition: none;
+  }
 }
 
 @media (max-width: 700px) {
   .card.card {
     width: 100%;
-    height: auto;
+    height: 174px;
     min-height: 174px;
     flex-direction: row;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
     justify-self: center;
+  }
+
+  .cover {
+    width: 100px;
+    height: 142px;
+    flex-basis: 100px;
+  }
+
+  .coverImage {
+    filter: none;
+  }
+
+  .details {
+    gap: 8px;
+  }
+
+  .tags {
+    min-height: 22px;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+  }
+
+  .metadata {
+    min-height: 18px;
+    gap: 6px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .metadataItem {
+    gap: 4px;
+  }
+
+  .metadataItem img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .metadataDivider {
+    height: 14px;
+  }
+
+  .viewJournal {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .viewJournal > img {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
   }
 }

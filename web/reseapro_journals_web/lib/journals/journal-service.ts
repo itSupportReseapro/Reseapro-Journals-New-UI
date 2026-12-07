@@ -3,6 +3,7 @@ import { sampleJournals } from "./sample-data";
 import {
   fetchPublicJournal,
   fetchPublicJournalMaster,
+  fetchAllPublicJournals,
   fetchPublicJournals,
   isJournalApiConfigured,
 } from "./public-api";
@@ -15,7 +16,7 @@ import type {
   JournalPage,
   JournalSummary,
 } from "./types";
-import type { JournalListQuery, PublicJournalContent, PublicJournalListRecord } from "./public-api-types";
+import type { JournalListQuery, PublicJournalContent, PublicJournalDetailResponse, PublicJournalListRecord } from "./public-api-types";
 
 function coverThemeFor(title: string): Journal["coverTheme"] {
   const normalized = title.toLowerCase();
@@ -93,7 +94,7 @@ export const getJournalListing = cache(async function getJournalListing(
   query: JournalListQuery = {},
 ): Promise<JournalPage<JournalSummary>> {
   if (!isJournalApiConfigured()) return getSampleListing(query);
-  const response = await fetchPublicJournals(query);
+  const response = await fetchAllPublicJournals(query);
   return {
     data: response.data.map(toSummary),
     pagination: response.pagination,
@@ -136,6 +137,47 @@ function getMetric(
   return { id, label, value: String(value), icon };
 }
 
+function policyIdForTitle(title: string): string | undefined {
+  const normalized = title.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const aliases: Record<string, string> = {
+    "conflict-of-interest": "conflict-of-interest",
+    "human-and-animal-rights": "human-animal-rights",
+    "human-animal-rights": "human-animal-rights",
+    "informed-consent": "informed-consent",
+    "data-sharing-policy": "data-sharing-policy",
+    ethics: "ethics",
+    "publication-ethics": "ethics",
+    "publication-ethics-policy": "ethics",
+    "generative-ai-policy": "generative-ai-policy",
+    "terms-and-conditions": "terms-conditions",
+    "terms-conditions": "terms-conditions",
+  };
+  return aliases[normalized];
+}
+
+function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["policies"]): Journal["publicationPolicies"] {
+  const result: NonNullable<Journal["publicationPolicies"]> = {};
+  policies.forEach((policy) => {
+    const id = policyIdForTitle(policy.title);
+    if (!id) return;
+    (result[id] ??= []).push({
+      id: `${id}-${result[id].length + 1}`,
+      title: policy.title,
+      content: policy.content_html,
+      isHtml: true,
+    });
+  });
+  return result;
+}
+
+function metricIconForKey(iconKey: string | null): JournalMetricIcon {
+  const normalized = iconKey?.trim().toLowerCase().replace(/_/g, "-");
+  if (normalized === "calendar" || normalized === "format" || normalized === "subject" || normalized === "language" || normalized === "decision" || normalized === "review" || normalized === "final-decision" || normalized === "publication") {
+    return normalized;
+  }
+  return "publication";
+}
+
 export const getJournalBySlug = cache(async function getJournalBySlug(slug: string): Promise<Journal | null> {
   if (slug.length < 1 || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   if (!isJournalApiConfigured()) {
@@ -149,6 +191,15 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];
   const about = getContentBlocks(detail.about, record.description, record.language_code);
   const aimAndScope = getContentBlocks(detail.aim_and_scope, undefined, record.language_code);
+  const authorInstructions = detail.author_instructions
+    .slice()
+    .sort((first, second) => first.sort_order - second.sort_order)
+    .map((instruction) => ({
+      id: instruction.instruction_key,
+      title: instruction.section_title,
+      content: instruction.content_html,
+      isHtml: true,
+    }));
   const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
     id: entry.code || `indexing-${index + 1}`,
     name: entry.name,
@@ -172,18 +223,30 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     : record.publication_mode === "online"
       ? "Online"
       : record.publication_mode === "print" ? "Print" : undefined;
-  const metrics = [
+  const baseMetrics = [
     getMetric("publication-frequency", "Publication Frequency", frequencyName, "calendar"),
     getMetric("publication-mode", "Format", publicationMode, "format"),
     getMetric("subject", "Subject", primarySubject?.name, "subject"),
     getMetric("language", "Language Code", record.language_code, "language"),
     getMetric("established-year", "Established", record.established_year, "publication"),
   ].filter((metric): metric is JournalMetric => Boolean(metric));
+  const highlightMetrics: JournalMetric[] = detail.highlights
+    .slice()
+    .sort((first, second) => first.sort_order - second.sort_order)
+    .map((highlight) => ({
+      id: `highlight-${highlight.highlight_type}-${highlight.sort_order}`,
+      label: highlight.title,
+      value: highlight.highlight_value?.trim() || highlight.description?.trim() || undefined,
+      description: highlight.description?.trim() || undefined,
+      icon: metricIconForKey(highlight.icon_key),
+    }));
+  const metrics = [...baseMetrics, ...highlightMetrics];
 
   const navigation = [
     { id: "journal-home", label: "Journal Home", href: "#journal-top" },
     ...(about ? [{ id: "about", label: "About Journal", href: "#about-journal" }] : []),
     ...(aimAndScope ? [{ id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" }] : []),
+    ...(authorInstructions.length ? [{ id: "author-instruction", label: "Author Instruction", href: "#author-information" }] : []),
     ...(indexingDatabases.length ? [{ id: "indexing", label: "Indexing Database", href: "#journal-indexing" }] : []),
     ...(metrics.length ? [{ id: "glance", label: "Journal Glance", href: "#journal-glance" }] : []),
   ];
@@ -207,9 +270,11 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     seoDescription: about?.[0]?.seoDescription,
     about,
     aimAndScope,
+    authorInstructions,
     navigation,
     indexingDatabases,
     metrics,
+    publicationPolicies: mapPublicationPolicies(detail.policies),
     authorInformationText: undefined,
     latestArticles: undefined,
   };

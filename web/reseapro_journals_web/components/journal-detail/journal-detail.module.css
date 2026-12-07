@@ -304,6 +304,40 @@
   margin-top: 70px;
 }
 
+.instructionsSection {
+  margin-top: 44px;
+}
+
+.instructionsCard {
+  border-color: var(--color-dedede);
+  border-radius: var(--radius-md);
+  color: var(--color-555);
+}
+
+.instructionBlock + .instructionBlock {
+  margin-top: var(--spacing-20);
+}
+
+.instructionBlock h3 {
+  margin-bottom: var(--spacing-8);
+  color: var(--color-0868c7);
+  font: var(--font-weight-medium) var(--font-size-h4)/var(--line-height-1-3) var(--font-family-heading);
+}
+
+.instructionBlock > div,
+.policyHtml {
+  color: var(--journal-paragraph-color);
+  font-family: var(--journal-paragraph-font-family);
+  font-size: var(--journal-paragraph-font-size);
+  font-weight: var(--journal-paragraph-font-weight);
+  line-height: var(--journal-paragraph-line-height);
+}
+
+.instructionBlock > div :first-child,
+.policyHtml :first-child {
+  margin-top: 0;
+}
+
 .indexingCard,
 .glanceCard {
   padding: var(--spacing-20);
@@ -506,6 +540,11 @@ a.indexingItem:hover {
   font-weight: var(--journal-paragraph-font-weight);
   line-height: var(--journal-paragraph-line-height);
   letter-spacing: 0%;
+}
+
+.policyHtml {
+  margin-top: var(--spacing-4);
+  text-align: justify;
 }
 
 .policyList {

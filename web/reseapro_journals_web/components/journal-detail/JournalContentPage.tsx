@@ -17,7 +17,7 @@ export default function JournalContentPage({
   title: string;
   activeId: string;
   content?: string;
-  sections?: Array<{ title: string; content: string; items?: string[]; normalTitle?: boolean }>;
+  sections?: Array<{ title: string; content: string; items?: string[]; normalTitle?: boolean; isHtml?: boolean }>;
   orderedLists?: boolean;
 }) {
   return (
@@ -31,7 +31,7 @@ export default function JournalContentPage({
             <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>{title}</h1>
             {sections?.length ? sections.filter((section, index, all) => all.findIndex((candidate) => candidate.title === section.title && candidate.content === section.content && candidate.items?.join("|") === section.items?.join("|")) === index).map((section, sectionIndex) => <section className={styles.policySection} key={`${section.title || "section"}-${sectionIndex}`}>
               {section.title ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
-              <p>{section.content}</p>
+              {section.isHtml ? <div className={styles.policyHtml} dangerouslySetInnerHTML={{ __html: section.content }} /> : <p>{section.content}</p>}
               {section.items?.length ? (orderedLists ? <ol className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ol> : <ul className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>) : null}
             </section>) : <section className={styles.policySection}><p>{content}</p></section>}
           </section>

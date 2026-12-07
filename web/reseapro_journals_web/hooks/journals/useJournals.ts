@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { fetchPublicJournals, isJournalApiConfigured, JournalApiError } from "@/lib/journals/public-api";
+import { fetchAllPublicJournals, isJournalApiConfigured, JournalApiError } from "@/lib/journals/public-api";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 
@@ -102,7 +102,7 @@ export function useJournals(
       setLoading(true);
       setError(undefined);
       try {
-        const response = await fetchPublicJournals(stableQuery, controller.signal);
+        const response = await fetchAllPublicJournals(stableQuery, controller.signal);
         setPage({
           data: response.data.map((journal) => ({
             id: journal.slug,

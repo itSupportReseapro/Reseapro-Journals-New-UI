@@ -53,6 +53,19 @@
   margin-left: -3px;
 }
 
+.trailingIcon :global(img),
+.trailingIcon :global(svg) {
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.button:hover:not(:disabled) .trailingIcon :global(img),
+.button:hover:not(:disabled) .trailingIcon :global(svg),
+.button:focus-visible:not(:disabled) .trailingIcon :global(img),
+.button:focus-visible:not(:disabled) .trailingIcon :global(svg) {
+  transform: rotate(45deg);
+}
+
 .iconButton {
   width: 36px;
   padding: 0;
@@ -132,6 +145,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button {
+    transition: none;
+  }
+
+  .trailingIcon :global(img),
+  .trailingIcon :global(svg) {
     transition: none;
   }
 
