@@ -711,6 +711,16 @@ a.indexingItem:hover {
   .authorCard {
     max-width: 500px;
   }
+
+  .editorProfileContent {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-16);
+  }
+
+  .editorAvatar {
+    width: 100%;
+    height: 112px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -733,25 +743,37 @@ a.indexingItem:hover {
   }
 
   .heroBand {
-    min-height: 190px;
+    height: 372px;
+    min-height: 372px;
     margin-top: var(--spacing-32);
   }
 
   .heroInner {
-    min-height: 190px;
-    flex-wrap: wrap;
-    align-content: center;
-    padding: var(--spacing-20) 0 var(--spacing-20) 112px;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-20);
+    padding: 32px 20px;
   }
 
   .heroCover {
-    left: 0;
-    transform: translateY(-50%) scale(0.65);
-    transform-origin: left center;
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: center;
+    margin-inline: auto;
+    width: 128px;
+    height: 180px;
+    transform: scale(0.8);
+    transform-origin: top center;
   }
 
   .heroDetails {
-    margin-left: var(--spacing-10);
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
   }
 
   .heroDetails h1 {
@@ -765,7 +787,7 @@ a.indexingItem:hover {
 
   .openAccess {
     width: 98px;
-    margin: var(--spacing-10) 0 0 var(--spacing-10);
+    margin: 0 auto;
   }
 
   .journalNavInner {
