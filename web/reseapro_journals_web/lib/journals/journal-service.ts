@@ -145,7 +145,7 @@ function policyIdForTitle(title: string): string | undefined {
     "human-animal-rights": "human-animal-rights",
     "informed-consent": "informed-consent",
     "data-sharing-policy": "data-sharing-policy",
-    ethics: "ethics",
+    "ethics": "ethics",
     "publication-ethics": "ethics",
     "publication-ethics-policy": "ethics",
     "generative-ai-policy": "generative-ai-policy",

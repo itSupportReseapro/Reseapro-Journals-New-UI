@@ -36,7 +36,8 @@ The detail page currently binds the journal title, ISSN, access type, about, aim
 - The subjects and indexing-services master endpoints have no current filter UI to populate, so they are not called. Add matching list filters before binding them.
 - Journal list records do not include subject IDs/names, volume/issue numbers, or keywords. The subject master supports filtering by ID, but the listing response cannot populate subject labels on cards. Volume/issue metadata is omitted from API-backed cards.
 - The author information form has no matching submission endpoint. Detail contacts are public contact records, not a form-submission contract, so the form remains a UI placeholder.
-- Highlights, author instructions, policies, contacts, social links, assets, and history have no corresponding sections in the current detail UI. Their data is not shown yet.
+- Author instructions and publication policies are rendered on journal-specific inner pages when matching API content is available. The instruction pages match by instruction key or section title, and the policy pages match recognized policy titles.
+- Highlights, contacts, social links, assets, and history have no corresponding sections in the current detail UI. Their data is not shown yet.
 - The API has no first-letter filter. The existing alphabet control filters only the currently loaded result page.
 
 The actual service origin and website key must be provided for the target deployment. The contract's example values are illustrative, and the configured website key must have an active public mapping in Central Auth. For browser-readable `Retry-After` and `x-request-id` response headers, the service CORS policy must expose those headers to the site origin. This integration has not been verified against a live service.

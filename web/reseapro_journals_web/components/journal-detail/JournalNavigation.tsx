@@ -18,7 +18,16 @@ const defaultItems: JournalNavigationItem[] = [
       { id: "editorial-board", label: "Editorial Board", href: "#editorial-board" },
     ],
   },
-  { id: "author-instruction", label: "Author Instruction", href: "#author-information", hasDropdown: true },
+  {
+    id: "author-instruction",
+    label: "Author Instruction",
+    href: "#author-information",
+    hasDropdown: true,
+    children: [
+      { id: "author-guidelines", label: "Author Guidelines", href: "#author-guidelines" },
+      { id: "peer-review-process", label: "Peer Review Process", href: "#peer-review-process" },
+    ],
+  },
   { id: "article-in-press", label: "Article in Press", href: "#journal-indexing" },
   { id: "archive", label: "Archive", href: "#journal-indexing" },
   {
@@ -48,7 +57,7 @@ export default function JournalNavigation({
   activeId?: string;
 }) {
   const pathname = usePathname();
-  const fallbackMenuIds = ["aim-scope", "editorial-panel", "publication-policies"];
+  const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction", "publication-policies"];
   const sourceItems = items?.length
     ? [
         ...items,
@@ -69,6 +78,8 @@ export default function JournalNavigation({
     const routeForChild = (id: string) => {
       if (id === "editorial-in-chief") return `/journals/${journalId}/editorial-panel/editorial-in-chief`;
       if (id === "editorial-board") return `/journals/${journalId}/editorial-panel/editorial-board`;
+      if (id === "author-guidelines") return `/journals/${journalId}/author-instruction/author-guidelines`;
+      if (id === "peer-review-process") return `/journals/${journalId}/author-instruction/peer-review-process`;
       if (id === "conflict-of-interest") return `/journals/${journalId}/publication-policies/conflict-of-interest`;
       if (id === "human-animal-rights") return `/journals/${journalId}/publication-policies/human-animal-rights`;
       if (id === "informed-consent") return `/journals/${journalId}/publication-policies/informed-consent`;
