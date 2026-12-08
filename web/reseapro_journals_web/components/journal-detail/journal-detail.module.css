@@ -3,7 +3,7 @@
   padding: var(--spacing-24) var(--spacing-24) var(--spacing-60);
   background: var(--color-fafafd);
   color: var(--4d4d4d);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-body);
 }
 
 .container {
@@ -225,6 +225,30 @@
   border-radius: 2px;
   background: var(--color-0875d1);
   content: "";
+}
+
+.formattingGuidelinesText {
+  display: inline-block;
+  margin-bottom: var(--spacing-16);
+  color: var(--color-0068c9);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-relaxed);
+  letter-spacing: var(--letter-spacing-none);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+}
+
+.authorGuidelinesContentHeading {
+  margin-bottom: var(--spacing-8);
+  color: var(--4d4d4d);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-relaxed);
+  letter-spacing: var(--letter-spacing-none);
 }
 
 .aboutCopy {
@@ -539,7 +563,7 @@ a.indexingItem:hover {
   font-style: normal;
   font-weight: var(--journal-paragraph-font-weight);
   line-height: var(--journal-paragraph-line-height);
-  letter-spacing: 0%;
+  letter-spacing: var(--letter-spacing-none);
 }
 
 .policyHtml {
@@ -792,7 +816,41 @@ a.indexingItem:hover {
 
   .journalNavInner {
     width: calc(100% - 32px);
-    gap: var(--spacing-20);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .journalNavLink {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .journalNavDropdown {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .journalNavDropdown > summary {
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    justify-content: space-between;
+  }
+
+  .journalNavMenu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 var(--spacing-8) var(--spacing-16);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .journalNavMenu a {
+    white-space: normal;
   }
 
   .sectionTitle {

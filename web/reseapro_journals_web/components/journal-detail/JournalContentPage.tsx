@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalBreadcrumbs from "./JournalBreadcrumbs";
@@ -11,6 +12,9 @@ export default function JournalContentPage({
   activeId,
   content = "This information will be supplied by the journal API.",
   sections,
+  underTitleText,
+  underTitleHref,
+  contentHeading,
   orderedLists = false,
 }: {
   journal: Journal;
@@ -18,6 +22,9 @@ export default function JournalContentPage({
   activeId: string;
   content?: string;
   sections?: Array<{ title: string; content: string; items?: string[]; normalTitle?: boolean; isHtml?: boolean }>;
+  underTitleText?: string;
+  underTitleHref?: string;
+  contentHeading?: string;
   orderedLists?: boolean;
 }) {
   return (
@@ -29,6 +36,11 @@ export default function JournalContentPage({
         <div className={styles.container}>
           <section className={styles.aboutSection} id={activeId}>
             <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>{title}</h1>
+            {underTitleText ? underTitleHref
+              ? <Link className={styles.formattingGuidelinesText} href={underTitleHref}>{underTitleText}</Link>
+              : <p className={styles.formattingGuidelinesText}>{underTitleText}</p>
+              : null}
+            {contentHeading ? <h2 className={styles.authorGuidelinesContentHeading}>{contentHeading}</h2> : null}
             {sections?.length ? sections.filter((section, index, all) => all.findIndex((candidate) => candidate.title === section.title && candidate.content === section.content && candidate.items?.join("|") === section.items?.join("|")) === index).map((section, sectionIndex) => <section className={styles.policySection} key={`${section.title || "section"}-${sectionIndex}`}>
               {section.title ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
               {section.isHtml ? <div className={styles.policyHtml} dangerouslySetInnerHTML={{ __html: section.content }} /> : <p>{section.content}</p>}
