@@ -476,13 +476,39 @@
 }
 
 .indexingGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 287px));
+  display: flex;
+  flex: 0 0 auto;
   gap: 30px;
+  padding-right: 30px;
+}
+
+.indexingViewport {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.indexingTrack {
+  display: flex;
+  width: max-content;
+  animation: indexing-carousel 32s linear infinite;
+}
+
+.indexingViewport:hover .indexingTrack,
+.indexingViewport:focus-within .indexingTrack {
+  animation-play-state: paused;
+}
+
+@keyframes indexing-carousel {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .indexingItem {
   display: grid;
+  width: 287px;
+  max-width: 80vw;
+  flex: 0 0 287px;
   min-height: 68px;
   place-items: center;
   padding: var(--spacing-10) var(--spacing-16);
@@ -492,6 +518,16 @@
   color: inherit;
   text-decoration: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexingViewport {
+    overflow-x: auto;
+  }
+
+  .indexingTrack {
+    animation: none;
+  }
 }
 
 a.indexingItem:hover {
@@ -640,10 +676,12 @@ a.indexingItem:hover {
 }
 
 .policySection {
+  min-width: 0;
   margin-top: 9px;
 }
 
 .policySection h2 {
+  overflow-wrap: anywhere;
   color: var(--journal-subtitle-color);
   font-family: var(--journal-subtitle-font-family);
   font-size: var(--journal-subtitle-font-size);
@@ -661,8 +699,10 @@ a.indexingItem:hover {
 
 .policySection p {
   margin-top: var(--spacing-4);
-  text-align: justify;
+  text-align: left;
   white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
   color: var(--journal-paragraph-color);
   font-family: var(--journal-paragraph-font-family);
   font-size: var(--journal-paragraph-font-size);
@@ -673,8 +713,81 @@ a.indexingItem:hover {
 }
 
 .policyHtml {
+  min-width: 0;
+  max-width: 100%;
   margin-top: var(--spacing-4);
-  text-align: justify;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Apply Aim & Scope's wrapping behavior to journal-authored policy HTML. */
+.policyHtml :global(*) {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.policyHtml :global(p) {
+  margin: 0 0 var(--spacing-12);
+  color: var(--journal-paragraph-color);
+  font-family: var(--journal-paragraph-font-family);
+  font-size: var(--journal-paragraph-font-size);
+  font-weight: var(--journal-paragraph-font-weight);
+  line-height: var(--journal-paragraph-line-height);
+}
+
+.policyHtml :global(h1),
+.policyHtml :global(h2),
+.policyHtml :global(h3),
+.policyHtml :global(h4),
+.policyHtml :global(h5),
+.policyHtml :global(h6) {
+  margin: var(--spacing-24) 0 var(--spacing-8);
+  color: var(--journal-subtitle-color);
+  font-family: var(--journal-subtitle-font-family);
+  font-weight: var(--journal-subtitle-font-weight);
+  line-height: var(--journal-subtitle-line-height);
+}
+
+.policyHtml :global(ul),
+.policyHtml :global(ol) {
+  margin: 0 0 var(--spacing-16);
+  padding-left: var(--spacing-24);
+}
+
+.policyHtml :global(li) {
+  margin-bottom: var(--spacing-4);
+}
+
+.policyHtml :global(a) {
+  overflow-wrap: anywhere;
+}
+
+.policyHtml :global(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.policyHtml :global(th),
+.policyHtml :global(td) {
+  min-width: 100px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-ddd);
+  vertical-align: top;
+}
+
+.policyHtml :global(img),
+.policyHtml :global(video),
+.policyHtml :global(iframe) {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Preserve table layout while keeping wide journal tables accessible. */
+.policyHtml :global(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .policyList {
@@ -688,6 +801,7 @@ a.indexingItem:hover {
 
 .policyList li {
   padding-left: var(--spacing-4);
+  overflow-wrap: anywhere;
 }
 
 .editorialTitle {
@@ -971,14 +1085,14 @@ a.indexingItem:hover {
     padding: var(--spacing-20) 17px;
   }
 
-  .indexingGrid {
+  .metricsGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-12);
   }
 
-  .metricsGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .indexingGrid {
     gap: var(--spacing-12);
+    padding-right: var(--spacing-12);
   }
 
   .indexingCard,

@@ -45,7 +45,7 @@ export default function JournalContentPage({
               {section.title ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
               {section.isHtml ? <div className={styles.policyHtml} dangerouslySetInnerHTML={{ __html: section.content }} /> : <p>{section.content}</p>}
               {section.items?.length ? (orderedLists ? <ol className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ol> : <ul className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>) : null}
-            </section>) : <section className={styles.policySection}><p>{content}</p></section>}
+            </section>) : content.trim() ? <section className={styles.policySection}><p>{content}</p></section> : null}
           </section>
         </div>
       </main>

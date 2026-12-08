@@ -44,10 +44,19 @@ export default function JournalIndexingSection({
       <h2 className={styles.sectionTitle}>Indexing Database</h2>
       <Card className={styles.indexingCard} padding="md" radius="md" variant="outlined">
         {databases?.length ? (
-          <div className={styles.indexingGrid}>
-            {databases.map((database) => (
-              <DatabaseItem database={database} key={database.id} />
-            ))}
+          <div aria-label="Journal indexing databases" className={styles.indexingViewport}>
+            <div className={styles.indexingTrack}>
+              <div className={styles.indexingGrid}>
+                {databases.map((database) => (
+                  <DatabaseItem database={database} key={database.id} />
+                ))}
+              </div>
+              <div aria-hidden="true" className={styles.indexingGrid}>
+                {databases.map((database) => (
+                  <DatabaseItem database={database} key={`duplicate-${database.id}`} />
+                ))}
+              </div>
+            </div>
           </div>
         ) : (
           <p className={styles.mutedCopy}>Indexing information is not available yet.</p>

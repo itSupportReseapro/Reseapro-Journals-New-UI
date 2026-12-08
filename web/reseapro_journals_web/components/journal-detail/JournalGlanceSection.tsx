@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Card from "@/assets/cards/Card";
-import InfoIcon from "@/assets/icons/journal-icon/info.svg";
 import type { JournalMetric } from "@/lib/journals/types";
+import Image from "next/image";
+import InfoIcon from "@/assets/icons/journal-icon/info.svg";
 import JournalMetricIcon from "./JournalMetricIcon";
 import styles from "./journal-detail.module.css";
 

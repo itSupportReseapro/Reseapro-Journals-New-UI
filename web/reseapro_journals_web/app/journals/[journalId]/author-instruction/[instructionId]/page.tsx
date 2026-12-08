@@ -8,8 +8,6 @@ const pages = {
   "formatting-guidelines": "Formatting Guidelines",
 } as const;
 
-const authorGuidelinesIntro = "Publish with confidence. At Reseapro Journals, we provide a streamlined, ethical, and globally visible publishing experience. This page outlines comprehensive author guidelines for open-access journals, ensuring clarity in manuscript submission, publication ethics, peer review, article processing charges (APCs), and post-submission communication. Whether you are submitting a full-length research article, a review, or a case study, these guidelines will help you navigate the publishing process with ease.";
-
 function normalizeInstructionId(value: string) {
   return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -26,26 +24,48 @@ export default async function AuthorInstructionPage({
   const journal = await getJournalByIdentifier(journalId);
   if (!journal) notFound();
 
-  const instruction = journal.authorInstructions?.find((block) =>
-    (normalizeInstructionId(block.id) === instructionId ||
-      normalizeInstructionId(block.title ?? "") === instructionId) &&
-    block.content.trim().length > 0,
-  );
   const isAuthorGuidelines = instructionId === "author-guidelines";
-  const sections = instruction
-    ? [{ title: isAuthorGuidelines ? "" : instruction.title || title, content: instruction.content, isHtml: instruction.isHtml }]
-    : undefined;
+  const instructionBlocks = journal.authorInstructions ?? [];
+  const contentSections = isAuthorGuidelines
+    ? instructionBlocks.filter((block) => {
+      const blockId = normalizeInstructionId(block.id);
+      const blockTitle = normalizeInstructionId(block.title ?? "");
+      return ![blockId, blockTitle].some((value) =>
+        value.includes("peer-review") || value.includes("formatting-guideline"),
+      );
+    })
+    : instructionBlocks.filter((block) => {
+      const blockId = normalizeInstructionId(block.id);
+      const blockTitle = normalizeInstructionId(block.title ?? "");
+      return [blockId, blockTitle].some((value) =>
+        value === instructionId ||
+        value.includes(instructionId) ||
+        (instructionId === "peer-review-process" && value.includes("peer-review")) ||
+        (instructionId === "formatting-guidelines" && value.includes("formatting-guideline")),
+      );
+    });
+  const sections = contentSections
+    .filter((block) => block.content.trim().length > 0)
+    .map((block) => ({
+      title: isAuthorGuidelines ? block.title ?? "" : block.title || title,
+      content: block.content,
+      isHtml: block.isHtml,
+    }));
+  const hasFormattingGuidelines = instructionBlocks.some((block) =>
+    [normalizeInstructionId(block.id), normalizeInstructionId(block.title ?? "")].some((value) =>
+      value === "formatting-guidelines" || value.includes("formatting-guideline"),
+    ) && block.content.trim().length > 0,
+  );
 
   return (
     <JournalContentPage
       journal={journal}
       title={title}
       activeId="author-instruction"
-      content={isAuthorGuidelines ? authorGuidelinesIntro : `${title} content is not available for this journal yet.`}
-      sections={sections}
-      underTitleText={isAuthorGuidelines ? "View the Formatting Guidelines" : undefined}
-      underTitleHref={isAuthorGuidelines ? `/journals/${journal.id}/author-instruction/formatting-guidelines` : undefined}
-      contentHeading={isAuthorGuidelines ? "Author Guidelines for Open Access Journals at Reseapro" : undefined}
+      content=""
+      sections={sections.length ? sections : undefined}
+      underTitleText={isAuthorGuidelines && hasFormattingGuidelines ? "View the Formatting Guidelines" : undefined}
+      underTitleHref={isAuthorGuidelines && hasFormattingGuidelines ? `/journals/${journal.id}/author-instruction/formatting-guidelines` : undefined}
     />
   );
 }
