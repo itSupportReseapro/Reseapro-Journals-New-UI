@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import PrimaryButton from "@/assets/buttons/primary-button";
-import ArrowIconBlue from "@/assets/icons/button-icon/arrow-up-right.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
+import ArrowIconBlue from "@/assets/icons/button-icon/arrow-up-right.svg";
 import FooterLogo from "@/assets/branding/footer/footer-logo.svg";
 import InputField from "@/assets/textbox/InputField";
 import { defaultSiteFooterContent } from "./site-footer-content";

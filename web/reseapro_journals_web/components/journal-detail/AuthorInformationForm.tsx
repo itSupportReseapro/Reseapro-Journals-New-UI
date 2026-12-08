@@ -8,11 +8,7 @@ import InputField from "@/assets/textbox/InputField";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import styles from "./journal-detail.module.css";
 
-export default function AuthorInformationForm({
-  description,
-}: {
-  description?: string;
-}) {
+export default function AuthorInformationForm() {
   const [message, setMessage] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -29,10 +25,7 @@ export default function AuthorInformationForm({
       radius="lg"
       variant="outlined"
     >
-      <h2 className={styles.authorTitle} id="author-information-title">Author Information</h2>
-      <p className={styles.authorDescription}>
-        {description || "Tell us about yourself so our editorial team can contact you regarding your submission."}
-      </p>
+      <h2 className={styles.authorTitle} id="author-information-title">Unlock Your Research Potential</h2>
       <form className={styles.authorForm} onSubmit={handleSubmit}>
         <InputField
           autoComplete="name"

@@ -22,8 +22,8 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
         <JournalNavigation items={journal.navigation} journalId={journal.id} />
         <div className={styles.container}>
           <div className={styles.overviewGrid}>
-            <JournalAbout aimAndScope={journal.aimAndScope} paragraphs={journal.about} />
-            <AuthorInformationForm description={journal.authorInformationText} />
+            <JournalAbout paragraphs={journal.about} />
+            <AuthorInformationForm />
           </div>
           {journal.authorInstructions?.length ? <AuthorInstructionsSection blocks={journal.authorInstructions} /> : null}
           <JournalIndexingSection databases={journal.indexingDatabases} />

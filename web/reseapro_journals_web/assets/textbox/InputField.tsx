@@ -33,6 +33,28 @@ const previewClasses = {
   focused: styles.previewFocused,
 } as const;
 
+function renderLabelText(label: string) {
+  if (!label.includes("*")) {
+    return label;
+  }
+
+  const parts = label.split("*");
+
+  return parts.flatMap((part, index) => {
+    const nodes = [part];
+
+    if (index < parts.length - 1) {
+      nodes.push(
+        <span key={`asterisk-${index}`} className={styles.requiredAsterisk} aria-hidden="true">
+          *
+        </span>,
+      );
+    }
+
+    return nodes;
+  });
+}
+
 export default function InputField({
   id,
   label,
@@ -61,7 +83,7 @@ export default function InputField({
     <div className={`${styles.field} ${previewClass} ${className}`.trim()}>
       {label && (
         <label className={styles.label} htmlFor={inputId}>
-          {label}
+          {renderLabelText(label)}
         </label>
       )}
       <div

@@ -248,7 +248,6 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     ...(aimAndScope ? [{ id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" }] : []),
     ...(authorInstructions.length ? [{ id: "author-instruction", label: "Author Instruction", href: "#author-information" }] : []),
     ...(indexingDatabases.length ? [{ id: "indexing", label: "Indexing Database", href: "#journal-indexing" }] : []),
-    ...(metrics.length ? [{ id: "glance", label: "Journal Glance", href: "#journal-glance" }] : []),
   ];
 
   const issnValues = [

@@ -8,18 +8,20 @@ type LatestJournalSectionProps = {
 };
 
 export default function LatestJournalSection({ articles }: LatestJournalSectionProps) {
-  if (!articles?.length) return null;
-
   return (
     <section aria-labelledby="latest-journal-title" className={styles.section}>
       <h2 className={styles.title} id="latest-journal-title">Latest Journal</h2>
-      <div className={styles.grid}>
-        {articles.map((article) => (
-          <Card as="article" className={styles.card} key={article.id} padding="none" radius="lg" variant="outlined">
-            <LatestJournalCard article={article} />
-          </Card>
-        ))}
-      </div>
+      {articles?.length ? (
+        <div className={styles.grid}>
+          {articles.map((article) => (
+            <Card as="article" className={styles.card} key={article.id} padding="none" radius="lg" variant="outlined">
+              <LatestJournalCard article={article} />
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <p className={styles.emptyState}>Latest journal articles are not available yet.</p>
+      )}
     </section>
   );
 }

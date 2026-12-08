@@ -23,7 +23,7 @@ export default function JournalContentPage({
   return (
     <>
       <main className={styles.page}>
-        <div className={styles.container}><JournalBreadcrumbs title={journal.title} /></div>
+        <div className={styles.container}><JournalBreadcrumbs journalId={journal.id} section={title} title={journal.title} /></div>
         <JournalHero journal={journal} />
         <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} />
         <div className={styles.container}>

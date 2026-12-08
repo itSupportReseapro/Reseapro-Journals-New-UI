@@ -36,7 +36,6 @@ const defaultItems: JournalNavigationItem[] = [
       { id: "terms-conditions", label: "Terms & Conditions", href: "#terms-conditions" },
     ],
   },
-  { id: "journal-highlights", label: "Journal Highlights", href: "#journal-glance", hasDropdown: true },
 ];
 
 export default function JournalNavigation({
@@ -82,9 +81,11 @@ export default function JournalNavigation({
 
     return {
       ...hydratedItem,
-      href: hydratedItem.id === "aim-scope"
-        ? `/journals/${journalId}/aim-and-scope`
-        : hydratedItem.href,
+      href: hydratedItem.id === "journal-home"
+        ? `/journals/${journalId}`
+        : hydratedItem.id === "aim-scope"
+          ? `/journals/${journalId}/aim-and-scope`
+          : hydratedItem.href,
       children: hydratedItem.children?.map((child) => ({
         ...child,
         href: routeForChild(child.id) || child.href,

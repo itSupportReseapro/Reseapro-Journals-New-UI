@@ -1,4 +1,0 @@
-﻿<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ddd;font:12px Arial}canvas{display:block}</style><canvas id="c"></canvas><video id="v" src="file:///C:/Users/Reseapro/Downloads/20261207-0538-53.0129371.mp4" muted></video><script>
-const v=document.querySelector('#v'), c=document.querySelector('#c'), x=c.getContext('2d');
-v.onloadedmetadata=async()=>{const w=320,h=180,n=12,cols=4,rows=3;c.width=cols*w;c.height=rows*(h+18);for(let i=0;i<n;i++){const t=Math.max(0,Math.min(v.duration-.02,v.duration*i/(n-1)));await new Promise(r=>{v.onseeked=r;v.currentTime=t});x.drawImage(v,(i%cols)*w,Math.floor(i/cols)*(h+18),w,h);x.fillStyle='#111';x.fillText(t.toFixed(2)+'s',(i%cols)*w+4,Math.floor(i/cols)*(h+18)+h+13)}document.body.dataset.ready='yes'};
-</script>

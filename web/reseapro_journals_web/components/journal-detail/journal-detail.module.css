@@ -26,6 +26,21 @@
   white-space: nowrap;
 }
 
+.breadcrumbsWithSection {
+  width: 100%;
+  height: auto;
+  min-height: 17px;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.journalBreadcrumb {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .breadcrumbs a:hover {
   color: var(--0466c8);
 }
@@ -40,6 +55,7 @@
 }
 
 .currentBreadcrumb {
+  min-width: 0;
   overflow: hidden;
   color: var(--color-aaa);
   text-overflow: ellipsis;
@@ -216,6 +232,10 @@
   font: var(--font-weight-medium) var(--font-size-34)/var(--line-height-1-2) var(--font-family-heading);
 }
 
+.aboutSection .sectionTitle {
+  font: 700 32px/51px var(--font-family-heading);
+}
+
 .sectionTitle::after {
   position: absolute;
   bottom: -2px;
@@ -232,6 +252,61 @@
   color: var(--color-555);
   font-size: var(--font-size-b1);
   line-height: var(--line-height-1-82);
+}
+
+/* Keep journal-authored HTML readable and prevent inherited editor alignment
+   from stretching word spacing across the full page width. */
+.aboutCopy :global(*) {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.aboutCopy :global(p) {
+  margin: 0 0 var(--spacing-8);
+}
+
+.aboutCopy :global(p:empty) {
+  display: none;
+}
+
+.aboutCopy :global(ul),
+.aboutCopy :global(ol) {
+  margin: 0 0 var(--spacing-8);
+  padding: 0;
+  list-style: none;
+}
+
+.aboutCopy :global(li) {
+  position: relative;
+  min-height: 24px;
+  margin: 0 0 var(--spacing-8);
+  padding: 2px 0 2px 32px;
+}
+
+.aboutCopy :global(li::before) {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: url("/tik-mark.svg") center / contain no-repeat;
+  content: "";
+}
+
+.aboutCopy :global(h2),
+.aboutCopy :global(h3),
+.aboutCopy :global(h4) {
+  margin: var(--spacing-8) 0;
+  color: var(--color-333);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-1-5);
+}
+
+.aboutCopy :global(strong) {
+  color: var(--color-333);
+  font-weight: var(--font-weight-semibold);
 }
 
 .aboutContent {
@@ -252,15 +327,30 @@
 }
 
 .authorCard.authorCard {
-  width: 100%;
-  padding: 22px 23px 23px;
-  border-color: var(--color-dedede);
-  border-radius: var(--radius-xl);
+  display: flex;
+  width: 400px;
+  max-width: 100%;
+  height: 449px;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border: 1.5px solid #e1e1e1;
+  border-radius: 8px;
+  background: #ffffff;
+  opacity: 1;
 }
 
 .authorTitle {
-  color: var(--color-0868c7);
-  font: var(--font-weight-medium) var(--font-size-h4)/var(--line-height-1-3) var(--font-family-heading);
+  width: 352px;
+  height: 29px;
+  opacity: 1;
+  color: #0466c8;
+  font-family: "cardo", "cardo Fallback";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0;
 }
 
 .authorDescription {
@@ -272,9 +362,13 @@
 
 .authorForm {
   display: flex;
+  width: 352px;
+  max-width: 100%;
+  height: 348px;
   flex-direction: column;
-  gap: 21px;
-  margin-top: 25px;
+  gap: 24px;
+  margin-top: 0;
+  opacity: 1;
 }
 
 .authorForm > div > label {
@@ -283,7 +377,15 @@
 }
 
 .authorForm > div > div {
+  width: 352px;
+  max-width: 100%;
+  height: 48px;
   min-height: 48px;
+  padding: 10px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border-width: 1px;
+  opacity: 1;
 }
 
 .authorSubmit {
@@ -301,11 +403,15 @@
 }
 
 .dataSection {
-  margin-top: 70px;
+  margin-top: 60px;
+}
+
+.dataSection .sectionTitle {
+  font: 700 32px/51px var(--font-family-heading);
 }
 
 .instructionsSection {
-  margin-top: 44px;
+  margin-top: 60px;
 }
 
 .instructionsCard {

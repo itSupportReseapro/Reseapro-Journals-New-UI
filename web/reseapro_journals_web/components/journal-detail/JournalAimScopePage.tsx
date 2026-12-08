@@ -9,7 +9,7 @@ export default function JournalAimScopePage({ journal }: { journal: Journal }) {
   return (
     <>
       <main className={styles.page}>
-        <div className={styles.container}><JournalBreadcrumbs title={journal.title} /></div>
+        <div className={styles.container}><JournalBreadcrumbs journalId={journal.id} section="Aim & Scope" title={journal.title} /></div>
         <JournalHero journal={journal} />
         <JournalNavigation activeId="aim-scope" items={journal.navigation} journalId={journal.id} />
         <div className={styles.container}>

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   IconButton,
   PrimaryButton,
@@ -35,7 +36,17 @@ export const defaultNavigationItems: NavbarItem[] = [
   { id: "blogs", label: "Blogs" },
 ];
 
-function NavEntry({ item }: { item: NavbarItem }) {
+function NavEntry({
+  item,
+  isOpen = false,
+  onDropdownToggle,
+  onLinkClick,
+}: {
+  item: NavbarItem;
+  isOpen?: boolean;
+  onDropdownToggle?: (isOpen: boolean) => void;
+  onLinkClick?: () => void;
+}) {
   const label = (
     <>
       <span>{item.label}</span>
@@ -47,7 +58,11 @@ function NavEntry({ item }: { item: NavbarItem }) {
 
   if (item.hasDropdown || item.children?.length) {
     return (
-      <details className={styles.dropdown}>
+      <details
+        className={styles.dropdown}
+        onToggle={(event) => onDropdownToggle?.(event.currentTarget.open)}
+        open={isOpen}
+      >
         <summary className={styles.navEntry}>{label}</summary>
         <div className={styles.dropdownMenu}>
           <p className={styles.dropdownTitle}>{item.label}</p>
@@ -56,6 +71,7 @@ function NavEntry({ item }: { item: NavbarItem }) {
               className={styles.dropdownLink}
               href={child.href ?? "#"}
               key={child.id ?? `${child.label}-${index}`}
+              onClick={onLinkClick}
             >
               {child.label}
             </Link>
@@ -91,9 +107,37 @@ export default function Navbar({
   searchPlaceholder = "Search here...",
   onSearch,
 }: NavbarProps) {
+  const pathname = usePathname();
+  const navbarRef = useRef<HTMLElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    setOpenDropdownId(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handlePointerDown(event: MouseEvent | TouchEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) {
+        return;
+      }
+
+      if (!navbarRef.current?.contains(target)) {
+        setOpenDropdownId(null);
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+    };
+  }, []);
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     if (onSearch) {
@@ -107,7 +151,7 @@ export default function Navbar({
   }
 
   return (
-    <header className={styles.navbar}>
+    <header className={styles.navbar} ref={navbarRef}>
       <div className={styles.mainRow}>
         <div className={styles.mainInner}>
           <div className={styles.brandAndNav}>
@@ -124,14 +168,25 @@ export default function Navbar({
 
             <nav className={styles.navigation} aria-label="Main navigation">
               <div className={styles.navItems}>
-                {navigationItems.map((item, index) => (
+                {navigationItems.map((item, index) => {
+                  const dropdownId = item.id ?? `${item.label}-${index}`;
+
+                  return (
                   <Fragment key={item.id ?? `${item.label}-${index}`}>
                     <span className={styles.navItemSlot}>
-                      <NavEntry item={item} />
+                      <NavEntry
+                        isOpen={openDropdownId === dropdownId}
+                        item={item}
+                        onDropdownToggle={(isOpen) => {
+                          setOpenDropdownId(isOpen ? dropdownId : null);
+                        }}
+                        onLinkClick={() => setOpenDropdownId(null)}
+                      />
                     </span>
                     <VerticalDivider className={styles.navDivider} />
                   </Fragment>
-                ))}
+                  );
+                })}
                 <span className={styles.searchSlot}>
                   <button
                     aria-expanded={searchOpen}
@@ -188,7 +243,24 @@ export default function Navbar({
       {mobileMenuOpen && (
         <div className={styles.mobileMenu}>
           <nav aria-label="Mobile navigation" className={styles.mobileNavigation}>
-            {navigationItems.map((item, index) => <NavEntry item={item} key={item.id ?? `${item.label}-${index}`} />)}
+            {navigationItems.map((item, index) => {
+              const dropdownId = item.id ?? `${item.label}-${index}`;
+
+              return (
+                <NavEntry
+                  isOpen={openDropdownId === dropdownId}
+                  item={item}
+                  key={item.id ?? `${item.label}-${index}`}
+                  onDropdownToggle={(isOpen) => {
+                    setOpenDropdownId(isOpen ? dropdownId : null);
+                  }}
+                  onLinkClick={() => {
+                    setOpenDropdownId(null);
+                    setMobileMenuOpen(false);
+                  }}
+                />
+              );
+            })}
           </nav>
           <div className={styles.mobileMenuActions}>
             <SecondaryButton className={styles.loginButton} leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />} onClick={() => navigateTo(loginHref)} size="md">{loginLabel}</SecondaryButton>

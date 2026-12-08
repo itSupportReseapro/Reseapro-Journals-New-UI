@@ -1,17 +1,37 @@
 .section {
-  margin-top: var(--spacing-64);
+  margin-top: 60px;
 }
 
 .title {
+  position: relative;
   margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-ddd);
   color: var(--color-0669ca);
-  font: var(--font-weight-medium) var(--font-size-h2)/var(--line-height-1-2) var(--font-family-heading);
+  font: 700 32px/1.6 var(--font-family-heading);
+}
+
+.title::after {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-0875d1);
+  content: "";
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 411px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-24);
+}
+
+.emptyState {
+  color: var(--color-777);
+  font-size: var(--font-size-b1);
+  line-height: var(--line-height-1-7);
 }
 
 .card.card {
@@ -125,16 +145,19 @@
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: minmax(0, 411px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
   .section {
-    margin-top: var(--spacing-48);
+    margin-top: 60px;
   }
 
-  .grid { gap: 16px; }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 
   .card.card {
     min-height: 300px;

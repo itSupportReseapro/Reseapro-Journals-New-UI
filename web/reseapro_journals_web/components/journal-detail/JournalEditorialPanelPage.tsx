@@ -9,7 +9,7 @@ export default function JournalEditorialPanelPage({ journal }: { journal: Journa
   return (
     <>
       <main className={styles.page}>
-        <div className={styles.container}><JournalBreadcrumbs title={journal.title} /></div>
+        <div className={styles.container}><JournalBreadcrumbs journalId={journal.id} section="Editorial Panel" title={journal.title} /></div>
         <JournalHero journal={journal} />
         <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} />
         <div className={styles.container}>
