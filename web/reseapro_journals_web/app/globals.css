@@ -328,7 +328,8 @@
   --stroke-medium: 2px;
 
   --background: var(--ffffff);
-  --bg: var(--color-f0efeb);
+  --page-background: var(--color-f0efeb);
+  --bg: var(--page-background);
   --foreground: var(--color-171717);
   --text-secondary: var(--4d4d4d);
   --font-size-body: var(--font-size-b2);
@@ -465,7 +466,7 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--foreground);
-  background: var(--background);
+  background: var(--page-background);
   font-family: var(--font-family-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

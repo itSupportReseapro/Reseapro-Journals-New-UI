@@ -2,7 +2,7 @@
   flex: 1 0 auto;
   min-height: 0;
   padding: var(--spacing-16) var(--spacing-24) var(--spacing-40);
-  background: var(--color-f0efeb);
+  background: var(--page-background);
   color: var(--4d4d4d);
   font-family: var(--font-family-body);
 }
@@ -292,6 +292,10 @@
 
   .searchSection {
     grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .searchSection::after {
+    left: calc(300px + var(--spacing-24));
   }
 
   .filters {

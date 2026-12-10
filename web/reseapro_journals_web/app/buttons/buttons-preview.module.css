@@ -2,7 +2,7 @@
   min-height: 100vh;
   padding: var(--spacing-64) clamp(var(--spacing-20), 5vw, 80px) var(--spacing-40);
   color: var(--color-152235);
-  background: var(--color-f5f8fc);
+  background: var(--page-background);
   font-family: var(--font-family-body);
 }
 
