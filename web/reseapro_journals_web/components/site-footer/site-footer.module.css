@@ -19,7 +19,8 @@
 
 .top {
   display: grid;
-  width: 1140px;
+  width: 100%;
+  max-width: 1140px;
   height: 128px;
   min-height: 128px;
   grid-template-columns: repeat(2, minmax(0, 520px));
@@ -44,7 +45,8 @@
 
 .subscribe {
   display: flex;
-  width: 520px;
+  width: 100%;
+  max-width: 520px;
   height: 96px;
   flex-direction: column;
   gap: 12px;
@@ -60,7 +62,8 @@
 
 .brandBlock > p {
   margin-top: 12px;
-  width: 520px;
+  width: 100%;
+  max-width: 520px;
   color: var(--ffffff);
   font-size: var(--font-size-b2);
   font-weight: var(--font-weight-regular);
@@ -109,7 +112,8 @@
 }
 
 .subscribe h2 {
-  width: 520px;
+  width: 100%;
+  max-width: 520px;
   height: 24px;
   margin-bottom: 0;
 }
@@ -202,7 +206,8 @@
   grid-template-columns: 186px 224px 191px minmax(0, 306px);
   justify-content: space-between;
   gap: 24px;
-  width: 1140px;
+  width: 100%;
+  max-width: 1140px;
   height: 238px;
   min-height: 238px;
   padding: 20px 0 24px;
@@ -346,7 +351,8 @@
 
 .bottom {
   display: flex;
-  width: 1140px;
+  width: 100%;
+  max-width: 1140px;
   height: 20px;
   min-height: 20px;
   margin-top: 16px;
@@ -458,6 +464,21 @@
     padding: 20px 20px 24px;
   }
 
+  .subscribe {
+    width: 100%;
+    height: auto;
+  }
+
+  .subscribe h2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .subscribeForm,
+  .brandBlock > p {
+    width: 100%;
+  }
+
   .top {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -529,8 +550,7 @@
   }
 
   .columns {
-    grid-template-columns: 128px minmax(0, 1fr);
-    column-gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 20px;
     padding: 22px 0 24px;
   }
@@ -549,7 +569,7 @@
   }
 
   .sectionContent {
-    grid-column: 2;
+    grid-column: 1;
     gap: 0;
   }
 
@@ -561,18 +581,42 @@
   .section > [data-footer-section="Office Address"] { order: 6; }
 
   .section h3 {
-    max-width: 128px;
+    width: auto;
+    height: auto;
+    max-width: none;
     font-size: var(--font-size-h5);
     line-height: var(--line-height-bold);
+  }
+
+  .section h3[data-footer-section] {
+    width: auto;
+    height: auto;
+  }
+
+  .sectionContent {
+    min-width: 0;
+  }
+
+  .socialLinks {
+    flex-wrap: wrap;
   }
 
   .textLinks {
     gap: 12px;
   }
 
+  .textLinks a,
+  .textLinks span {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+
   .sectionText {
     font-size: var(--font-size-b1);
     line-height: var(--line-height-1-4);
+    overflow-wrap: anywhere;
   }
 
   .bottom {
@@ -581,6 +625,13 @@
     align-items: flex-start;
     gap: 22px;
     padding-top: 24px;
+  }
+
+  .bottom > span {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    overflow-wrap: anywhere;
   }
 
   .legalLinks {

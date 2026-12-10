@@ -162,7 +162,7 @@
   z-index: 5;
   display: grid;
   min-width: 180px;
-  gap: var(--spacing-4);
+  gap: 2px;
   padding: var(--spacing-8);
   border: 1px solid var(--color-dedede);
   border-radius: var(--radius-sm);
@@ -171,7 +171,7 @@
 }
 
 .journalNavMenu a {
-  padding: var(--spacing-8) var(--spacing-10);
+  padding: 4px var(--spacing-10);
   color: var(--color-4c4c4c);
   font-size: var(--font-size-13);
   white-space: nowrap;
@@ -190,16 +190,6 @@
 
 .activeJournalNavLink {
   color: var(--color-0068c9);
-}
-
-.activeJournalNavLink::after {
-  position: absolute;
-  right: 0;
-  bottom: 17px;
-  left: 0;
-  height: 1px;
-  background: var(--color-0068c9);
-  content: "";
 }
 
 .navCaret {
@@ -892,8 +882,12 @@ a.indexingItem:hover {
 
 @media (max-width: 1100px) {
   .overviewGrid {
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-32);
+  }
+
+  .authorCard {
+    justify-self: center;
   }
 
   .metricsGrid {
@@ -902,6 +896,25 @@ a.indexingItem:hover {
 
   .heroDetails h1 {
     font-size: var(--font-size-29);
+  }
+}
+
+@media (min-width: 561px) and (max-width: 1100px) {
+  .aboutCopy :global(p) {
+    max-width: 100%;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 840px) {
+  .journalNavInner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .journalNavMenu {
+    right: 0;
+    left: auto;
   }
 }
 
@@ -921,12 +934,12 @@ a.indexingItem:hover {
 
   .heroBand {
     height: auto;
-    min-height: 160px;
+    min-height: 227px;
     margin-top: var(--spacing-40);
   }
 
   .heroInner {
-    min-height: 160px;
+    min-height: 227px;
     padding: var(--spacing-20) 0 var(--spacing-20) 140px;
   }
 
@@ -1008,7 +1021,7 @@ a.indexingItem:hover {
     left: auto;
     align-self: center;
     margin-inline: auto;
-    width: 128px;
+    width: 160px;
     height: 180px;
     transform: scale(0.8);
     transform-origin: top center;
@@ -1031,7 +1044,7 @@ a.indexingItem:hover {
 
   .openAccess {
     width: 98px;
-    margin: 0 auto;
+    margin: -8px auto 0;
   }
 
   .journalNavInner {
@@ -1043,6 +1056,7 @@ a.indexingItem:hover {
 
   .journalNavLink {
     width: 100%;
+    min-height: 28px;
     white-space: normal;
   }
 
@@ -1055,7 +1069,7 @@ a.indexingItem:hover {
   .journalNavDropdown > summary {
     width: 100%;
     height: auto;
-    min-height: 56px;
+    min-height: 28px;
     justify-content: space-between;
   }
 
@@ -1083,6 +1097,19 @@ a.indexingItem:hover {
 
   .authorCard {
     padding: var(--spacing-20) 17px;
+    height: auto;
+    min-height: 449px;
+    gap: var(--spacing-20);
+  }
+
+  .authorTitle {
+    width: 100%;
+    height: auto;
+  }
+
+  .authorForm {
+    width: 100%;
+    height: auto;
   }
 
   .metricsGrid {

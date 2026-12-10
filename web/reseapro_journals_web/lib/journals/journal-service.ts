@@ -43,6 +43,35 @@ function safeExternalUrl(value: string | null) {
   }
 }
 
+function normalizeNonBreakingSpaces(content: string) {
+  return content.replace(/&nbsp;|\u00a0/gi, " ");
+}
+
+function structureJournalContentHtml(content: string) {
+  const withoutEmptyParagraphs = normalizeNonBreakingSpaces(content)
+    .replace(/<p\b[^>]*>\s*(?:<br\s*\/?>\s*)*<\/p>/gi, "");
+
+  return withoutEmptyParagraphs.replace(
+    /<p\b([^>]*)>(\s*<strong\b[^>]*>[\s\S]*?<\/strong>\s*<span\b[^>]*>)([^<]*)(?:<\/span>\s*<\/p>)/i,
+    (paragraph, attributes, opening, text) => {
+      const parts = text.split(/([.!?])\s+(?=[A-Z])/);
+      const sentences: string[] = [];
+
+      for (let index = 0; index < parts.length; index += 2) {
+        const sentence = `${parts[index]}${parts[index + 1] ?? ""}`.trim();
+        if (sentence) sentences.push(sentence);
+      }
+
+      if (sentences.length < 3) return paragraph;
+
+      return `<p${attributes}>${opening}${sentences[0]}</span></p>${sentences
+        .slice(1)
+        .map((sentence) => `<p${attributes}>${sentence}</p>`)
+        .join("")}`;
+    },
+  );
+}
+
 function toSummary(record: PublicJournalListRecord): JournalSummary {
   return {
     id: record.slug,
@@ -115,14 +144,14 @@ function getContentBlocks(
     return selectedEntries.map((entry, index) => ({
       id: `content-${index + 1}`,
       title: entry.title,
-      content: entry.content_html,
+      content: structureJournalContentHtml(entry.content_html),
       isHtml: true,
       seoTitle: entry.seo_title ?? undefined,
       seoDescription: entry.seo_description ?? undefined,
     }));
   }
   if (fallbackText?.trim()) {
-    return [{ id: "journal-description", content: fallbackText.trim(), isHtml: false }];
+    return [{ id: "journal-description", content: normalizeNonBreakingSpaces(fallbackText.trim()), isHtml: false }];
   }
   return undefined;
 }
@@ -163,7 +192,7 @@ function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["p
     (result[id] ??= []).push({
       id: `${id}-${result[id].length + 1}`,
       title: policy.title,
-      content: policy.content_html,
+      content: normalizeNonBreakingSpaces(policy.content_html),
       isHtml: true,
     });
   });
@@ -197,7 +226,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     .map((instruction) => ({
       id: instruction.instruction_key,
       title: instruction.section_title,
-      content: instruction.content_html,
+      content: normalizeNonBreakingSpaces(instruction.content_html),
       isHtml: true,
     }));
   const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({

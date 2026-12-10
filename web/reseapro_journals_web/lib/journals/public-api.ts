@@ -62,28 +62,48 @@ async function requestPublicJson<T>(path: string, signal?: AbortSignal): Promise
   const prefix = getPublicApiPrefix();
   if (!prefix) throw new Error("The public Journal API is not configured.");
 
-  let response: Response;
-  try {
-    response = await fetch(`${prefix}${path}`, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      credentials: "omit",
-      cache: "no-store",
-      signal,
-    });
-  } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    throw new JournalApiError("Unable to reach the journal service.", 0);
-  }
-
-  let payload: unknown;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new JournalApiError("The journal service returned an unreadable response.", response.status, {
+  const url = `${prefix}${path}`;
+  const makeRequest = async () => {
+    try {
+      return await fetch(url, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        signal,
+      });
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") throw error;
+      throw new JournalApiError("Unable to reach the journal service.", 0);
+    }
+  };
+  const unreadableResponseError = (response: Response) => {
+    const contentType = response.headers.get("content-type");
+    const responseDetails = contentType
+      ? ` (HTTP ${response.status}, ${contentType})`
+      : ` (HTTP ${response.status})`;
+    return new JournalApiError(`The journal service returned an unreadable response${responseDetails}.`, response.status, {
       requestId: response.headers.get("x-request-id") ?? undefined,
       retryAfter: response.headers.get("retry-after") ?? undefined,
     });
+  };
+
+  let response = await makeRequest();
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    const canRetry = response.ok || response.status === 408 || response.status === 425 || response.status >= 500;
+    if (!canRetry) throw unreadableResponseError(response);
+
+    response = await makeRequest();
+    try {
+      payload = await response.json();
+    } catch (retryError) {
+      if (retryError instanceof Error && retryError.name === "AbortError") throw retryError;
+      throw unreadableResponseError(response);
+    }
   }
 
   const envelope = payload as { ok?: boolean; message?: string; details?: PublicApiErrorEnvelope["details"]; request_id?: string };
