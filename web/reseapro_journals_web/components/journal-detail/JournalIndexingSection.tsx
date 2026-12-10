@@ -36,26 +36,22 @@ function DatabaseItem({ database }: { database: JournalIndexingDatabase }) {
 
 export default function JournalIndexingSection({
   databases,
+  isCatalogFallback = false,
 }: {
   databases?: JournalIndexingDatabase[];
+  isCatalogFallback?: boolean;
 }) {
   return (
     <section className={styles.dataSection} id="journal-indexing">
       <h2 className={styles.sectionTitle}>Indexing Database</h2>
       <Card className={styles.indexingCard} padding="md" radius="md" variant="outlined">
+        {isCatalogFallback ? <p className={styles.mutedCopy}>Available indexing services (not confirmed for this journal):</p> : null}
         {databases?.length ? (
           <div aria-label="Journal indexing databases" className={styles.indexingViewport}>
-            <div className={styles.indexingTrack}>
-              <div className={styles.indexingGrid}>
-                {databases.map((database) => (
-                  <DatabaseItem database={database} key={database.id} />
-                ))}
-              </div>
-              <div aria-hidden="true" className={styles.indexingGrid}>
-                {databases.map((database) => (
-                  <DatabaseItem database={database} key={`duplicate-${database.id}`} />
-                ))}
-              </div>
+            <div className={styles.indexingGrid}>
+              {databases.map((database) => (
+                <DatabaseItem database={database} key={database.id} />
+              ))}
             </div>
           </div>
         ) : (

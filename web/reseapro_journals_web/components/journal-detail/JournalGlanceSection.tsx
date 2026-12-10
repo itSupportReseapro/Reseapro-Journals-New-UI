@@ -1,5 +1,6 @@
 import Card from "@/assets/cards/Card";
 import type { JournalMetric } from "@/lib/journals/types";
+import type { JournalTimelineMetric } from "@/lib/journals/types";
 import Image from "next/image";
 import InfoIcon from "@/assets/icons/journal-icon/info.svg";
 import JournalMetricIcon from "./JournalMetricIcon";
@@ -7,16 +8,29 @@ import styles from "./journal-detail.module.css";
 
 export default function JournalGlanceSection({
   metrics,
+  publicationTimeline,
 }: {
   metrics?: JournalMetric[];
+  publicationTimeline?: JournalTimelineMetric[];
 }) {
+  const timelineIcons = ["decision", "review", "final-decision", "publication"] as const;
+  const combinedMetrics = [
+    ...(metrics ?? []),
+    ...(publicationTimeline ?? []).map((metric, index) => ({
+      id: `timeline-${metric.id}`,
+      label: metric.label,
+      value: `${metric.days} days`,
+      description: `${metric.label}: ${metric.days} days`,
+      icon: timelineIcons[index % timelineIcons.length],
+    })),
+  ];
   return (
     <section className={styles.dataSection} id="journal-glance">
       <h2 className={styles.sectionTitle}>Journal Glance</h2>
       <Card className={styles.glanceCard} padding="md" radius="lg" variant="outlined">
-        {metrics?.length ? (
+        {combinedMetrics.length ? (
           <div className={styles.metricsGrid}>
-            {metrics.map((metric) => (
+            {combinedMetrics.map((metric) => (
               <Card
                 as="article"
                 className={styles.metricCard}

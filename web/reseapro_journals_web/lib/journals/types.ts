@@ -38,6 +38,13 @@ export type JournalMetric = {
   icon: JournalMetricIcon;
 };
 
+export type JournalHighlightPage = {
+  id: string;
+  title: string;
+  description?: string;
+  sortOrder: number;
+};
+
 export type JournalContentBlock = {
   id: string;
   title?: string;
@@ -69,12 +76,19 @@ export type LatestJournalArticle = {
   href?: string;
 };
 
+export type JournalTimelineMetric = {
+  id: string;
+  label: string;
+  days: number | string;
+};
+
 /** Public fields consumed by the journal listing and journal cards. */
 export type Journal = {
   id: string;
   title: string;
   coverTheme: JournalCoverTheme;
   coverImage?: string;
+  logoImage?: string;
   subject: string;
   access: string;
   volume: string;
@@ -89,8 +103,13 @@ export type Journal = {
   authorInformationText?: string;
   navigation?: JournalNavigationItem[];
   indexingDatabases?: JournalIndexingDatabase[];
+  indexingCatalogFallback?: boolean;
   metrics?: JournalMetric[];
+  highlightPages?: JournalHighlightPage[];
   latestArticles?: LatestJournalArticle[];
+  publicationTimeline?: JournalTimelineMetric[];
+  publicationFrequency?: string;
+  status?: string;
   editorialInChief?: EditorialProfile[];
   editorialBoard?: EditorialProfile[];
   editorialPanel?: JournalContentBlock[];
@@ -99,9 +118,12 @@ export type Journal = {
 
 export type JournalSummary = Pick<Journal, "id" | "title" | "coverTheme" | "access" | "keywords"> & {
   coverImage?: string;
+  logoImage?: string;
   subject?: string;
   volume?: string;
   issue?: string;
+  publicationFrequency?: string;
+  status?: string;
 };
 
 export type JournalPage<T> = {

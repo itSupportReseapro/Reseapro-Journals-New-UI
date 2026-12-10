@@ -4,6 +4,7 @@ import type {
   PublicApiErrorEnvelope,
   PublicJournalDetailResponse,
   PublicJournalListingResponse,
+  PublicPublicationTimelineResponse,
   PublicMasterResponse,
 } from "./public-api-types";
 
@@ -145,6 +146,12 @@ export async function fetchAllPublicJournals(query: JournalListQuery, signal?: A
 
 export async function fetchPublicJournal(slug: string) {
   return requestPublicJson<PublicJournalDetailResponse>(`/journals/${encodeURIComponent(slug)}`);
+}
+
+export async function fetchPublicPublicationTimeline(slug: string) {
+  return requestPublicJson<PublicPublicationTimelineResponse>(
+    `/journals/${encodeURIComponent(slug)}/publication-timeline`,
+  );
 }
 
 export async function fetchPublicJournalMaster(master: JournalPublicMaster, signal?: AbortSignal) {

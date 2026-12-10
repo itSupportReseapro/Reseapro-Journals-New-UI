@@ -3,6 +3,7 @@ import { sampleJournals } from "./sample-data";
 import {
   fetchPublicJournal,
   fetchPublicJournalMaster,
+  fetchPublicPublicationTimeline,
   fetchAllPublicJournals,
   fetchPublicJournals,
   isJournalApiConfigured,
@@ -13,6 +14,7 @@ import type {
   JournalContentBlock,
   JournalMetric,
   JournalMetricIcon,
+  JournalHighlightPage,
   JournalPage,
   JournalSummary,
 } from "./types";
@@ -77,7 +79,11 @@ function toSummary(record: PublicJournalListRecord): JournalSummary {
     id: record.slug,
     title: record.name,
     coverTheme: coverThemeFor(record.name),
+    coverImage: safeExternalUrl(record.cover_image ?? null),
+    logoImage: safeExternalUrl(record.logo ?? null),
     access: accessLabel(record.access_type),
+    publicationFrequency: record.publication_frequency ?? undefined,
+    status: record.status,
     keywords: [],
   };
 }
@@ -88,10 +94,13 @@ function sampleSummary(journal: Journal): JournalSummary {
     title: journal.title,
     coverTheme: journal.coverTheme,
     coverImage: journal.coverImage,
+    logoImage: journal.logoImage,
     subject: journal.subject,
     access: journal.access,
     volume: journal.volume,
     issue: journal.issue,
+    publicationFrequency: journal.publicationFrequency,
+    status: journal.status,
     keywords: journal.keywords,
   };
 }
@@ -169,19 +178,12 @@ function getMetric(
 function policyIdForTitle(title: string): string | undefined {
   const normalized = title.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const aliases: Record<string, string> = {
-    "conflict-of-interest": "conflict-of-interest",
     "human-and-animal-rights": "human-animal-rights",
-    "human-animal-rights": "human-animal-rights",
-    "informed-consent": "informed-consent",
-    "data-sharing-policy": "data-sharing-policy",
-    "ethics": "ethics",
     "publication-ethics": "ethics",
     "publication-ethics-policy": "ethics",
-    "generative-ai-policy": "generative-ai-policy",
     "terms-and-conditions": "terms-conditions",
-    "terms-conditions": "terms-conditions",
   };
-  return aliases[normalized];
+  return aliases[normalized] ?? (normalized || undefined);
 }
 
 function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["policies"]): Journal["publicationPolicies"] {
@@ -207,6 +209,10 @@ function metricIconForKey(iconKey: string | null): JournalMetricIcon {
   return "publication";
 }
 
+function highlightRouteId(value: string) {
+  return value.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export const getJournalBySlug = cache(async function getJournalBySlug(slug: string): Promise<Journal | null> {
   if (slug.length < 1 || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   if (!isJournalApiConfigured()) {
@@ -215,6 +221,26 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
 
   const response = await fetchPublicJournal(slug);
   const detail = response.data;
+  let publicationTimeline: NonNullable<Journal["publicationTimeline"]> = [];
+  try {
+    const timelineResponse = await fetchPublicPublicationTimeline(slug);
+    const timeline = timelineResponse.data[0];
+    if (timeline) {
+      publicationTimeline = [
+        ["first_decision_days", "First decision"],
+        ["review_days", "Peer review"],
+        ["submission_to_final_decision_days", "Submission to final decision"],
+        ["acceptance_to_publication_days", "Acceptance to publication"],
+      ].flatMap(([key, label]) => {
+        const days = timeline[key as keyof typeof timeline];
+        return days === undefined || days === null || days === ""
+          ? []
+          : [{ id: key, label, days }];
+      });
+    }
+  } catch {
+    // Keep journal detail usable when the optional timeline endpoint is unavailable.
+  }
   const record = detail.journal;
   const subjects = detail.subjects ?? [];
   const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];
@@ -229,11 +255,25 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
       content: normalizeNonBreakingSpaces(instruction.content_html),
       isHtml: true,
     }));
-  const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
+  let indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
     id: entry.code || `indexing-${index + 1}`,
     name: entry.name,
     href: safeExternalUrl(entry.indexing_url),
   }));
+  let indexingCatalogFallback = false;
+  if (!indexingDatabases.length) {
+    try {
+      const services = await fetchPublicJournalMaster("indexing-services");
+      indexingDatabases = services.data.map((service) => ({
+        id: String(service.id),
+        name: service.name,
+        href: undefined,
+      }));
+      indexingCatalogFallback = indexingDatabases.length > 0;
+    } catch {
+      // Keep the journal detail usable when the optional indexing master is unavailable.
+    }
+  }
 
   let frequencyName: string | undefined;
   if (record.publication_frequency_id !== null) {
@@ -269,12 +309,40 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
       description: highlight.description?.trim() || undefined,
       icon: metricIconForKey(highlight.icon_key),
     }));
+  const sortedHighlights = detail.highlights.slice().sort((first, second) => first.sort_order - second.sort_order);
+  const routeIdCounts = new Map<string, number>();
+  sortedHighlights.forEach((highlight) => {
+    const id = highlightRouteId(highlight.highlight_type);
+    if (id) routeIdCounts.set(id, (routeIdCounts.get(id) ?? 0) + 1);
+  });
+  const highlightPages: JournalHighlightPage[] = sortedHighlights.flatMap((highlight) => {
+    const id = highlightRouteId(highlight.highlight_type);
+    if (!id || routeIdCounts.get(id) !== 1) return [];
+    return [{ id, title: highlight.title, description: highlight.description?.trim() || undefined, sortOrder: highlight.sort_order }];
+  });
   const metrics = [...baseMetrics, ...highlightMetrics];
+  const publicationPolicies = mapPublicationPolicies(detail.policies) ?? {};
 
   const navigation = [
     { id: "journal-home", label: "Journal Home", href: "#journal-top" },
     ...(about ? [{ id: "about", label: "About Journal", href: "#about-journal" }] : []),
     ...(aimAndScope ? [{ id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" }] : []),
+    ...(highlightPages.length ? [{
+      id: "journal-highlights",
+      label: "Journal Highlights",
+      hasDropdown: true,
+      children: highlightPages.map((highlight) => ({ id: highlight.id, label: highlight.title })),
+    }] : []),
+    ...(publicationTimeline.length ? [{ id: "publication-timeline", label: "Publication Timeline", href: "#journal-glance" }] : []),
+    ...(Object.keys(publicationPolicies).length ? [{
+      id: "publication-policies",
+      label: "Publication Policies",
+      hasDropdown: true,
+      children: Object.entries(publicationPolicies).map(([id, blocks]) => ({
+        id,
+        label: blocks[0]?.title || id.replace(/-/g, " "),
+      })),
+    }] : []),
     ...(authorInstructions.length ? [{ id: "author-instruction", label: "Author Instruction", href: "#author-information" }] : []),
     ...(indexingDatabases.length ? [{ id: "indexing", label: "Indexing Database", href: "#journal-indexing" }] : []),
   ];
@@ -288,6 +356,8 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     id: record.slug,
     title: record.name,
     coverTheme: coverThemeFor(record.name),
+    coverImage: safeExternalUrl(record.cover_image ?? null),
+    logoImage: safeExternalUrl(record.logo ?? null),
     subject: primarySubject?.name ?? "",
     access: accessLabel(record.access_type),
     volume: "",
@@ -301,8 +371,11 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     authorInstructions,
     navigation,
     indexingDatabases,
+    indexingCatalogFallback,
     metrics,
-    publicationPolicies: mapPublicationPolicies(detail.policies),
+    highlightPages,
+    publicationPolicies,
+    publicationTimeline,
     authorInformationText: undefined,
     latestArticles: undefined,
   };
