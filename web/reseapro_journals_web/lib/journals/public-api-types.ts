@@ -17,15 +17,19 @@ export type PublicJournalListRecord = {
   short_name: string;
   journal_code: string;
   slug: string;
-  issn: { print?: string; online?: string } | null;
+  issn?: { print?: string; online?: string } | null;
   access_type: "open_access" | "closed_access" | "hybrid";
-  publication_frequency_id: number | null;
-  publication_mode: "online" | "print" | "both" | null;
-  established_year: number | null;
-  language_code: string | null;
-  website_url: string | null;
-  description: string | null;
+  publication_frequency_id?: number | null;
+  publication_frequency?: string | null;
+  publication_mode?: "online" | "print" | "both" | null;
+  established_year?: number | null;
+  language_code?: string | null;
+  website_url?: string | null;
+  description?: string | null;
   accepts_submissions: boolean;
+  status?: string;
+  logo?: string | null;
+  cover_image?: string | null;
 };
 
 export type PublicJournalListingResponse = PublicApiSuccess<PublicJournalListRecord[]> & {
@@ -91,10 +95,12 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
     alt_text: string | null;
     sort_order: number;
   }>;
+  apc: Array<{ amount: number | string; currency: string }>;
+  publication_timeline: PublicPublicationTimelineRecord[];
   history: Array<{
     event_type: string;
     title: string;
-    description: string | null;
+    description?: string;
     event_date: string;
     sort_order: number;
   }>;
@@ -102,16 +108,28 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
   aim_and_scope: PublicJournalContent[] | null;
 }>;
 
+export type PublicPublicationTimelineRecord = {
+  first_decision_days?: number | string;
+  review_days?: number | string;
+  submission_to_final_decision_days?: number | string;
+  acceptance_to_publication_days?: number | string;
+};
+
+export type PublicPublicationTimelineResponse = PublicApiSuccess<PublicPublicationTimelineRecord[]>;
+
 export type PublicMasterRecord = { id: number | string; code: string; name: string };
 export type PublicMasterResponse = PublicApiSuccess<PublicMasterRecord[]>;
 
 export type JournalListQuery = {
   q?: string;
+  public_id?: string;
+  slug?: string;
   subject_id?: string;
   access_type?: "open_access" | "closed_access" | "hybrid";
   publication_frequency_id?: string;
   indexing_service_id?: string;
   accepts_submissions?: "true" | "false";
+  include?: string;
   sort?: "name" | "short_name" | "journal_code" | "established_year";
   order?: "asc" | "desc";
   limit?: number;

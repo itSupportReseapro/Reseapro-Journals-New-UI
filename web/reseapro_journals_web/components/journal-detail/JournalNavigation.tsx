@@ -87,6 +87,8 @@ export default function JournalNavigation({
       if (id === "ethics") return `/journals/${journalId}/publication-policies/ethics`;
       if (id === "generative-ai-policy") return `/journals/${journalId}/publication-policies/generative-ai-policy`;
       if (id === "terms-conditions") return `/journals/${journalId}/publication-policies/terms-conditions`;
+      if (item.id === "publication-policies") return `/journals/${encodeURIComponent(journalId)}/publication-policies/${encodeURIComponent(id)}`;
+      if (item.id === "journal-highlights") return `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(id)}`;
       return undefined;
     };
 
@@ -99,7 +101,7 @@ export default function JournalNavigation({
           : hydratedItem.href,
       children: hydratedItem.children?.map((child) => ({
         ...child,
-        href: routeForChild(child.id) || child.href,
+          href: routeForChild(child.id) || (hydratedItem.id === "journal-highlights" ? `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(child.id)}` : child.href),
       })),
     };
   });

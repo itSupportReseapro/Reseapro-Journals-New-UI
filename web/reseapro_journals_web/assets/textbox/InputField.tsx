@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId } from "react";
+import type { ReactNode } from "react";
 import ErrorIcon from "../icons/textbox-icon/error.svg";
 import LockIcon from "../icons/textbox-icon/lock.svg";
 import SuccessIcon from "../icons/textbox-icon/success.svg";
@@ -41,7 +42,7 @@ function renderLabelText(label: string) {
   const parts = label.split("*");
 
   return parts.flatMap((part, index) => {
-    const nodes = [part];
+    const nodes: ReactNode[] = [part];
 
     if (index < parts.length - 1) {
       nodes.push(

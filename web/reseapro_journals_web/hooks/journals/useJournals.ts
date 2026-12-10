@@ -108,6 +108,10 @@ export function useJournals(
             id: journal.slug,
             title: journal.name,
             coverTheme: coverThemeForTitle(journal.name),
+            coverImage: typeof journal.cover_image === "string" ? journal.cover_image : undefined,
+            logoImage: typeof journal.logo === "string" ? journal.logo : undefined,
+            publicationFrequency: journal.publication_frequency ?? undefined,
+            status: journal.status,
             access: journal.access_type === "open_access"
               ? "Open Access"
               : journal.access_type === "closed_access" ? "Closed Access" : "Hybrid",

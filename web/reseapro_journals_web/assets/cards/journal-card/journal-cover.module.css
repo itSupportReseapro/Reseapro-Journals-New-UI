@@ -21,7 +21,6 @@
 
 .coverImage {
   z-index: 0;
-  filter: grayscale(1);
   object-fit: cover;
 }
 

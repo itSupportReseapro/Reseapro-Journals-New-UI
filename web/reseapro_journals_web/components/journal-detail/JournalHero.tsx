@@ -10,7 +10,7 @@ export default function JournalHero({ journal }: { journal: Journal }) {
       <div className={styles.heroInner}>
         <div className={styles.heroCover}>
           <JournalCover
-            coverImage={journal.coverImage}
+            coverImage={journal.logoImage}
             title={journal.title}
             variant="hero"
           />

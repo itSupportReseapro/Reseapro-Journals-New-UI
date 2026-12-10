@@ -26,8 +26,11 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
             <AuthorInformationForm />
           </div>
           {journal.authorInstructions?.length ? <AuthorInstructionsSection blocks={journal.authorInstructions} /> : null}
-          <JournalIndexingSection databases={journal.indexingDatabases} />
-          <JournalGlanceSection metrics={journal.metrics} />
+          <JournalIndexingSection
+            databases={journal.indexingDatabases}
+            isCatalogFallback={journal.indexingCatalogFallback}
+          />
+          <JournalGlanceSection metrics={journal.metrics} publicationTimeline={journal.publicationTimeline} />
           <LatestJournalSection articles={journal.latestArticles} />
         </div>
       </main>
