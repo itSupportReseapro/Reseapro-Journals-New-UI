@@ -30,21 +30,6 @@ const defaultItems: JournalNavigationItem[] = [
   },
   { id: "article-in-press", label: "Article in Press", href: "#journal-indexing" },
   { id: "archive", label: "Archive", href: "#journal-indexing" },
-  {
-    id: "publication-policies",
-    label: "Publication Policies",
-    href: "#about-journal",
-    hasDropdown: true,
-    children: [
-      { id: "conflict-of-interest", label: "Conflict of Interest", href: "#conflict-of-interest" },
-      { id: "human-animal-rights", label: "Human & Animal Rights", href: "#human-animal-rights" },
-      { id: "informed-consent", label: "Informed Consent", href: "#informed-consent" },
-      { id: "data-sharing-policy", label: "Data Sharing Policy", href: "#data-sharing-policy" },
-      { id: "ethics", label: "Ethics", href: "#ethics" },
-      { id: "generative-ai-policy", label: "Generative AI Policy", href: "#generative-ai-policy" },
-      { id: "terms-conditions", label: "Terms & Conditions", href: "#terms-conditions" },
-    ],
-  },
 ];
 
 export default function JournalNavigation({
@@ -57,7 +42,7 @@ export default function JournalNavigation({
   activeId?: string;
 }) {
   const pathname = usePathname();
-  const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction", "publication-policies"];
+  const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction"];
   const sourceItems = items?.length
     ? [
         ...items,
@@ -80,13 +65,6 @@ export default function JournalNavigation({
       if (id === "editorial-board") return `/journals/${journalId}/editorial-panel/editorial-board`;
       if (id === "author-guidelines") return `/journals/${journalId}/author-instruction/author-guidelines`;
       if (id === "peer-review-process") return `/journals/${journalId}/author-instruction/peer-review-process`;
-      if (id === "conflict-of-interest") return `/journals/${journalId}/publication-policies/conflict-of-interest`;
-      if (id === "human-animal-rights") return `/journals/${journalId}/publication-policies/human-animal-rights`;
-      if (id === "informed-consent") return `/journals/${journalId}/publication-policies/informed-consent`;
-      if (id === "data-sharing-policy") return `/journals/${journalId}/publication-policies/data-sharing-policy`;
-      if (id === "ethics") return `/journals/${journalId}/publication-policies/ethics`;
-      if (id === "generative-ai-policy") return `/journals/${journalId}/publication-policies/generative-ai-policy`;
-      if (id === "terms-conditions") return `/journals/${journalId}/publication-policies/terms-conditions`;
       if (item.id === "publication-policies") return `/journals/${encodeURIComponent(journalId)}/publication-policies/${encodeURIComponent(id)}`;
       if (item.id === "journal-highlights") return `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(id)}`;
       return undefined;

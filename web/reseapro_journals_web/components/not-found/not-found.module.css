@@ -1,0 +1,84 @@
+.page {
+  display: grid;
+  min-height: calc(100vh - 80px);
+  place-items: center;
+  padding: 32px 20px;
+  background: #f1f0ed;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  width: min(722px, 100%);
+  min-height: 302px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.watermark {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 50%;
+  color: #e6e6e6;
+  font-family: var(--font-family-body);
+  font-size: 420px;
+  font-weight: 700;
+  line-height: 302px;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
+.content h1,
+.content p,
+.homeButton {
+  position: relative;
+  z-index: 1;
+}
+
+.content h1 {
+  width: min(391px, 100%);
+  margin: 0;
+  color: #0466c8;
+  font-family: var(--font-family-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.content p {
+  width: min(346px, 100%);
+  margin: 8px 0 0;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.homeButton.homeButton {
+  min-width: 166px;
+  min-height: 40px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-color: #0466c8;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: #0466c8;
+}
+
+.homeButton.homeButton:hover:not(:disabled) {
+  border-color: #0358ad;
+  background: #0358ad;
+}
+
+@media (max-width: 480px) {
+  .content {
+    min-height: 270px;
+  }
+
+  .content h1 {
+    font-size: 28px;
+  }
+}

@@ -8,6 +8,7 @@ import { InputField, SelectField } from "@/assets/textbox";
 import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import SiteFooter from "@/components/site-footer/SiteFooter";
+import NotFoundPage from "@/components/not-found/NotFoundPage";
 import { useJournals } from "@/hooks/journals/useJournals";
 import { useJournalMasters } from "@/hooks/journals/useJournalMasters";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
@@ -58,6 +59,10 @@ export default function AllJournalsPage({
     selectedLetter === "All" || journal.title.trim().toUpperCase().startsWith(selectedLetter),
   );
   const selectedSubject = masters.subjects.find((subject) => String(subject.id) === filters.subject_id)?.name;
+
+  if (page.error || (!page.loading && filteredJournals.length === 0)) {
+    return <NotFoundPage />;
+  }
 
   const journalGroups = Object.entries(
     filteredJournals.reduce<Record<string, JournalSummary[]>>((groups, journal) => {
@@ -210,16 +215,7 @@ export default function AllJournalsPage({
             </details>
           ) : null}
 
-          {page.error ? (
-            <div className={styles.apiState} role="alert">
-              <p>{page.error}</p>
-              {page.retryWaitMs > 0 ? (
-                <p>Please wait {Math.ceil(page.retryWaitMs / 1000)} seconds before retrying.</p>
-              ) : (
-                <PrimaryButton onClick={page.retry} size="md" type="button">Retry</PrimaryButton>
-              )}
-            </div>
-          ) : filteredJournals.length > 0 ? (
+          {filteredJournals.length > 0 ? (
             <section aria-label="Journal results" className={styles.journalGrid}>
               {journalGroups.map(([letter, group]) => (
                 <div className={styles.journalGroup} key={letter}>
@@ -244,9 +240,7 @@ export default function AllJournalsPage({
             </section>
           ) : page.loading ? (
             <p className={styles.emptyState} role="status">Loading journals...</p>
-          ) : (
-            <p className={styles.emptyState}>No journals match your search.</p>
-          )}
+          ) : null}
 
           {page.loading && page.data.length > 0 ? <p className={styles.loadingStatus} role="status">Updating journal results...</p> : null}
         </div>
