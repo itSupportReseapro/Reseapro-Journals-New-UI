@@ -1,6 +1,7 @@
+import { notFound } from "next/navigation";
 import AllJournalsPage from "./page-client";
 import { getJournalListing } from "@/lib/journals/journal-service";
-import { isJournalApiConfigured, JournalApiError } from "@/lib/journals/public-api";
+import { isJournalApiConfigured } from "@/lib/journals/public-api";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 
@@ -22,24 +23,18 @@ export default async function JournalsPage() {
     pagination: { total: 0, limit: initialQuery.limit ?? 100, offset: 0 },
     source: isJournalApiConfigured() ? "api" : "sample",
   };
-  let loadError: string | undefined;
-  let initialRetryAfter: string | undefined;
 
   try {
     initialPage = await getJournalListing(initialQuery);
-  } catch (error) {
-    const requestId = error instanceof JournalApiError ? error.requestId : undefined;
-    const message = error instanceof Error ? error.message : "The journal list is temporarily unavailable.";
-    loadError = requestId ? `${message} (Request ID: ${requestId})` : message;
-    initialRetryAfter = error instanceof JournalApiError ? error.retryAfter : undefined;
+  } catch {
+    notFound();
   }
+  if (initialPage.data.length === 0) notFound();
 
   return (
     <AllJournalsPage
-      initialError={loadError}
       initialPage={initialPage}
       initialQuery={initialQuery}
-      initialRetryAfter={initialRetryAfter}
     />
   );
 }
