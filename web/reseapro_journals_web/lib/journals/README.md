@@ -17,9 +17,9 @@ The base URL is the service origin without `/api/v1`. Both values are public ide
 
 - `GET /api/v1/public/{website_key}/journals`: current page binding sends the existing search query plus sort and offset pagination through `hooks/journals/useJournals.ts`.
 - `GET /api/v1/public/{website_key}/journals/{slug}`: journal detail, read server-side by the slug route.
-- `GET /api/v1/public/{website_key}/masters/publication-frequencies`: used by the existing Journal Glance section to resolve a journal's frequency ID.
+- `GET /api/v1/public/{website_key}/journals/{slug}/publication-timeline`: optional timeline metrics for the journal detail page.
 
-List search requests cancel when the query changes, and the hook respects `Retry-After` for 429 responses. The API also supports subject, access, frequency, indexing, and submission filters, but the current page has no corresponding filter controls, so those parameters are not sent yet.
+List search requests cancel when the query changes, and the hook respects `Retry-After` for 429 responses. The current list UI sends access type and submission filters, plus search and sorting parameters. It does not call the subjects, publication-frequencies, or indexing-services master endpoints.
 
 The shared request and error handling lives in `public-api.ts`; response types are in `public-api-types.ts`, and API-to-page field mapping is in `journal-service.ts`. No API key, JWT, cookie, company header, or caller-supplied tenant ID is sent.
 
@@ -27,14 +27,14 @@ The shared request and error handling lives in `public-api.ts`; response types a
 
 The list response provides the slug, journal name, access type, ISSNs, description, submission availability, and other listed fields. The detail response supplies subjects, about and aim/scope HTML, indexing entries, journal metadata, and additional sections described in the attached contract. Published `content_html` is rendered as HTML because the contract states it is sanitized by the public service. About/aim content is selected for the journal's language code when available.
 
-The detail page currently binds the journal title, ISSN, access type, about, aim/scope, indexing entries, and journal glance values. The publication frequency ID is resolved through the frequency master. The UI renders a generated cover theme because the public response has no cover URL.
+The detail page currently binds the journal title, ISSN, access type, about, aim/scope, indexing entries, and journal glance values. A publication frequency label is displayed only when it is present on the journal detail record; the site does not look it up through a master endpoint. The UI renders a generated cover theme because the public response has no cover URL.
 
 ## Contract fields without matching UI or endpoints
 
 - There is no article, issue, volume, archive, editorial-board, or per-section endpoint. `Latest Journal` therefore has no live API data and remains sample-only; it is hidden when the API response contains no articles.
 - The API does not return cover/asset delivery URLs, only asset metadata. Do not build image URLs from file names.
-- The subjects and indexing-services master endpoints have no current filter UI to populate, so they are not called. Add matching list filters before binding them.
-- Journal list records do not include subject IDs/names, volume/issue numbers, or keywords. The subject master supports filtering by ID, but the listing response cannot populate subject labels on cards. Volume/issue metadata is omitted from API-backed cards.
+- Subject, frequency, and indexing master endpoints are not called. The detail response still supplies the journal's mapped subject and indexing entries.
+- The listing mapper uses an optional `subject` string when the service provides one. The reviewed contract's journal-list example omits that field, so API-backed cards will have no subject unless the list response includes it. Volume/issue numbers and keywords are also omitted from API-backed cards.
 - The author information form has no matching submission endpoint. Detail contacts are public contact records, not a form-submission contract, so the form remains a UI placeholder.
 - Author instructions and publication policies are rendered on journal-specific inner pages when matching API content is available. The instruction pages match by instruction key or section title, and the policy pages match recognized policy titles.
 - Journal highlights are shown in a journal-specific “Journal Highlights” dropdown. Each internal page route is derived from the normalized `highlight_type`; entries with missing or colliding route IDs are omitted from this menu to avoid ambiguous destinations. The page shows the API title and description as plain text. The API contract has no dedicated internal URL or rich page-content field for highlights, so `external_url` is not used for internal navigation and descriptions are not rendered as HTML. Highlight metrics remain available in Journal Glance.

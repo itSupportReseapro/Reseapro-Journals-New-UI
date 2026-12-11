@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import DropdownMenuItem from "@/assets/links/DropdownMenuItem";
 import type { JournalNavigationItem } from "@/lib/journals/types";
 import styles from "./journal-detail.module.css";
 
@@ -21,33 +22,17 @@ function closeDropdownsOutsideTarget(nav: HTMLElement | null, target: EventTarge
 
 const defaultItems: JournalNavigationItem[] = [
   { id: "journal-home", label: "Journal Home", href: "#journal-top" },
+  { id: "journal-highlights", label: "Journal Highlight", href: "#journal-highlights" },
   { id: "aim-scope", label: "Aim & Scope", href: "#about-journal" },
-  {
-    id: "editorial-panel",
-    label: "Editorial Panel",
-    href: "#editorial-panel",
-    hasDropdown: true,
-    children: [
-      { id: "editorial-in-chief", label: "Editorial in Chief", href: "#editorial-in-chief" },
-      { id: "editorial-board", label: "Editorial Board", href: "#editorial-board" },
-    ],
-  },
-  {
-    id: "author-instruction",
-    label: "Author Instruction",
-    href: "#author-information",
-    hasDropdown: true,
-    children: [
-      { id: "author-guidelines", label: "Author Guidelines", href: "#author-guidelines" },
-      { id: "peer-review-process", label: "Peer Review Process", href: "#peer-review-process" },
-    ],
-  },
-  { id: "article-in-press", label: "Article in Press", href: "#journal-indexing" },
+  { id: "editorial-panel", label: "Editorial Panel", href: "#editorial-panel" },
+  { id: "author-instruction", label: "Author Instruction", href: "#author-information" },
+  { id: "article-in-press", label: "Article in press", href: "#journal-indexing" },
   { id: "archive", label: "Archive", href: "#journal-indexing" },
+  { id: "publication-policies", label: "Publication Policies", href: "#about-journal" },
 ];
 
 export default function JournalNavigation({
-  items,
+  items = [],
   journalId,
   activeId = "journal-home",
 }: {
@@ -59,29 +44,22 @@ export default function JournalNavigation({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownGroupName = useId();
   const navRef = useRef<HTMLElement>(null);
-  const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction"];
-  const sourceItems = items?.length
-    ? [
-        ...items,
-        ...fallbackMenuIds
-          .filter((id) => !items.some((item) => item.id === id))
-          .map((id) => defaultItems.find((item) => item.id === id)!),
-      ]
-    : defaultItems;
-  const fallbackItems = new Map(defaultItems.map((item) => [item.id, item]));
-  const navigationItems = sourceItems.map((item) => {
-    const fallback = fallbackItems.get(item.id);
-    const hydratedItem = item.children?.length || !fallback?.children?.length
-      ? item
-      : { ...item, children: fallback.children };
+  const backendItems = new Map(items.map((item) => [item.id, item]));
+  const navigationItems = defaultItems.map((item) => {
+    const children = backendItems.get(item.id)?.children;
+    const hydratedItem = {
+      ...item,
+      hasDropdown: Boolean(children?.length),
+      children: children?.length ? children : undefined,
+    };
 
     if (!journalId) return hydratedItem;
 
     const routeForChild = (id: string) => {
       if (id === "editorial-in-chief") return `/journals/${journalId}/editorial-panel/editorial-in-chief`;
       if (id === "editorial-board") return `/journals/${journalId}/editorial-panel/editorial-board`;
-      if (id === "author-guidelines") return `/journals/${journalId}/author-instruction/author-guidelines`;
-      if (id === "peer-review-process") return `/journals/${journalId}/author-instruction/peer-review-process`;
+      if (item.id === "editorial-panel") return `/journals/${encodeURIComponent(journalId)}/editorial-panel/${encodeURIComponent(id)}`;
+      if (item.id === "author-instruction") return `/journals/${encodeURIComponent(journalId)}/author-instruction/${encodeURIComponent(id)}`;
       if (item.id === "publication-policies") return `/journals/${encodeURIComponent(journalId)}/publication-policies/${encodeURIComponent(id)}`;
       if (item.id === "journal-highlights") return `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(id)}`;
       return undefined;
@@ -96,7 +74,7 @@ export default function JournalNavigation({
           : hydratedItem.href,
       children: hydratedItem.children?.map((child) => ({
         ...child,
-          href: routeForChild(child.id) || (hydratedItem.id === "journal-highlights" ? `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(child.id)}` : child.href),
+        href: routeForChild(child.id) || child.href,
       })),
     };
   });
@@ -141,19 +119,22 @@ export default function JournalNavigation({
               <summary
                 className={`${styles.journalNavLink} ${isActive ? styles.activeJournalNavLink : ""}`}
               >
-                {item.children.find((child) => child.href && pathname === child.href)?.label || item.label}<span aria-hidden="true" className={styles.navCaret} />
+                {item.label}<span aria-hidden="true" className={styles.navCaret} />
               </summary>
               <div className={styles.journalNavMenu}>
-                {item.children.map((child) => (
-                  <Link
-                    className={child.href && pathname === child.href ? styles.activeJournalNavOption : ""}
+                {item.children.map((child) => {
+                  const isChildActive = Boolean(child.href && pathname === child.href);
+
+                  return (
+                    <DropdownMenuItem
                     href={child.href || "#"}
+                    isActive={isChildActive}
                     key={child.id}
+                    label={child.label}
                     onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {child.label}
-                  </Link>
-                ))}
+                    />
+                  );
+                })}
               </div>
             </details>
           ) : (

@@ -16,7 +16,7 @@ export default function JournalAimScopePage({ journal }: { journal: Journal }) {
           <section className={styles.aboutSection} id="aim-and-scope">
             <h1 className={styles.sectionTitle}>Aim &amp; Scope</h1>
             {journal.aimAndScope?.length ? journal.aimAndScope.map((block) => block.isHtml ? (
-              <div className={styles.aboutCopy} dangerouslySetInnerHTML={{ __html: block.content }} key={block.id} />
+              <div className={`${styles.aboutCopy} ${styles.richHtml}`} dangerouslySetInnerHTML={{ __html: block.content }} key={block.id} />
             ) : <p className={styles.aboutCopy} key={block.id}>{block.content}</p>) : (
               <p className={styles.mutedCopy}>Aim and scope information is not available yet.</p>
             )}

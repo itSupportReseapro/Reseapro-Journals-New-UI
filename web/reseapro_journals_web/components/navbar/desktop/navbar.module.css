@@ -158,7 +158,8 @@
   left: 0;
   z-index: 5;
   display: flex;
-  min-width: 180px;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
   padding: var(--spacing-6);
   border: 1px solid var(--color-e2e7ed);
@@ -167,12 +168,8 @@
   box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
 }
 
-.dropdownLink {
-  padding: 9px var(--spacing-10);
-  border-radius: var(--radius-sm);
-  color: var(--color-414b56);
-  font-size: var(--font-size-13);
-  text-decoration: none;
+.dropdownMenu > a {
+  min-width: 0;
 }
 
 .dropdownTitle {
@@ -180,11 +177,6 @@
   color: var(--0466c8);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-semibold);
-}
-
-.dropdownLink:hover {
-  background: var(--color-f1f7fd);
-  color: var(--color-0875d1);
 }
 
 .actions {
@@ -590,6 +582,36 @@
     background: transparent;
     box-shadow: none;
   }
+  .mobileNavigation .dropdownTitle {
+    position: relative;
+    padding-left: 26px;
+  }
+  .mobileNavigation .dropdownTitle::before {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--0466c8);
+    content: "";
+    transform: translateY(-50%);
+  }
+  .mobileNavigation .dropdownMenu > a {
+    position: relative;
+    padding-left: 26px;
+  }
+  .mobileNavigation .dropdownMenu > a::before {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--0466c8);
+    content: "";
+    transform: translateY(-50%);
+  }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .mobileNavigation .dropdown { interpolate-size: allow-keywords; }
     .mobileNavigation .dropdown::details-content {
@@ -601,6 +623,15 @@
   }
   .mobileMenuActions { display: grid; gap: 10px; margin-top: auto; padding-top: 24px; }
   .mobileMenuActions button { width: 100%; }
+  .mobileMenuActions .submitButton {
+    border-color: var(--0466c8);
+    color: var(--ffffff);
+    background: var(--0466c8);
+  }
+  .mobileMenuActions .submitButton:hover:not(:disabled) {
+    border-color: var(--primary-600);
+    background: var(--primary-600);
+  }
 }
 
 @media (min-width: 561px) and (max-width: 900px) {

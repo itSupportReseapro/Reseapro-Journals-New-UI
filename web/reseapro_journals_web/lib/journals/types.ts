@@ -103,7 +103,6 @@ export type Journal = {
   authorInformationText?: string;
   navigation?: JournalNavigationItem[];
   indexingDatabases?: JournalIndexingDatabase[];
-  indexingCatalogFallback?: boolean;
   metrics?: JournalMetric[];
   highlightPages?: JournalHighlightPage[];
   latestArticles?: LatestJournalArticle[];

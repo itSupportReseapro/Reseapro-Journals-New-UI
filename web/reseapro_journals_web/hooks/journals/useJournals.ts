@@ -22,6 +22,12 @@ function coverThemeForTitle(title: string): JournalSummary["coverTheme"] {
   return "general";
 }
 
+function subjectFromListRecord(record: { subject?: string | null; subjects?: Array<{ name: string; is_primary?: boolean }> | null }) {
+  return record.subject?.trim()
+    || record.subjects?.find((entry) => entry.is_primary)?.name
+    || record.subjects?.[0]?.name;
+}
+
 function filterSamplePage(
   initialPage: JournalPage<JournalSummary>,
   query: JournalListQuery,
@@ -110,6 +116,7 @@ export function useJournals(
             coverTheme: coverThemeForTitle(journal.name),
             coverImage: typeof journal.cover_image === "string" ? journal.cover_image : undefined,
             logoImage: typeof journal.logo === "string" ? journal.logo : undefined,
+            subject: subjectFromListRecord(journal),
             publicationFrequency: journal.publication_frequency ?? undefined,
             status: journal.status,
             access: journal.access_type === "open_access"

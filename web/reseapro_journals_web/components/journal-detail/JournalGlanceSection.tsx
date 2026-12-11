@@ -33,7 +33,7 @@ export default function JournalGlanceSection({
             {combinedMetrics.map((metric) => (
               <Card
                 as="article"
-                className={styles.metricCard}
+                className={`${styles.metricCard} ${metric.label.trim().toLowerCase() === "submission to final decision" ? styles.metricCardSingleLine : ""}`}
                 key={metric.id}
                 padding="sm"
                 radius="sm"
@@ -44,7 +44,7 @@ export default function JournalGlanceSection({
                   <JournalMetricIcon icon={metric.icon} />
                 </span>
                 <span className={styles.metricCopy}>
-                  <span className={styles.metricLabel}>{metric.label}</span>
+                  <span className={`${styles.metricLabel} ${metric.label.trim().toLowerCase() === "submission to final decision" ? styles.metricLabelSingleLine : ""}`}>{metric.label}</span>
                   {metric.value ? <strong className={styles.metricValue}>{metric.value}</strong> : null}
                 </span>
                 <Image

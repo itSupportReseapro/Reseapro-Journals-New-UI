@@ -1,11 +1,9 @@
 import type {
   JournalListQuery,
-  JournalPublicMaster,
   PublicApiErrorEnvelope,
   PublicJournalDetailResponse,
   PublicJournalListingResponse,
   PublicPublicationTimelineResponse,
-  PublicMasterResponse,
 } from "./public-api-types";
 
 export class JournalApiError extends Error {
@@ -154,6 +152,3 @@ export async function fetchPublicPublicationTimeline(slug: string) {
   );
 }
 
-export async function fetchPublicJournalMaster(master: JournalPublicMaster, signal?: AbortSignal) {
-  return requestPublicJson<PublicMasterResponse>(`/masters/${master}`, signal);
-}

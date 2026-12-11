@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import DropdownMenuItem from "@/assets/links/DropdownMenuItem";
 import ChevronIcon from "@/assets/icons/navbar-icon/dropdown-arrow.svg";
 import styles from "./navbar.module.css";
 import type { NavbarItem } from "./types";
@@ -37,14 +38,13 @@ export default function NavEntry({
         <div className={styles.dropdownMenu}>
           <p className={styles.dropdownTitle}>{item.label}</p>
           {item.children?.map((child, index) => (
-            <Link
-              className={styles.dropdownLink}
+            <DropdownMenuItem
               href={child.href ?? "#"}
+              isActive={false}
               key={child.id ?? `${child.label}-${index}`}
+              label={child.label}
               onClick={onLinkClick}
-            >
-              {child.label}
-            </Link>
+            />
           ))}
         </div>
       </details>

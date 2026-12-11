@@ -10,7 +10,6 @@ import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import NotFoundPage from "@/components/not-found/NotFoundPage";
 import { useJournals } from "@/hooks/journals/useJournals";
-import { useJournalMasters } from "@/hooks/journals/useJournalMasters";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
@@ -30,15 +29,11 @@ export default function AllJournalsPage({
 }) {
   const [query, setQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState("All");
-  const [filters, setFilters] = useState<Pick<JournalListQuery, "subject_id" | "access_type" | "publication_frequency_id" | "indexing_service_id" | "accepts_submissions" | "sort" | "order">>({});
-  const masters = useJournalMasters();
+  const [filters, setFilters] = useState<Pick<JournalListQuery, "access_type" | "accepts_submissions" | "sort" | "order">>({});
   const journalQuery: JournalListQuery = {
     ...initialQuery,
     q: query.trim() || undefined,
-    subject_id: filters.subject_id,
     access_type: filters.access_type,
-    publication_frequency_id: filters.publication_frequency_id,
-    indexing_service_id: filters.indexing_service_id,
     accepts_submissions: filters.accepts_submissions,
     sort: filters.sort ?? initialQuery.sort,
     order: filters.order ?? initialQuery.order,
@@ -58,8 +53,6 @@ export default function AllJournalsPage({
   const filteredJournals = page.data.filter((journal) =>
     selectedLetter === "All" || journal.title.trim().toUpperCase().startsWith(selectedLetter),
   );
-  const selectedSubject = masters.subjects.find((subject) => String(subject.id) === filters.subject_id)?.name;
-
   if (page.error || (!page.loading && filteredJournals.length === 0)) {
     return <NotFoundPage />;
   }
@@ -135,18 +128,10 @@ export default function AllJournalsPage({
             </nav>
           </header>
 
-          {masters.apiConfigured ? (
+          {initialPage.source === "api" ? (
             <details className={styles.filtersDisclosure}>
               <summary>More filters</summary>
               <div className={styles.filters}>
-                <SelectField
-                  label="Subject"
-                  disabled={masters.loading}
-                  options={masters.subjects.map((subject) => ({ value: String(subject.id), label: subject.name }))}
-                  onChange={(event) => setFilters((current) => ({ ...current, subject_id: event.target.value || undefined }))}
-                  placeholder="All subjects"
-                  value={filters.subject_id ?? ""}
-                />
                 <SelectField
                   label="Access type"
                   options={[
@@ -157,22 +142,6 @@ export default function AllJournalsPage({
                   onChange={(event) => setFilters((current) => ({ ...current, access_type: (event.target.value || undefined) as JournalListQuery["access_type"] }))}
                   placeholder="Any access type"
                   value={filters.access_type ?? ""}
-                />
-                <SelectField
-                  label="Publication frequency"
-                  disabled={masters.loading}
-                  options={masters["publication-frequencies"].map((frequency) => ({ value: String(frequency.id), label: frequency.name }))}
-                  onChange={(event) => setFilters((current) => ({ ...current, publication_frequency_id: event.target.value || undefined }))}
-                  placeholder="Any frequency"
-                  value={filters.publication_frequency_id ?? ""}
-                />
-                <SelectField
-                  label="Indexing service"
-                  disabled={masters.loading}
-                  options={masters["indexing-services"].map((service) => ({ value: String(service.id), label: service.name }))}
-                  onChange={(event) => setFilters((current) => ({ ...current, indexing_service_id: event.target.value || undefined }))}
-                  placeholder="Any indexing service"
-                  value={filters.indexing_service_id ?? ""}
                 />
                 <SelectField
                   label="Accepts submissions"
@@ -205,12 +174,6 @@ export default function AllJournalsPage({
                   value={filters.order ?? initialQuery.order ?? "asc"}
                 />
               </div>
-              {masters.error ? (
-                <div className={styles.filterError} role="status">
-                  <span>Some filter options could not be loaded.</span>
-                  <PrimaryButton onClick={masters.retry} size="sm" type="button">Retry</PrimaryButton>
-                </div>
-              ) : null}
             </details>
           ) : null}
 
@@ -228,7 +191,7 @@ export default function AllJournalsPage({
                         coverTheme={journal.coverTheme}
                         key={journal.id}
                         issue={journal.issue ?? ""}
-                        subject={journal.subject ?? selectedSubject ?? ""}
+                        subject={journal.subject ?? ""}
                         title={journal.title}
                         volume={journal.volume ?? ""}
                       />
