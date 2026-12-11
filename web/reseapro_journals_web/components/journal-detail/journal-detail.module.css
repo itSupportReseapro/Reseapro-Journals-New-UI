@@ -112,6 +112,25 @@
   box-shadow: 0 5px 14px var(--color-rgb-27-41-58-7);
 }
 
+.mobileJournalMenuToggle {
+  display: none;
+}
+
+.mobileJournalMenuLabel {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mobileJournalMenuCaret {
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
 .journalNavInner {
   display: flex;
   width: min(1140px, calc(100% - 48px));
@@ -190,6 +209,12 @@
 
 .activeJournalNavLink {
   color: var(--color-0068c9);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--0466c8);
+  text-decoration-thickness: 8%;
+  text-underline-offset: 25%;
+  text-decoration-skip-ink: auto;
 }
 
 .navCaret {
@@ -199,6 +224,20 @@
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
   transform: rotate(45deg);
+}
+
+.journalNavDropdown > summary .navCaret {
+  transition: transform 200ms ease;
+}
+
+.journalNavDropdown[open] > summary .navCaret {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journalNavDropdown > summary .navCaret {
+    transition-duration: 0.01ms;
+  }
 }
 
 .overviewGrid {
@@ -929,6 +968,79 @@ a.indexingItem:hover {
   }
 }
 
+@media (max-width: 900px) {
+  .mobileJournalMenuToggle {
+    display: flex;
+    width: 100%;
+    height: 45px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border: 0;
+    border-bottom: 1px solid var(--color-dedede);
+    background: var(--ffffff);
+    color: var(--color-4c4c4c);
+    cursor: pointer;
+    font: var(--font-weight-medium) var(--font-size-18)/20px var(--font-family-body);
+    text-align: left;
+  }
+
+  .journalNavOpen .mobileJournalMenuCaret {
+    margin-top: 5px;
+    transform: rotate(225deg);
+  }
+
+  .journalNavInner {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .journalNavOpen .journalNavInner {
+    display: flex;
+    border-bottom: 1px solid var(--color-dedede);
+  }
+
+  .journalNavLink {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 20px;
+    white-space: normal;
+  }
+
+  .journalNavDropdown {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .journalNavDropdown > summary {
+    width: 100%;
+    height: auto;
+    min-height: 45px;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  .journalNavMenu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 var(--spacing-8) var(--spacing-16);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .journalNavMenu a {
+    white-space: normal;
+  }
+}
+
 @media (max-width: 800px) {
   .page {
     padding-inline: 20px;
@@ -1003,6 +1115,8 @@ a.indexingItem:hover {
   .journalNav {
     width: calc(100% + 32px);
     margin-inline: -16px;
+    border-bottom: 0;
+    box-shadow: none;
   }
 
   .breadcrumbs {
@@ -1056,46 +1170,6 @@ a.indexingItem:hover {
   .openAccess {
     width: 98px;
     margin: -8px auto 0;
-  }
-
-  .journalNavInner {
-    width: calc(100% - 32px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .journalNavLink {
-    width: 100%;
-    min-height: 28px;
-    white-space: normal;
-  }
-
-  .journalNavDropdown {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .journalNavDropdown > summary {
-    width: 100%;
-    height: auto;
-    min-height: 28px;
-    justify-content: space-between;
-  }
-
-  .journalNavMenu {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    padding: 0 0 var(--spacing-8) var(--spacing-16);
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .journalNavMenu a {
-    white-space: normal;
   }
 
   .sectionTitle {

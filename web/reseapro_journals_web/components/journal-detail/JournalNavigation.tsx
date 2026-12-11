@@ -1,9 +1,23 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { JournalNavigationItem } from "@/lib/journals/types";
 import styles from "./journal-detail.module.css";
+
+function closeDropdownsOutsideTarget(nav: HTMLElement | null, target: EventTarget | null) {
+  if (!nav) return;
+
+  const openDropdowns = nav.querySelectorAll<HTMLDetailsElement>("details[open]");
+  const clickedInsideDropdown = target instanceof Node
+    && Array.from(openDropdowns).some((dropdown) => dropdown.contains(target));
+  if (clickedInsideDropdown) return;
+
+  openDropdowns.forEach((dropdown) => {
+    dropdown.open = false;
+  });
+}
 
 const defaultItems: JournalNavigationItem[] = [
   { id: "journal-home", label: "Journal Home", href: "#journal-top" },
@@ -42,6 +56,9 @@ export default function JournalNavigation({
   activeId?: string;
 }) {
   const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dropdownGroupName = useId();
+  const navRef = useRef<HTMLElement>(null);
   const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction"];
   const sourceItems = items?.length
     ? [
@@ -84,31 +101,74 @@ export default function JournalNavigation({
     };
   });
 
+  useEffect(() => {
+    const handleDocumentPointerDown = (event: PointerEvent) => {
+      closeDropdownsOutsideTarget(navRef.current, event.target);
+    };
+
+    document.addEventListener("pointerdown", handleDocumentPointerDown);
+    return () => document.removeEventListener("pointerdown", handleDocumentPointerDown);
+  }, []);
+
   return (
-    <nav aria-label="Journal navigation" className={styles.journalNav}>
-      <div className={styles.journalNavInner}>
-        {navigationItems.map((item) => (
-          item.hasDropdown && item.children?.length ? (
-            <details className={styles.journalNavDropdown} key={item.id}>
-              <summary className={`${styles.journalNavLink} ${item.id === activeId || item.children.some((child) => child.href && pathname === child.href) ? styles.activeJournalNavLink : ""}`}>
+    <nav
+      aria-label="Journal navigation"
+      className={`${styles.journalNav} ${mobileMenuOpen ? styles.journalNavOpen : ""}`}
+      onPointerDownCapture={(event) => {
+        closeDropdownsOutsideTarget(navRef.current, event.target);
+      }}
+      ref={navRef}
+    >
+      <button
+        aria-controls="journal-navigation-items"
+        aria-expanded={mobileMenuOpen}
+        className={styles.mobileJournalMenuToggle}
+        onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+        type="button"
+      >
+        <span className={styles.mobileJournalMenuLabel}>
+          <span aria-hidden="true" className={styles.mobileJournalMenuCaret} />
+          <span>Journal Menu</span>
+        </span>
+      </button>
+      <div className={styles.journalNavInner} id="journal-navigation-items">
+        {navigationItems.map((item) => {
+          const isActive = item.id === activeId
+            || Boolean(item.children?.some((child) => child.href && pathname === child.href));
+
+          return item.hasDropdown && item.children?.length ? (
+            <details className={styles.journalNavDropdown} key={item.id} name={dropdownGroupName}>
+              <summary
+                className={`${styles.journalNavLink} ${isActive ? styles.activeJournalNavLink : ""}`}
+              >
                 {item.children.find((child) => child.href && pathname === child.href)?.label || item.label}<span aria-hidden="true" className={styles.navCaret} />
               </summary>
               <div className={styles.journalNavMenu}>
-                {item.children.map((child) => <Link className={child.href && pathname === child.href ? styles.activeJournalNavOption : ""} href={child.href || "#"} key={child.id}>{child.label}</Link>)}
+                {item.children.map((child) => (
+                  <Link
+                    className={child.href && pathname === child.href ? styles.activeJournalNavOption : ""}
+                    href={child.href || "#"}
+                    key={child.id}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {child.label}
+                  </Link>
+                ))}
               </div>
             </details>
           ) : (
             <Link
               aria-current={item.id === activeId ? "page" : undefined}
-              className={`${styles.journalNavLink} ${item.id === activeId ? styles.activeJournalNavLink : ""}`}
+              className={`${styles.journalNavLink} ${isActive ? styles.activeJournalNavLink : ""}`}
               href={item.href || "#journal-top"}
               key={item.id}
+              onClick={() => setMobileMenuOpen(false)}
             >
               {item.label}
               {item.hasDropdown ? <span aria-hidden="true" className={styles.navCaret} /> : null}
             </Link>
-          )
-        ))}
+          );
+        })}
       </div>
     </nav>
   );

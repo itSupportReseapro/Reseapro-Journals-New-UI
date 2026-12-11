@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PrimaryButton, SecondaryButton } from "@/assets/buttons";
+import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import SubmitArrowIcon from "@/assets/icons/navbar-icon/arrow-up-right.svg";
 import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
 import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
@@ -111,7 +113,19 @@ export default function MobileMenuDrawer({
         role="dialog"
       >
         <div className={styles.mobileMenuHeader}>
-          <span>Menu</span>
+          <Link
+            aria-label="Reseapro Journals home"
+            className={styles.mobileMenuLogoLink}
+            href="/"
+          >
+            <Image
+              alt=""
+              className={styles.mobileMenuLogo}
+              height={28}
+              src={ReseaproLogo}
+              width={147}
+            />
+          </Link>
           <button
             aria-label="Close menu"
             className={styles.mobileMenuClose}
