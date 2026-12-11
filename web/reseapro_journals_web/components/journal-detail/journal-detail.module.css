@@ -598,6 +598,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(287px, 100%), 287px));
   align-items: stretch;
+  justify-content: center;
   gap: 30px;
 }
 
@@ -1081,7 +1082,7 @@ a.indexingItem:hover {
     position: static;
     width: 100%;
     min-width: 0;
-    padding: 0 0 var(--spacing-8) var(--spacing-16);
+    padding: 0 0 var(--spacing-8) 8px;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -1140,7 +1141,13 @@ a.indexingItem:hover {
   }
 
   .heroDetails h1 {
-    font-size: var(--font-size-25);
+    font-family: var(--font-family-heading);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
   }
 
   .openAccess {
@@ -1154,6 +1161,16 @@ a.indexingItem:hover {
 
   .authorCard {
     max-width: 500px;
+  }
+
+  .sectionTitle,
+  .aboutSection .sectionTitle {
+    font-family: var(--font-family-heading);
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 160%;
+    letter-spacing: 0%;
   }
 
   .editorProfileContent {
@@ -1201,7 +1218,7 @@ a.indexingItem:hover {
     align-items: center;
     justify-content: flex-start;
     gap: var(--spacing-20);
-    padding: 32px 20px;
+    padding: 20px;
   }
 
   .heroCover {
@@ -1223,7 +1240,7 @@ a.indexingItem:hover {
   }
 
   .heroDetails h1 {
-    font-size: var(--font-size-21);
+    font-size: 24px;
   }
 
   .heroDetails p {
@@ -1237,7 +1254,7 @@ a.indexingItem:hover {
   }
 
   .sectionTitle {
-    font-size: var(--font-size-29);
+    font-size: 30px;
   }
 
   .aboutSection > p {
@@ -1268,11 +1285,25 @@ a.indexingItem:hover {
 
   .indexingGrid {
     gap: var(--spacing-12);
-    padding-right: var(--spacing-12);
+    padding-right: 0;
   }
 
   .indexingCard,
   .glanceCard {
     padding: var(--spacing-14);
+  }
+
+  .indexingItem {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 1100px) {
+  .indexingItem {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
   }
 }

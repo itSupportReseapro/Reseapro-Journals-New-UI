@@ -465,11 +465,18 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+  padding-top: 80px;
   color: var(--foreground);
   background: var(--page-background);
   font-family: var(--font-family-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-top: 60px;
+  }
 }
 
 * {
