@@ -18,16 +18,6 @@ const defaultItems: JournalNavigationItem[] = [
       { id: "editorial-board", label: "Editorial Board", href: "#editorial-board" },
     ],
   },
-  {
-    id: "author-instruction",
-    label: "Author Instruction",
-    href: "#author-information",
-    hasDropdown: true,
-    children: [
-      { id: "author-guidelines", label: "Author Guidelines", href: "#author-guidelines" },
-      { id: "peer-review-process", label: "Peer Review Process", href: "#peer-review-process" },
-    ],
-  },
   { id: "article-in-press", label: "Article in Press", href: "#journal-indexing" },
   { id: "archive", label: "Archive", href: "#journal-indexing" },
 ];
@@ -42,7 +32,7 @@ export default function JournalNavigation({
   activeId?: string;
 }) {
   const pathname = usePathname();
-  const fallbackMenuIds = ["aim-scope", "editorial-panel", "author-instruction"];
+  const fallbackMenuIds = ["editorial-panel"];
   const sourceItems = items?.length
     ? [
         ...items,
@@ -63,8 +53,7 @@ export default function JournalNavigation({
     const routeForChild = (id: string) => {
       if (id === "editorial-in-chief") return `/journals/${journalId}/editorial-panel/editorial-in-chief`;
       if (id === "editorial-board") return `/journals/${journalId}/editorial-panel/editorial-board`;
-      if (id === "author-guidelines") return `/journals/${journalId}/author-instruction/author-guidelines`;
-      if (id === "peer-review-process") return `/journals/${journalId}/author-instruction/peer-review-process`;
+      if (item.id === "author-instruction") return `/journals/${encodeURIComponent(journalId)}/author-instruction/${encodeURIComponent(id)}`;
       if (item.id === "publication-policies") return `/journals/${encodeURIComponent(journalId)}/publication-policies/${encodeURIComponent(id)}`;
       if (item.id === "journal-highlights") return `/journals/${encodeURIComponent(journalId)}/highlights/${encodeURIComponent(id)}`;
       return undefined;
@@ -84,10 +73,38 @@ export default function JournalNavigation({
     };
   });
 
+  const dynamicItemIds = new Set([
+    "about",
+    "aim-scope",
+    "journal-highlights",
+    "publication-timeline",
+    "publication-policies",
+    "author-instruction",
+    "indexing",
+  ]);
+  const dynamicItems = navigationItems.filter((item) => dynamicItemIds.has(item.id));
+  const primaryItems = navigationItems.filter((item) => !dynamicItemIds.has(item.id));
+  const moreChildren = dynamicItems.flatMap((item) => item.children?.length
+    ? item.children.map((child) => ({
+        ...child,
+        id: `${item.id}-${child.id}`,
+      }))
+    : item.href
+      ? [{ id: item.id, label: item.label, href: item.href }]
+      : []);
+  const firstDynamicIndex = navigationItems.findIndex((item) => dynamicItemIds.has(item.id));
+  const navigationWithMore = moreChildren.length
+    ? [
+        ...primaryItems.slice(0, firstDynamicIndex),
+        { id: "more", label: "More", href: "#", hasDropdown: true, children: moreChildren },
+        ...primaryItems.slice(firstDynamicIndex),
+      ]
+    : primaryItems;
+
   return (
     <nav aria-label="Journal navigation" className={styles.journalNav}>
       <div className={styles.journalNavInner}>
-        {navigationItems.map((item) => (
+        {navigationWithMore.map((item) => (
           item.hasDropdown && item.children?.length ? (
             <details className={styles.journalNavDropdown} key={item.id}>
               <summary className={`${styles.journalNavLink} ${item.id === activeId || item.children.some((child) => child.href && pathname === child.href) ? styles.activeJournalNavLink : ""}`}>

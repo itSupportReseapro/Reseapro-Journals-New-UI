@@ -2,7 +2,6 @@ import { cache } from "react";
 import { sampleJournals } from "./sample-data";
 import {
   fetchPublicJournal,
-  fetchPublicJournalMaster,
   fetchPublicPublicationTimeline,
   fetchAllPublicJournals,
   fetchPublicJournals,
@@ -75,12 +74,17 @@ function structureJournalContentHtml(content: string) {
 }
 
 function toSummary(record: PublicJournalListRecord): JournalSummary {
+  const subject = record.subject?.trim()
+    || record.subjects?.find((entry) => entry.is_primary)?.name
+    || record.subjects?.[0]?.name;
+
   return {
     id: record.slug,
     title: record.name,
     coverTheme: coverThemeFor(record.name),
     coverImage: safeExternalUrl(record.cover_image ?? null),
     logoImage: safeExternalUrl(record.logo ?? null),
+    subject: subject?.trim() || undefined,
     access: accessLabel(record.access_type),
     publicationFrequency: record.publication_frequency ?? undefined,
     status: record.status,
@@ -209,7 +213,7 @@ function metricIconForKey(iconKey: string | null): JournalMetricIcon {
   return "publication";
 }
 
-function highlightRouteId(value: string) {
+function routeId(value: string) {
   return value.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
@@ -255,37 +259,24 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
       content: normalizeNonBreakingSpaces(instruction.content_html),
       isHtml: true,
     }));
-  let indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
+  const instructionRouteIds = authorInstructions.map((instruction) =>
+    routeId(instruction.id) || routeId(instruction.title ?? ""),
+  );
+  const instructionRouteIdCounts = new Map<string, number>();
+  instructionRouteIds.forEach((id) => {
+    if (id) instructionRouteIdCounts.set(id, (instructionRouteIdCounts.get(id) ?? 0) + 1);
+  });
+  const instructionNavigationChildren = authorInstructions.flatMap((instruction, index) => {
+    const id = instructionRouteIds[index];
+    const label = instruction.title?.trim();
+    if (!id || !label || !instruction.content.trim() || instructionRouteIdCounts.get(id) !== 1) return [];
+    return [{ id, label }];
+  });
+  const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
     id: entry.code || `indexing-${index + 1}`,
     name: entry.name,
     href: safeExternalUrl(entry.indexing_url),
   }));
-  let indexingCatalogFallback = false;
-  if (!indexingDatabases.length) {
-    try {
-      const services = await fetchPublicJournalMaster("indexing-services");
-      indexingDatabases = services.data.map((service) => ({
-        id: String(service.id),
-        name: service.name,
-        href: undefined,
-      }));
-      indexingCatalogFallback = indexingDatabases.length > 0;
-    } catch {
-      // Keep the journal detail usable when the optional indexing master is unavailable.
-    }
-  }
-
-  let frequencyName: string | undefined;
-  if (record.publication_frequency_id !== null) {
-    try {
-      const frequencies = await fetchPublicJournalMaster("publication-frequencies");
-      frequencyName = frequencies.data.find(
-        (frequency) => String(frequency.id) === String(record.publication_frequency_id),
-      )?.name;
-    } catch {
-      // Journal details remain useful when an optional filter master is unavailable.
-    }
-  }
 
   const publicationMode = record.publication_mode === "both"
     ? "Print and Online"
@@ -293,7 +284,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
       ? "Online"
       : record.publication_mode === "print" ? "Print" : undefined;
   const baseMetrics = [
-    getMetric("publication-frequency", "Publication Frequency", frequencyName, "calendar"),
+    getMetric("publication-frequency", "Publication Frequency", record.publication_frequency, "calendar"),
     getMetric("publication-mode", "Format", publicationMode, "format"),
     getMetric("subject", "Subject", primarySubject?.name, "subject"),
     getMetric("language", "Language Code", record.language_code, "language"),
@@ -312,11 +303,11 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   const sortedHighlights = detail.highlights.slice().sort((first, second) => first.sort_order - second.sort_order);
   const routeIdCounts = new Map<string, number>();
   sortedHighlights.forEach((highlight) => {
-    const id = highlightRouteId(highlight.highlight_type);
+    const id = routeId(highlight.highlight_type);
     if (id) routeIdCounts.set(id, (routeIdCounts.get(id) ?? 0) + 1);
   });
   const highlightPages: JournalHighlightPage[] = sortedHighlights.flatMap((highlight) => {
-    const id = highlightRouteId(highlight.highlight_type);
+    const id = routeId(highlight.highlight_type);
     if (!id || routeIdCounts.get(id) !== 1) return [];
     return [{ id, title: highlight.title, description: highlight.description?.trim() || undefined, sortOrder: highlight.sort_order }];
   });
@@ -343,7 +334,12 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
         label: blocks[0]?.title || id.replace(/-/g, " "),
       })),
     }] : []),
-    ...(authorInstructions.length ? [{ id: "author-instruction", label: "Author Instruction", href: "#author-information" }] : []),
+    ...(instructionNavigationChildren.length ? [{
+      id: "author-instruction",
+      label: "Author Instructions",
+      hasDropdown: true,
+      children: instructionNavigationChildren,
+    }] : []),
     ...(indexingDatabases.length ? [{ id: "indexing", label: "Indexing Database", href: "#journal-indexing" }] : []),
   ];
 
@@ -371,7 +367,6 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     authorInstructions,
     navigation,
     indexingDatabases,
-    indexingCatalogFallback,
     metrics,
     highlightPages,
     publicationPolicies,

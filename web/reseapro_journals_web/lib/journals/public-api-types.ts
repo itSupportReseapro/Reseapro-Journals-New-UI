@@ -17,6 +17,8 @@ export type PublicJournalListRecord = {
   short_name: string;
   journal_code: string;
   slug: string;
+  subject?: string | null;
+  subjects?: Array<{ name: string; is_primary?: boolean }> | null;
   issn?: { print?: string; online?: string } | null;
   access_type: "open_access" | "closed_access" | "hybrid";
   publication_frequency_id?: number | null;
@@ -117,9 +119,6 @@ export type PublicPublicationTimelineRecord = {
 
 export type PublicPublicationTimelineResponse = PublicApiSuccess<PublicPublicationTimelineRecord[]>;
 
-export type PublicMasterRecord = { id: number | string; code: string; name: string };
-export type PublicMasterResponse = PublicApiSuccess<PublicMasterRecord[]>;
-
 export type JournalListQuery = {
   q?: string;
   public_id?: string;
@@ -136,4 +135,3 @@ export type JournalListQuery = {
   offset?: number;
 };
 
-export type JournalPublicMaster = "subjects" | "publication-frequencies" | "indexing-services";

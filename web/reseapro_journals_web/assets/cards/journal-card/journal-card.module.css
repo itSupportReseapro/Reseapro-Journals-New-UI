@@ -83,8 +83,19 @@
 }
 
 .subjectTag {
-  color: var(--subject-tag-color);
-  background: var(--subject-tag-background);
+  width: fit-content;
+  min-width: 0;
+  height: auto;
+  min-height: 22px;
+  max-width: 100%;
+  color: #0466c8;
+  background: #e1f0fe;
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .accessTag {

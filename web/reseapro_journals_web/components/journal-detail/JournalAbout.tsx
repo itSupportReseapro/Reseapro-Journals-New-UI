@@ -5,7 +5,7 @@ function ContentBlocks({ blocks }: { blocks?: JournalContentBlock[] }) {
   if (!blocks?.length) return <p className={styles.mutedCopy}>Journal information is not available yet.</p>;
   return blocks.map((block) => block.isHtml ? (
     <div
-      className={styles.aboutCopy}
+      className={`${styles.aboutCopy} ${styles.richHtml}`}
       dangerouslySetInnerHTML={{ __html: block.content }}
       key={block.id}
     />

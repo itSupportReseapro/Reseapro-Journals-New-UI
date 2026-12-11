@@ -12,7 +12,7 @@ export default function AuthorInstructionsSection({ blocks }: { blocks: JournalC
         {blocks.map((block) => (
           <section className={styles.instructionBlock} key={block.id}>
             {block.title ? <h3>{block.title}</h3> : null}
-            <div dangerouslySetInnerHTML={{ __html: block.content }} />
+            <div className={styles.richHtml} dangerouslySetInnerHTML={{ __html: block.content }} />
           </section>
         ))}
       </Card>

@@ -53,7 +53,7 @@ export default function JournalCard({
 
       <div className={styles.details}>
         <div className={styles.tags}>
-          <span className={styles.subjectTag}>{subject}</span>
+          {subject.trim() ? <span className={styles.subjectTag}>{subject}</span> : null}
           {access.toLowerCase().includes("open") ? (
             <Image
               alt="Open Access"
