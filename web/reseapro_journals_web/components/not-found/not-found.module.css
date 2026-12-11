@@ -21,13 +21,14 @@
   position: absolute;
   z-index: 0;
   inset: 50% auto auto 50%;
-  color: #e6e6e6;
+  color: #E5E5E5;
   font-family: var(--font-family-body);
-  font-size: 420px;
+  font-size: clamp(120px, 59vw, 420px);
   font-weight: 700;
-  line-height: 302px;
+  line-height: 0.72;
   transform: translate(-50%, -50%);
   user-select: none;
+  white-space: nowrap;
 }
 
 .content h1,
@@ -79,6 +80,7 @@
   }
 
   .content h1 {
-    font-size: 28px;
+    font-size: clamp(16px, 7vw, 26px);
+    white-space: nowrap;
   }
 }

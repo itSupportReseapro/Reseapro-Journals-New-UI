@@ -107,7 +107,6 @@ export default function AllJournalsPage({
                   Find Journal
                 </PrimaryButton>
               </div>
-              <p className={styles.searchHint}>Search by journal name, subject, or keyword...</p>
             </form>
 
             <nav className={styles.alphabet} aria-label="Filter journals by first letter">

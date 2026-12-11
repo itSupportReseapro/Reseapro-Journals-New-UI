@@ -52,9 +52,11 @@
 
 .navItems {
   display: flex;
-  width: 100%;
+  width: 426px;
+  height: 22px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -63,6 +65,11 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
+}
+
+.navItemSlot > .dropdown {
+  display: flex;
+  line-height: 22px;
 }
 
 .navDivider {
@@ -75,7 +82,7 @@
 .navEntry,
 .searchToggle {
   display: inline-flex;
-  min-height: 20px;
+  min-height: 22px;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-8);
@@ -88,7 +95,7 @@
   font-size: var(--nav-font-size);
   font-style: normal;
   font-weight: var(--nav-font-weight);
-  line-height: var(--nav-line-height);
+  line-height: 22px;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -103,6 +110,10 @@
 
 .searchToggle {
   position: relative;
+}
+
+.searchToggle img {
+  transform: translateY(-1px);
 }
 
 .searchActive {
@@ -133,13 +144,22 @@
   display: none;
 }
 
+.dropdown > summary img {
+  transition: transform 200ms ease;
+}
+
+.dropdown[open] > summary img {
+  transform: rotate(180deg);
+}
+
 .dropdownMenu {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   z-index: 5;
   display: flex;
-  min-width: 180px;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
   padding: var(--spacing-6);
   border: 1px solid var(--color-e2e7ed);
@@ -148,12 +168,8 @@
   box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
 }
 
-.dropdownLink {
-  padding: 9px var(--spacing-10);
-  border-radius: var(--radius-sm);
-  color: var(--color-414b56);
-  font-size: var(--font-size-13);
-  text-decoration: none;
+.dropdownMenu > a {
+  min-width: 0;
 }
 
 .dropdownTitle {
@@ -161,11 +177,6 @@
   color: var(--0466c8);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-semibold);
-}
-
-.dropdownLink:hover {
-  background: var(--color-f1f7fd);
-  color: var(--color-0875d1);
 }
 
 .actions {
@@ -385,7 +396,7 @@
   }
 
   .navItems {
-    gap: var(--spacing-8);
+    gap: 16px;
   }
 
   .searchForm {
@@ -511,13 +522,13 @@
     inset-block: 0;
     inset-inline-end: 0;
     display: flex;
-    width: min(88vw, 380px);
+    width: min(100vw, 300px);
     max-width: 100%;
     height: 100vh;
     height: 100dvh;
     flex-direction: column;
     overflow-y: auto;
-    padding: 20px;
+    padding: 0 20px 20px;
     background: var(--ffffff);
     box-shadow: -8px 0 28px rgb(0 0 0 / 12%);
     transform: translateX(100%);
@@ -526,14 +537,19 @@
   .mobileMenuLayerOpen .mobileMenu { transform: translateX(0); }
   .mobileMenuHeader {
     display: flex;
-    min-height: 36px;
+    height: 60px;
+    min-height: 60px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin: 0 -20px 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dbdbdb);
     color: var(--color-444);
     font-size: var(--font-size-b1);
     font-weight: var(--font-weight-semibold);
   }
+  .mobileMenuLogoLink { display: block; flex: 0 0 147px; width: 147px; height: 28px; }
+  .mobileMenuLogo { display: block; width: 147px; height: 28px; }
   .mobileMenuClose {
     display: grid;
     width: 36px;
@@ -550,6 +566,14 @@
   .mobileMenuBackdrop:focus-visible { outline: 2px solid var(--color-0875d1); outline-offset: -2px; }
   .mobileNavigation { display: grid; gap: 4px; }
   .mobileNavigation .navEntry { justify-content: space-between; padding: 12px 0; }
+  .mobileNavigation .dropdown { width: 260px; }
+  .mobileNavigation .dropdown > .navEntry {
+    display: flex;
+    width: 260px;
+    height: 20px;
+    min-height: 20px;
+    padding: 0;
+  }
   .mobileNavigation .dropdownMenu {
     position: static;
     min-width: 0;
@@ -558,15 +582,63 @@
     background: transparent;
     box-shadow: none;
   }
+  .mobileNavigation .dropdownTitle {
+    position: relative;
+    padding-left: 26px;
+  }
+  .mobileNavigation .dropdownTitle::before {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--0466c8);
+    content: "";
+    transform: translateY(-50%);
+  }
+  .mobileNavigation .dropdownMenu > a {
+    position: relative;
+    padding-left: 26px;
+  }
+  .mobileNavigation .dropdownMenu > a::before {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--0466c8);
+    content: "";
+    transform: translateY(-50%);
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .mobileNavigation .dropdown { interpolate-size: allow-keywords; }
+    .mobileNavigation .dropdown::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 320ms cubic-bezier(0.2, 0.75, 0.25, 1), content-visibility 320ms allow-discrete;
+    }
+    .mobileNavigation .dropdown[open]::details-content { height: auto; }
+  }
   .mobileMenuActions { display: grid; gap: 10px; margin-top: auto; padding-top: 24px; }
   .mobileMenuActions button { width: 100%; }
+  .mobileMenuActions .submitButton {
+    border-color: var(--0466c8);
+    color: var(--ffffff);
+    background: var(--0466c8);
+  }
+  .mobileMenuActions .submitButton:hover:not(:disabled) {
+    border-color: var(--primary-600);
+    background: var(--primary-600);
+  }
 }
 
 @media (min-width: 561px) and (max-width: 900px) {
-  .mainInner { flex-wrap: nowrap; justify-content: space-between; width: 100%; min-height: 72px; padding: 12px 20px; }
+  .mainInner { flex-wrap: nowrap; justify-content: space-between; width: 100%; height: 67px; min-height: 67px; padding: 12px 20px; }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; gap: 0; }
-  .logo, .logoImage { width: 170px; height: 32.21px; margin: 0; }
-  .logo { flex-basis: 170px; }
+  .logo, .logoImage { width: 142px; height: 27px; margin: 0; }
+  .logo { flex-basis: 142px; }
   .searchForm { grid-template-columns: minmax(0, 1fr) 36px auto 20px; padding-left: 0; }
 }
 
@@ -574,7 +646,12 @@
   .searchPanel,
   .searchForm,
   .mobileMenuLayer,
-  .mobileMenu {
+  .mobileMenu,
+  .dropdown > summary img {
     transition-duration: 0.01ms;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .mobileNavigation .dropdown::details-content { transition-duration: 0.01ms; }
   }
 }

@@ -105,13 +105,6 @@
   border-radius: var(--radius-sm);
 }
 
-.searchHint {
-  display: none;
-  color: var(--color-555);
-  font-size: var(--font-size-b2);
-  line-height: 20px;
-}
-
 .alphabet {
   display: grid;
   grid-template-columns: repeat(auto-fill, 28px);
@@ -306,7 +299,7 @@
 
 @media (max-width: 767px) {
   .page {
-    padding: 52px 0 32px;
+    padding: 16px 0 32px;
   }
 
   .container {
@@ -354,14 +347,6 @@
 
   .findButton {
     align-self: flex-start;
-  }
-
-  .searchHint {
-    display: block;
-    margin: 12px 0 0;
-    color: var(--color-949494);
-    font-size: var(--font-size-b2);
-    line-height: 1.4;
   }
 
   .alphabet {
