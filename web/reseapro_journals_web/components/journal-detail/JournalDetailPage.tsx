@@ -27,7 +27,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
           <JournalIndexingSection
             databases={journal.indexingDatabases}
           />
-          <JournalGlanceSection metrics={journal.metrics} publicationTimeline={journal.publicationTimeline} />
+          <JournalGlanceSection publicationTimeline={journal.publicationTimeline} />
           <LatestJournalSection articles={journal.latestArticles} />
         </div>
       </main>

@@ -13,7 +13,11 @@ export type JournalMetricIcon =
   | "decision"
   | "review"
   | "final-decision"
-  | "publication";
+  | "publication"
+  | "first-decision"
+  | "review-time"
+  | "submission-to-final"
+  | "acceptance-to-publication";
 
 export type JournalNavigationItem = {
   id: string;

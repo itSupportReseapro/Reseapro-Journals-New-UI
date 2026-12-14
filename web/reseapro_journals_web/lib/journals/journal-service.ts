@@ -231,9 +231,9 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     const timeline = timelineResponse.data[0];
     if (timeline) {
       publicationTimeline = [
-        ["first_decision_days", "First decision"],
-        ["review_days", "Peer review"],
-        ["submission_to_final_decision_days", "Submission to final decision"],
+        ["first_decision_days", "Time to make first decision"],
+        ["review_days", "Review time"],
+        ["submission_to_final_decision_days", "Submission to Final Decision"],
         ["acceptance_to_publication_days", "Acceptance to publication"],
       ].flatMap(([key, label]) => {
         const days = timeline[key as keyof typeof timeline];
@@ -248,7 +248,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   const record = detail.journal;
   const subjects = detail.subjects ?? [];
   const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];
-  const about = getContentBlocks(detail.about, record.description, record.language_code);
+  const about = getContentBlocks(detail.about, undefined, record.language_code);
   const aimAndScope = getContentBlocks(detail.aim_and_scope, undefined, record.language_code);
   const authorInstructions = detail.author_instructions
     .slice()

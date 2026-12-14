@@ -161,14 +161,37 @@
   left: 0;
   z-index: 5;
   display: flex;
-  width: 100%;
-  min-width: 0;
+  width: max-content;
+  min-width: 132px;
+  max-width: calc(100vw - 24px);
   flex-direction: column;
   padding: var(--spacing-6);
   border: 1px solid var(--color-e2e7ed);
   border-radius: var(--radius-6);
   background: var(--ffffff);
   box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 0s linear 160ms;
+}
+
+.dropdown[open] .dropdownMenu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdownMenu {
+    transition: none;
+  }
 }
 
 .dropdownMenu > a {

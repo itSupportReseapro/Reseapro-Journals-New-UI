@@ -1,29 +1,48 @@
 import Card from "@/assets/cards/Card";
-import type { JournalMetric } from "@/lib/journals/types";
-import type { JournalTimelineMetric } from "@/lib/journals/types";
-import Image from "next/image";
-import InfoIcon from "@/assets/icons/journal-icon/info.svg";
+import type { JournalMetricIcon, JournalTimelineMetric } from "@/lib/journals/types";
 import JournalMetricIcon from "./JournalMetricIcon";
+import JournalMetricInfo from "./JournalMetricInfo";
 import styles from "./journal-detail.module.css";
 
+function timelineDetails(metric: JournalTimelineMetric) {
+  const id = metric.id.toLowerCase();
+  const normalizedLabel = metric.label.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const label = id.includes("first_decision") ? "Time to make first decision"
+    : id.includes("review") ? "Review time"
+      : id.includes("submission_to_final") ? "Submission to Final Decision"
+        : id.includes("acceptance_to_publication") ? "Acceptance to Publication"
+          : metric.label;
+  const description = id.includes("first_decision")
+    ? "Time from manuscript submission to the initial editorial decision after preliminary quality check."
+    : id.includes("review")
+      ? "The period needed to evaluate a submitted manuscript and share the editorial decision."
+      : id.includes("submission_to_final")
+        ? "The total time from manuscript submission to the final editorial decision."
+        : id.includes("acceptance_to_publication")
+          ? "The period where an accepted manuscript is finalized, prepared, and scheduled for journal publication."
+          : `${label}: ${metric.days} days`;
+
+  return { label, description, icon: timelineIconForLabel(normalizedLabel) };
+}
+
+function timelineIconForLabel(normalizedLabel: string): JournalMetricIcon {
+  if (normalizedLabel.includes("acceptance to publication")) return "acceptance-to-publication";
+  if (normalizedLabel.includes("submission to final decision")) return "submission-to-final";
+  if (normalizedLabel.includes("review")) return "review-time";
+  if (normalizedLabel.includes("first decision")) return "first-decision";
+  return "publication";
+}
+
 export default function JournalGlanceSection({
-  metrics,
   publicationTimeline,
 }: {
-  metrics?: JournalMetric[];
   publicationTimeline?: JournalTimelineMetric[];
 }) {
-  const timelineIcons = ["decision", "review", "final-decision", "publication"] as const;
-  const combinedMetrics = [
-    ...(metrics ?? []),
-    ...(publicationTimeline ?? []).map((metric, index) => ({
-      id: `timeline-${metric.id}`,
-      label: metric.label,
-      value: `${metric.days} days`,
-      description: `${metric.label}: ${metric.days} days`,
-      icon: timelineIcons[index % timelineIcons.length],
-    })),
-  ];
+  const combinedMetrics = (publicationTimeline ?? []).map((metric) => ({
+    id: `timeline-${metric.id}`,
+    ...timelineDetails(metric),
+    value: `${metric.days} days`,
+  }));
   return (
     <section className={styles.dataSection} id="journal-glance">
       <h2 className={styles.sectionTitle}>Journal Glance</h2>
@@ -37,7 +56,6 @@ export default function JournalGlanceSection({
                 key={metric.id}
                 padding="sm"
                 radius="sm"
-                title={metric.description}
                 variant="outlined"
               >
                 <span aria-hidden="true" className={styles.metricIconWrap}>
@@ -47,14 +65,7 @@ export default function JournalGlanceSection({
                   <span className={`${styles.metricLabel} ${metric.label.trim().toLowerCase() === "submission to final decision" ? styles.metricLabelSingleLine : ""}`}>{metric.label}</span>
                   {metric.value ? <strong className={styles.metricValue}>{metric.value}</strong> : null}
                 </span>
-                <Image
-                  alt={metric.description ? `${metric.label}: ${metric.description}` : `About ${metric.label}`}
-                  className={styles.metricInfo}
-                  height={20}
-                  src={InfoIcon}
-                  title={metric.description || metric.label}
-                  width={20}
-                />
+                <JournalMetricInfo description={metric.description} title={metric.label} />
               </Card>
             ))}
           </div>
