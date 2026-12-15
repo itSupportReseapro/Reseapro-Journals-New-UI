@@ -1,4 +1,5 @@
 import { cache } from "react";
+import sanitizeHtml from "sanitize-html";
 import { sampleJournals } from "./sample-data";
 import {
   fetchPublicJournal,
@@ -48,6 +49,29 @@ function normalizeNonBreakingSpaces(content: string) {
   return content.replace(/&nbsp;|\u00a0/gi, " ");
 }
 
+function sanitizeJournalHtml(content: string) {
+  return sanitizeHtml(content, {
+    allowedTags: [
+      "a", "b", "blockquote", "br", "caption", "code", "col", "colgroup", "del", "div", "em",
+      "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "img", "li", "ol", "p", "pre", "s",
+      "span", "strong", "sub", "sup", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "u", "ul",
+    ],
+    allowedAttributes: {
+      a: ["href", "name", "rel", "target"],
+      img: ["src", "alt", "width", "height"],
+      col: ["span", "width"],
+      td: ["colspan", "rowspan", "scope"],
+      th: ["colspan", "rowspan", "scope"],
+    },
+    allowedSchemes: ["http", "https", "mailto"],
+    allowedSchemesByTag: { img: ["http", "https"] },
+    allowProtocolRelative: false,
+    transformTags: {
+      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }, true),
+    },
+  });
+}
+
 function structureJournalContentHtml(content: string) {
   const withoutEmptyParagraphs = normalizeNonBreakingSpaces(content)
     .replace(/<p\b[^>]*>\s*(?:<br\s*\/?>\s*)*<\/p>/gi, "");
@@ -86,7 +110,6 @@ function toSummary(record: PublicJournalListRecord): JournalSummary {
     logoImage: safeExternalUrl(record.logo ?? null),
     subject: subject?.trim() || undefined,
     access: accessLabel(record.access_type),
-    publicationFrequency: record.publication_frequency ?? undefined,
     status: record.status,
     keywords: [],
   };
@@ -157,7 +180,7 @@ function getContentBlocks(
     return selectedEntries.map((entry, index) => ({
       id: `content-${index + 1}`,
       title: entry.title,
-      content: structureJournalContentHtml(entry.content_html),
+      content: sanitizeJournalHtml(structureJournalContentHtml(entry.content_html)),
       isHtml: true,
       seoTitle: entry.seo_title ?? undefined,
       seoDescription: entry.seo_description ?? undefined,
@@ -198,7 +221,7 @@ function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["p
     (result[id] ??= []).push({
       id: `${id}-${result[id].length + 1}`,
       title: policy.title,
-      content: normalizeNonBreakingSpaces(policy.content_html),
+      content: sanitizeJournalHtml(normalizeNonBreakingSpaces(policy.content_html)),
       isHtml: true,
     });
   });
@@ -256,7 +279,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     .map((instruction) => ({
       id: instruction.instruction_key,
       title: instruction.section_title,
-      content: normalizeNonBreakingSpaces(instruction.content_html),
+      content: sanitizeJournalHtml(normalizeNonBreakingSpaces(instruction.content_html)),
       isHtml: true,
     }));
   const instructionRouteIds = authorInstructions.map((instruction) =>
@@ -351,6 +374,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   return {
     id: record.slug,
     title: record.name,
+    publicationFrequency: record.publication_frequency ?? undefined,
     coverTheme: coverThemeFor(record.name),
     coverImage: safeExternalUrl(record.cover_image ?? null),
     logoImage: safeExternalUrl(record.logo ?? null),

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { Form } from "@/assets/forms";
 import PrimaryButton from "@/assets/buttons/primary-button";
 import Card from "@/assets/cards/Card";
 import InputField from "@/assets/textbox/InputField";
@@ -25,34 +26,50 @@ export default function AuthorInformationForm() {
       radius="lg"
       variant="outlined"
     >
-      <h2 className={styles.authorTitle} id="author-information-title">Unlock Your Research Potential</h2>
-      <form className={styles.authorForm} onSubmit={handleSubmit}>
-        <InputField
-          autoComplete="name"
-          inputSize="md"
-          label="Full Name *"
-          name="fullName"
-          placeholder="Enter your full name"
-          required
-        />
-        <InputField
-          autoComplete="email"
-          inputSize="md"
-          label="Email Address *"
-          name="email"
-          placeholder="Enter your e-mail address"
-          required
-          type="email"
-        />
-        <InputField
-          autoComplete="tel"
-          inputSize="md"
-          label="Phone Number *"
-          name="phone"
-          placeholder="111-222-3333"
-          required
-          type="tel"
-        />
+      <div className={styles.authorHeading}>
+        <h2 className={styles.authorTitle} id="author-information-title">Unlock Your Research Potential</h2>
+        <p className={styles.authorSubtitle}>
+          Find the right journal for your work and share your findings with the research community.
+        </p>
+      </div>
+      <Form className={styles.authorForm} onSubmit={handleSubmit}>
+        <div className={styles.authorFields}>
+          <InputField
+            autoComplete="name"
+            inputSize="md"
+            label="Full Name *"
+            name="fullName"
+            placeholder="Enter your full name"
+            required
+          />
+          <InputField
+            autoComplete="email"
+            inputSize="md"
+            label="Email Address *"
+            name="email"
+            placeholder="Enter your e-mail address"
+            required
+            type="email"
+          />
+          <InputField
+            autoComplete="tel"
+            inputSize="md"
+            label="Phone Number *"
+            name="phone"
+            placeholder="111-222-3333"
+            required
+            type="tel"
+          />
+          <InputField
+            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            className={styles.authorUploadField}
+            controlClassName={styles.authorUploadControl}
+            label="Upload Article *"
+            name="article"
+            required
+            type="file"
+          />
+        </div>
         <PrimaryButton
           className={styles.authorSubmit}
           leftIcon={null}
@@ -64,7 +81,7 @@ export default function AuthorInformationForm() {
           Submit Now
         </PrimaryButton>
         {message && <p aria-live="polite" className={styles.formMessage}>{message}</p>}
-      </form>
+      </Form>
     </Card>
   );
 }

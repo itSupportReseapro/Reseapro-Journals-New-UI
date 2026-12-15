@@ -23,7 +23,7 @@ export default function JournalCover({
           alt={`${title} journal cover`}
           className={styles.coverImage}
           fill
-          sizes={variant === "hero" ? "160px" : "239px"}
+          sizes={variant === "hero" ? "80px" : "239px"}
           src={coverImage}
           unoptimized
         />

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { Form } from "@/assets/forms";
 import PrimaryButton from "@/assets/buttons/primary-button";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import ArrowIconBlue from "@/assets/icons/button-icon/arrow-up-right.svg";
@@ -46,7 +47,7 @@ export default function SiteFooter({
 
           <div className={styles.subscribe}>
             <h2>{content.newsletterTitle}</h2>
-            <form className={styles.subscribeForm} onSubmit={handleSubscribe}>
+            <Form className={styles.subscribeForm} onSubmit={handleSubscribe}>
               <InputField
                 aria-label={content.newsletterPlaceholder}
                 className={styles.subscribeInput}
@@ -73,7 +74,7 @@ export default function SiteFooter({
               >
                 {content.newsletterButtonLabel}
               </PrimaryButton>
-            </form>
+            </Form>
             {subscriptionMessage ? <p aria-live="polite" className={styles.subscribeMessage}>{subscriptionMessage}</p> : null}
           </div>
         </div>

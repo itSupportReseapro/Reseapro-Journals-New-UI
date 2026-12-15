@@ -13,10 +13,10 @@
 }
 
 .hero {
-  width: 160px;
-  height: 227px;
-  flex-basis: 227px;
-  border-radius: 0;
+  width: 80px;
+  height: 80px;
+  flex-basis: 80px;
+  border-radius: 50%;
 }
 
 .coverImage {
@@ -30,13 +30,5 @@
     height: auto;
     flex-basis: auto;
     aspect-ratio: 239 / 326;
-  }
-}
-
-@media (max-width: 560px) {
-  .hero {
-    width: 160px;
-    height: 227px;
-    flex-basis: 227px;
   }
 }

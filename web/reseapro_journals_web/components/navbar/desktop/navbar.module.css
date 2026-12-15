@@ -238,7 +238,7 @@
   background: var(--color-f2f8ff);
 }
 
-.actions .submitButton {
+.submitButton {
   width: 168px;
   min-width: 168px;
   height: 36px;
@@ -254,12 +254,12 @@
   background: var(--0466c8);
 }
 
-.actions .submitButton:hover:not(:disabled) {
+.submitButton:hover:not(:disabled) {
   border-color: var(--color-0459ad);
   background: var(--color-0459ad);
 }
 
-.actions .submitButton > span:last-child {
+.submitButton > span:last-child {
   margin-left: 0;
 }
 

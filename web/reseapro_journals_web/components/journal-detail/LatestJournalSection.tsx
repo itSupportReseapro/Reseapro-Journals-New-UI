@@ -10,7 +10,7 @@ type LatestJournalSectionProps = {
 export default function LatestJournalSection({ articles }: LatestJournalSectionProps) {
   return (
     <section aria-labelledby="latest-journal-title" className={styles.section}>
-      <h2 className={styles.title} id="latest-journal-title">Latest Journal</h2>
+      <h2 className={styles.title} id="latest-journal-title">Recent Articles</h2>
       {articles?.length ? (
         <div className={styles.grid}>
           {articles.map((article) => (

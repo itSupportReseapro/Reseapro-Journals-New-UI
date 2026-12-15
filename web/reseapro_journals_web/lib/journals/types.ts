@@ -7,6 +7,7 @@ export type JournalCoverTheme =
 
 export type JournalMetricIcon =
   | "calendar"
+  | "publication-frequency"
   | "format"
   | "subject"
   | "language"
