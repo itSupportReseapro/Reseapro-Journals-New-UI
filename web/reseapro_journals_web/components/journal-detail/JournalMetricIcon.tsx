@@ -6,6 +6,7 @@ import FirstDecisionTimelineIcon from "@/assets/icons/journal-icon/first-decisio
 import FormatIcon from "@/assets/icons/journal-icon/format.svg";
 import LanguageIcon from "@/assets/icons/journal-icon/language.svg";
 import PublicationIcon from "@/assets/icons/journal-icon/publication.svg";
+import PublicationFrequencyIcon from "@/assets/icons/journal-icon/publication-frequency.svg";
 import AcceptanceToPublicationIcon from "@/assets/icons/journal-icon/acceptance-to-publication.svg";
 import ReviewIcon from "@/assets/icons/journal-icon/review.svg";
 import ReviewTimeIcon from "@/assets/icons/journal-icon/review-time.svg";
@@ -15,6 +16,7 @@ import type { JournalMetricIcon as JournalMetricIconName } from "@/lib/journals/
 
 const metricIcons = {
   calendar: CalendarIcon,
+  "publication-frequency": PublicationFrequencyIcon,
   format: FormatIcon,
   subject: SubjectIcon,
   language: LanguageIcon,
@@ -33,7 +35,7 @@ export default function JournalMetricIcon({
 }: {
   icon: JournalMetricIconName;
 }) {
-  const size = ["first-decision", "review-time", "submission-to-final", "acceptance-to-publication"].includes(icon) ? 44 : 24;
+  const size = 20;
 
   return <Image alt="" aria-hidden="true" height={size} src={metricIcons[icon]} width={size} />;
 }

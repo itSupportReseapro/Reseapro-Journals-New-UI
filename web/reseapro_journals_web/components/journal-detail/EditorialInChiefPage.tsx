@@ -8,7 +8,7 @@ import EmailIcon from "@/assets/icons/journal-icon/email.svg";
 import ArrowUpIcon from "@/assets/icons/button-icon/arrow-1.svg";
 import type { EditorialProfile, Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
-import JournalBreadcrumbs from "./JournalBreadcrumbs";
+import AuthorInformationForm from "./AuthorInformationForm";
 import JournalHero from "./JournalHero";
 import JournalNavigation from "./JournalNavigation";
 import styles from "./journal-detail.module.css";
@@ -32,15 +32,17 @@ export default function EditorialInChiefPage({ journal }: { journal: Journal }) 
   return (
     <>
       <main className={styles.page}>
-        <div className={styles.container}><JournalBreadcrumbs journalId={journal.id} section="Editorial in Chief" title={journal.title} /></div>
-        <JournalHero journal={journal} />
-        <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} />
+        <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} topBar />
+        <JournalHero breadcrumbSection="Editorial in Chief" journal={journal} />
         <div className={styles.container}>
-          <section className={styles.aboutSection} id="editorial-in-chief">
-            <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>Editorial in Chief</h1>
-            <p className={styles.editorIntro}>Our editorial board comprises distinguished experts committed to upholding the highest standards of peer-reviewed research.</p>
-            <div className={styles.editorProfileList}>{profiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />)}</div>
-          </section>
+          <div className={styles.sectionFormGrid}>
+            <section className={styles.aboutSection} id="editorial-in-chief">
+              <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>Editorial in Chief</h1>
+              <p className={styles.editorIntro}>Our editorial board comprises distinguished experts committed to upholding the highest standards of peer-reviewed research.</p>
+              <div className={styles.editorProfileList}>{profiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />)}</div>
+            </section>
+            <AuthorInformationForm />
+          </div>
         </div>
       </main>
       <SiteFooter />

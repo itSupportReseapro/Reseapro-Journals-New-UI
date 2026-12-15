@@ -1,7 +1,6 @@
 import Card from "@/assets/cards/Card";
-import type { JournalMetricIcon, JournalTimelineMetric } from "@/lib/journals/types";
+import type { JournalMetricIcon as JournalMetricIconName, JournalTimelineMetric } from "@/lib/journals/types";
 import JournalMetricIcon from "./JournalMetricIcon";
-import JournalMetricInfo from "./JournalMetricInfo";
 import styles from "./journal-detail.module.css";
 
 function timelineDetails(metric: JournalTimelineMetric) {
@@ -25,7 +24,7 @@ function timelineDetails(metric: JournalTimelineMetric) {
   return { label, description, icon: timelineIconForLabel(normalizedLabel) };
 }
 
-function timelineIconForLabel(normalizedLabel: string): JournalMetricIcon {
+function timelineIconForLabel(normalizedLabel: string): JournalMetricIconName {
   if (normalizedLabel.includes("acceptance to publication")) return "acceptance-to-publication";
   if (normalizedLabel.includes("submission to final decision")) return "submission-to-final";
   if (normalizedLabel.includes("review")) return "review-time";
@@ -35,14 +34,32 @@ function timelineIconForLabel(normalizedLabel: string): JournalMetricIcon {
 
 export default function JournalGlanceSection({
   publicationTimeline,
+  publicationFrequency,
+  subject,
 }: {
   publicationTimeline?: JournalTimelineMetric[];
+  publicationFrequency?: string;
+  subject?: string;
 }) {
-  const combinedMetrics = (publicationTimeline ?? []).map((metric) => ({
+  const journalMetrics = [
+    publicationFrequency?.trim() ? {
+      id: "publication-frequency",
+      label: "Publication frequency",
+      value: publicationFrequency.trim(),
+      icon: "publication-frequency" as const,
+    } : undefined,
+    subject?.trim() ? {
+      id: "subject",
+      label: "Subject",
+      value: subject.trim(),
+      icon: "subject" as const,
+    } : undefined,
+  ].filter((metric) => metric !== undefined);
+  const combinedMetrics = [...journalMetrics, ...(publicationTimeline ?? []).map((metric) => ({
     id: `timeline-${metric.id}`,
     ...timelineDetails(metric),
     value: `${metric.days} days`,
-  }));
+  }))];
   return (
     <section className={styles.dataSection} id="journal-glance">
       <h2 className={styles.sectionTitle}>Journal Glance</h2>
@@ -52,7 +69,7 @@ export default function JournalGlanceSection({
             {combinedMetrics.map((metric) => (
               <Card
                 as="article"
-                className={`${styles.metricCard} ${metric.label.trim().toLowerCase() === "submission to final decision" ? styles.metricCardSingleLine : ""}`}
+                className={styles.metricCard}
                 key={metric.id}
                 padding="sm"
                 radius="sm"
@@ -62,10 +79,9 @@ export default function JournalGlanceSection({
                   <JournalMetricIcon icon={metric.icon} />
                 </span>
                 <span className={styles.metricCopy}>
-                  <span className={`${styles.metricLabel} ${metric.label.trim().toLowerCase() === "submission to final decision" ? styles.metricLabelSingleLine : ""}`}>{metric.label}</span>
+                  <span className={styles.metricLabel}>{metric.label}</span>
                   {metric.value ? <strong className={styles.metricValue}>{metric.value}</strong> : null}
                 </span>
-                <JournalMetricInfo description={metric.description} title={metric.label} />
               </Card>
             ))}
           </div>

@@ -16,7 +16,7 @@
   flex-wrap: nowrap;
   width: 100%;
   max-width: 100%;
-  height: auto;
+  height: 484px;
   min-height: 17px;
   align-items: center;
   align-content: flex-start;
@@ -68,46 +68,89 @@
 }
 
 .heroBand {
-  height: 160px;
-  margin-top: 91px;
+  height: 145px;
   margin-inline: -24px;
-  background: var(--color-d9e9f9);
+  background: var(--color-e3f1ff);
 }
 
 .heroInner {
-  position: relative;
   display: flex;
-  width: min(var(--layout-container-width), calc(100% - 48px));
-  height: 100%;
-  align-items: center;
+  width: min(1140px, calc(100% - 48px));
+  height: 145px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding-block: 20px;
   margin-inline: auto;
 }
 
+.heroBreadcrumbs {
+  width: min(1140px, 100%);
+  height: 17px;
+  flex: 0 0 17px;
+  min-width: 0;
+}
+
+.heroBreadcrumbs .breadcrumbs {
+  width: 100%;
+  height: 17px;
+  min-height: 17px;
+  gap: 12px;
+  line-height: 17px;
+}
+
+.heroContent {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 80px;
+  align-items: center;
+  gap: 14px;
+}
+
 .heroCover {
-  position: absolute;
-  top: -67px;
-  left: 0;
+  display: flex;
+  width: 332px;
+  height: 484px;
+  flex: 0 0 80px;
+  overflow: hidden;
+  border-radius: 50%;
 }
 
 .heroDetails {
+  flex: 1 1 auto;
   min-width: 0;
-  margin-left: 184px;
 }
 
 .heroDetails h1 {
   color: var(--color-0068c9);
-  font: var(--font-weight-medium) var(--font-size-34)/var(--line-height-1-25) var(--font-family-heading);
+  font: 700 30px/1.2 var(--font-family-heading);
+}
+
+@media (min-width: 901px) {
+  .heroDetails h1 {
+    width: min(592px, 100%);
+    height: 34px;
+    overflow: hidden;
+    color: var(--0466c8);
+    font-size: 28px;
+    line-height: 34px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 .heroDetails p {
-  margin-top: var(--spacing-16);
-  color: var(--color-555);
-  font-size: var(--font-size-b1);
+  margin-top: 8px;
+  color: var(--4d4d4d);
+  font: var(--font-weight-regular) 16px/1.4 var(--font-family-body);
 }
 
 .openAccess {
   flex: 0 0 auto;
   margin-left: auto;
+  object-fit: contain;
 }
 
 .journalNav {
@@ -116,6 +159,56 @@
   border-bottom: 1px solid var(--color-dedede);
   background: var(--ffffff);
   box-shadow: 0 5px 14px var(--color-rgb-27-41-58-7);
+}
+
+.journalNavTopBar {
+  margin-top: -24px;
+}
+
+.journalNavTopBar .journalNavInner {
+  width: min(1140px, calc(100% - 48px));
+  min-height: 59px;
+  gap: 24px;
+}
+
+.journalNavTopBar .journalHomeLink {
+  justify-content: center;
+  margin-right: -12px;
+}
+
+.journalNavTopBar .journalHomeIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+@media (min-width: 901px) {
+  .journalNavTopBar .journalHomeIcon {
+    transform: translateY(-2px);
+  }
+}
+
+.journalNavTopBar .journalNavLink {
+  min-height: 59px;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.journalNavTopBar .activeJournalNavLink {
+  text-decoration: none;
+}
+
+.journalNavTopBar .journalNavDropdown {
+  height: 59px;
+}
+
+.journalNavTopBar .journalNavDropdown > summary {
+  height: 59px;
 }
 
 .mobileJournalMenuToggle {
@@ -145,6 +238,15 @@
   gap: var(--spacing-26);
   overflow: visible;
   margin-inline: auto;
+}
+
+.journalNavTopBar .journalSubmitButton {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.journalNavTopBar .journalSubmitButton:disabled {
+  opacity: 1;
 }
 
 .journalNavLink {
@@ -211,6 +313,18 @@
   text-decoration-skip-ink: auto;
 }
 
+@media (min-width: 901px) and (max-width: 1199px) {
+  .journalNavInner {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .journalNavInner::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .navCaret {
   width: 7px;
   height: 7px;
@@ -236,14 +350,60 @@
 
 .overviewGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 768px) 332px;
   align-items: start;
-  gap: var(--spacing-64);
+  gap: 40px;
   margin-top: var(--spacing-32);
 }
 
+.sectionFormGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  align-items: start;
+  gap: 40px;
+  margin-top: var(--spacing-32);
+}
+
+.sectionFormGrid > .authorCard {
+  position: sticky;
+  top: var(--spacing-16);
+}
+
 .aboutSection {
+  width: 768px;
+  max-width: 100%;
   min-width: 0;
+}
+
+.aboutIntroFlow {
+  min-width: 0;
+}
+
+.aboutIntroFlow::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
+.aboutJournalImage {
+  display: block;
+  float: left;
+  width: 120px;
+  height: 171px;
+  margin: 0 14px 8px 0;
+  object-fit: cover;
+}
+
+.aboutJournalImageLogo {
+  object-fit: contain;
+}
+
+.aboutSection .aboutIntroFlow .sectionTitle {
+  width: calc(100% - 134px);
+  margin: 0 0 8px 134px;
+  padding-bottom: 8px;
+  color: var(--0466c8);
+  font: 700 20px/120% var(--font-family-heading);
 }
 
 .sectionTitle {
@@ -346,7 +506,44 @@
 .richHtml {
   min-width: 0;
   max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.richHtml :global(.journalTableScroll) {
+  width: 100%;
+  max-width: 100%;
+  margin-block: var(--spacing-12);
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.richHtml :global(.journalTableScroll table) {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  border-collapse: collapse;
+}
+
+.richHtml :global(th),
+.richHtml :global(td) {
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-dedede);
+  vertical-align: top;
+}
+
+.richHtml :global(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.richHtml :global(img),
+.richHtml :global(video),
+.richHtml :global(iframe) {
+  height: auto;
+  max-width: 100%;
 }
 
 .richHtml :global(a),
@@ -417,6 +614,41 @@
   margin: 0 0 var(--spacing-8);
 }
 
+.aboutJournalCopy {
+  margin-bottom: var(--spacing-8);
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.aboutJournalCopy :global(p) {
+  margin-bottom: var(--spacing-8);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.aboutJournalCopy :global(*) {
+  line-height: inherit;
+  text-align: justify;
+  vertical-align: middle;
+}
+
+.aboutIntroFlow .richHtml {
+  overflow: visible;
+}
+
+.aboutIntroFlow .richHtml :global(table) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .aboutCopy :global(p:empty) {
   display: none;
 }
@@ -479,12 +711,12 @@
 
 .authorCard.authorCard {
   display: flex;
-  width: 400px;
+  width: 332px;
   max-width: 100%;
-  height: 449px;
+  height: 484px;
   flex-direction: column;
-  gap: 24px;
-  padding: 24px;
+  gap: 20px;
+  padding: 20px;
   border: 1.5px solid #e1e1e1;
   border-radius: 8px;
   background: #ffffff;
@@ -492,15 +724,33 @@
 }
 
 .authorTitle {
-  width: 352px;
-  height: 29px;
+  width: 292px;
+  height: 24px;
   opacity: 1;
   color: #0466c8;
   font-family: "cardo", "cardo Fallback";
-  font-size: 24px;
+  font-size: 20px;
   font-style: normal;
   font-weight: 700;
   line-height: 120%;
+  letter-spacing: 0;
+}
+
+.authorHeading {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.authorSubtitle {
+  width: 100%;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%;
   letter-spacing: 0;
 }
 
@@ -513,37 +763,100 @@
 
 .authorForm {
   display: flex;
-  width: 352px;
+  width: 100%;
   max-width: 100%;
-  height: 348px;
+  height: auto;
   flex-direction: column;
-  gap: 24px;
+  gap: 8px;
   margin-top: 0;
   opacity: 1;
 }
 
-.authorForm > div > label {
-  color: var(--color-505050);
-  font-weight: var(--font-weight-semibold);
+.authorFields {
+  display: flex;
+  width: 292px;
+  max-width: 100%;
+  height: 292px;
+  flex-direction: column;
+  gap: 0;
 }
 
-.authorForm > div > div {
-  width: 352px;
+.authorFields > div + div {
+  margin-top: 4px;
+}
+
+.authorFields > div > label {
+  color: var(--color-505050);
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: 0;
+}
+
+.authorFields > div > div {
+  width: 292px;
   max-width: 100%;
-  height: 48px;
-  min-height: 48px;
-  padding: 10px 12px;
-  gap: 10px;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  gap: 4px;
   border-radius: 4px;
   border-width: 1px;
   opacity: 1;
 }
 
-.authorSubmit {
+.authorUploadControl.authorUploadControl {
+  position: relative;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-color: #dbdbdb;
+  border-radius: 4px;
+}
+
+.authorUploadControl.authorUploadControl::after {
+  position: absolute;
+  inset: 0 12px 0 12px;
+  display: flex;
+  align-items: center;
+  padding-right: 22px;
+  color: #b6b6b6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 2v8m0-8L4.667 5.333M8 2l3.333 3.333M14 10v2.667A1.333 1.333 0 0 1 12.667 14H3.333A1.333 1.333 0 0 1 2 12.667V10' stroke='%234D4D4D' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  content: "Choose a file or drag & drop it here.";
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.authorUploadControl input[type="file"] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   width: 100%;
-  height: 48px;
-  min-height: 48px;
-  margin-top: 2px;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.authorUploadControl:focus-within::after {
+  color: #777;
+}
+
+.authorSubmit {
+  width: 292px;
+  max-width: 100%;
+  height: 40px;
+  min-height: 40px;
+  gap: 8px;
+  padding: 8px 16px;
+  border-width: 1px;
+  border-radius: 4px;
+  background-color: #0466c8;
 }
 
 .formMessage {
@@ -554,11 +867,11 @@
 }
 
 .dataSection {
-  margin-top: 60px;
+  margin-top: 32px;
 }
 
 .dataSection .sectionTitle {
-  font: 700 32px/51px var(--font-family-heading);
+  font: 700 20px/120% var(--font-family-heading);
 }
 
 .instructionsSection {
@@ -657,19 +970,54 @@ a.indexingItem:hover {
 
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--spacing-24);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .metricCard.metricCard {
   display: flex;
   min-width: 0;
-  min-height: 84px;
+  width: 100%;
+  height: 97px;
+  min-height: 97px;
+  flex-direction: column;
   align-items: center;
-  gap: var(--spacing-12);
-  padding: var(--spacing-10) var(--spacing-12);
-  border-color: var(--color-dedede);
-  border-radius: var(--radius-md);
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-color: #dbdbdb;
+  border-radius: var(--radius-sm);
+}
+
+.metricIconWrap {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+}
+
+.metricCopy {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.metricLabel {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  color: #949494;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 140%;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .metricCardSingleLine.metricCardSingleLine {
@@ -678,42 +1026,23 @@ a.indexingItem:hover {
   padding-left: 8px;
 }
 
-.metricIconWrap {
-  display: grid;
-  width: 50px;
-  height: 50px;
-  flex: 0 0 50px;
-  place-items: center;
-}
-
-.metricCopy {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.metricLabel {
-  overflow: hidden;
-  color: var(--color-999);
-  font-size: var(--font-size-b3);
-  line-height: var(--line-height-1-25);
-  text-overflow: ellipsis;
-}
-
 .metricLabelSingleLine {
-  overflow: visible;
+  overflow: hidden;
   white-space: nowrap;
-  text-overflow: clip;
+  text-overflow: ellipsis;
 }
 
 .metricValue {
   overflow: hidden;
   color: var(--color-555);
-  font-size: var(--font-size-15);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-1-25);
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
   text-overflow: ellipsis;
 }
 
@@ -772,8 +1101,14 @@ a.indexingItem:hover {
 .metricInfoTooltip p {
   margin: 4px 0 0;
   color: var(--color-555);
-  font-size: var(--font-size-b2);
-  line-height: var(--line-height-1-5);
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
 }
 
 .unavailablePage {
@@ -906,6 +1241,8 @@ a.indexingItem:hover {
   font-size: var(--journal-paragraph-font-size);
   font-weight: var(--journal-paragraph-font-weight);
   line-height: var(--journal-paragraph-line-height);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .policyHtml :global(h1),
@@ -923,12 +1260,35 @@ a.indexingItem:hover {
 
 .policyHtml :global(ul),
 .policyHtml :global(ol) {
-  margin: 0 0 var(--spacing-16);
-  padding-left: var(--spacing-24);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 var(--spacing-8);
+  padding: 0;
+  list-style: none !important;
+}
+
+.policyHtml :global(li)::marker {
+  content: "";
 }
 
 .policyHtml :global(li) {
-  margin-bottom: var(--spacing-4);
+  position: relative;
+  max-width: 100%;
+  min-height: 24px;
+  margin: 0 0 var(--spacing-8);
+  padding: 2px 0 2px 32px;
+  overflow-wrap: anywhere;
+}
+
+.policyHtml :global(li)::before {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: url("/tik-mark.svg") center / contain no-repeat;
+  content: "";
 }
 
 .policyHtml :global(a) {
@@ -1048,12 +1408,21 @@ a.indexingItem:hover {
     gap: var(--spacing-32);
   }
 
+  .sectionFormGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-32);
+  }
+
+  .sectionFormGrid > .authorCard {
+    position: static;
+  }
+
   .authorCard {
     justify-self: center;
   }
 
   .metricsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .heroDetails h1 {
@@ -1112,6 +1481,16 @@ a.indexingItem:hover {
     gap: 0;
   }
 
+  .journalNavTopBar .journalNavInner {
+    width: 100%;
+    min-height: 0;
+    gap: 0;
+  }
+
+  .journalNavTopBar .journalHomeLink {
+    margin-right: 0;
+  }
+
   .journalNavOpen .journalNavInner {
     display: flex;
     border-bottom: 1px solid var(--color-dedede);
@@ -1124,9 +1503,27 @@ a.indexingItem:hover {
     white-space: normal;
   }
 
+  .journalNavTopBar .journalNavLink {
+    min-height: 45px;
+  }
+
+  .journalNavTopBar .journalSubmitButton {
+    width: calc(100% - 40px);
+    min-width: 0;
+    min-height: 45px;
+    justify-content: space-between;
+    margin: 8px 20px 12px;
+    padding-inline: 14px;
+  }
+
   .journalNavDropdown {
     display: block;
     width: 100%;
+    height: auto;
+  }
+
+  .journalNavTopBar .journalNavDropdown,
+  .journalNavTopBar .journalNavDropdown > summary {
     height: auto;
   }
 
@@ -1182,27 +1579,45 @@ a.indexingItem:hover {
 
   .heroBand {
     height: auto;
-    min-height: 227px;
-    margin-top: var(--spacing-40);
+    min-height: 0;
+    margin-top: 0;
   }
 
   .heroInner {
-    min-height: 227px;
-    padding: var(--spacing-20) 0 var(--spacing-20) 140px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px 20px;
+  }
+
+  .heroBreadcrumbs {
+    align-self: stretch;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
   }
 
   .heroCover {
-    top: 50%;
-    transform: translateY(-50%);
+    width: 80px;
+    height: 80px;
+    flex-basis: 80px;
   }
 
   .heroDetails {
-    margin-left: var(--spacing-20);
+    width: 100%;
+    flex: 0 1 auto;
+    margin-left: 0;
+    text-align: center;
   }
 
   .heroDetails h1 {
     font-family: var(--font-family-heading);
-    font-size: 24px;
+    font-size: 20px;
     font-style: normal;
     font-weight: 700;
     line-height: 120%;
@@ -1211,8 +1626,9 @@ a.indexingItem:hover {
   }
 
   .openAccess {
-    width: 105px;
+    width: 98px;
     height: auto;
+    margin: 0 auto;
   }
 
   .overviewGrid {
@@ -1268,6 +1684,10 @@ a.indexingItem:hover {
     box-shadow: none;
   }
 
+  .journalNavTopBar {
+    margin-top: -18px;
+  }
+
   .breadcrumbs {
     width: 100%;
     flex-wrap: nowrap;
@@ -1310,52 +1730,18 @@ a.indexingItem:hover {
     white-space: nowrap;
   }
 
-  .heroBand {
-    height: 372px;
-    min-height: 372px;
-    margin-top: var(--spacing-32);
-  }
-
-  .heroInner {
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--spacing-20);
-    padding: 20px;
-  }
-
-  .heroCover {
-    position: relative;
-    top: auto;
-    left: auto;
-    align-self: center;
-    margin-inline: auto;
-    width: 160px;
-    height: 180px;
-    transform: scale(0.8);
-    transform-origin: top center;
-  }
-
-  .heroDetails {
-    width: 100%;
-    margin-left: 0;
-    text-align: center;
-  }
-
   .heroDetails h1 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .heroDetails p {
-    margin-top: 9px;
+    margin-top: 6px;
     font-size: var(--font-size-b2);
   }
 
   .openAccess {
     width: 98px;
-    margin: -8px auto 0;
+    margin: 0 auto;
   }
 
   .sectionTitle {
@@ -1374,6 +1760,10 @@ a.indexingItem:hover {
     gap: var(--spacing-20);
   }
 
+  .authorCard.authorCard {
+    height: auto;
+  }
+
   .authorTitle {
     width: 100%;
     height: auto;
@@ -1384,8 +1774,12 @@ a.indexingItem:hover {
     height: auto;
   }
 
+  .authorSubtitle {
+    height: auto;
+  }
+
   .metricsGrid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-12);
   }
 

@@ -6,12 +6,11 @@ import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   IconButton,
-  PrimaryButton,
   SecondaryButton,
 } from "@/assets/buttons";
+import { Form } from "@/assets/forms";
 import { InputField } from "@/assets/textbox";
 import { VerticalDivider } from "@/assets/dividers";
-import SubmitArrowIcon from "@/assets/icons/navbar-icon/arrow-up-right.svg";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
 import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
 import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
@@ -22,6 +21,7 @@ import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import MobileMenuDrawer from "./MobileMenuDrawer";
 import NavEntry from "./NavEntry";
+import SubmitManuscriptButton from "./SubmitManuscriptButton";
 import styles from "./navbar.module.css";
 import type { NavbarItem, NavbarProps } from "./types";
 
@@ -53,12 +53,9 @@ export default function Navbar({
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
   const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    setOpenDropdownId(null);
-  }, [pathname]);
+  const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent | TouchEvent) {
@@ -68,7 +65,7 @@ export default function Navbar({
       }
 
       if (!navbarRef.current?.contains(target)) {
-        setOpenDropdownId(null);
+        setOpenDropdown((current) => ({ ...current, id: null }));
       }
     }
 
@@ -81,6 +78,8 @@ export default function Navbar({
     };
   }, []);
 
+  const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
+
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     if (onSearch) {
       event.preventDefault();
@@ -91,6 +90,8 @@ export default function Navbar({
   function navigateTo(href?: string) {
     if (href) window.location.assign(href);
   }
+
+  if (isJournalDetailRoute) return null;
 
   return (
     <header className={styles.navbar} ref={navbarRef}>
@@ -120,9 +121,9 @@ export default function Navbar({
                         isOpen={openDropdownId === dropdownId}
                         item={item}
                         onDropdownToggle={(isOpen) => {
-                          setOpenDropdownId(isOpen ? dropdownId : null);
+                          setOpenDropdown({ pathname, id: isOpen ? dropdownId : null });
                         }}
-                        onLinkClick={() => setOpenDropdownId(null)}
+                        onLinkClick={() => setOpenDropdown({ pathname, id: null })}
                       />
                     </span>
                     <VerticalDivider className={styles.navDivider} />
@@ -159,15 +160,10 @@ export default function Navbar({
             >
               {loginLabel}
             </SecondaryButton>
-            <PrimaryButton
-              className={styles.submitButton}
-              leftIcon={null}
+            <SubmitManuscriptButton
               onClick={() => navigateTo(submitHref)}
-              rightIcon={<Image src={SubmitArrowIcon} width={20} height={20} alt="" />}
-              size="md"
-            >
-              {submitLabel}
-            </PrimaryButton>
+              label={submitLabel}
+            />
           </div>
 
           <div className={styles.mobileActions}>
@@ -212,7 +208,7 @@ export default function Navbar({
         inert={!searchOpen}
       >
         <div className={styles.searchPanelInner}>
-          <form action="/search" className={styles.searchForm} method="get" onSubmit={handleSearchSubmit}>
+          <Form action="/search" className={styles.searchForm} method="get" onSubmit={handleSearchSubmit}>
             <InputField
               aria-label={searchPlaceholder}
               className={styles.searchInput}
@@ -246,7 +242,7 @@ export default function Navbar({
             >
               <Image src={CloseIcon} width={13} height={13} alt="" aria-hidden="true" />
             </button>
-          </form>
+          </Form>
         </div>
       </div>
     </header>

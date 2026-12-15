@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { Form } from "@/assets/forms";
 import { JournalCard } from "@/assets/cards";
 import { IconButton, PrimaryButton } from "@/assets/buttons";
 import { InputField, SelectField } from "@/assets/textbox";
 import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import SiteFooter from "@/components/site-footer/SiteFooter";
-import NotFoundPage from "@/components/not-found/NotFoundPage";
 import { useJournals } from "@/hooks/journals/useJournals";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
@@ -53,10 +53,6 @@ export default function AllJournalsPage({
   const filteredJournals = page.data.filter((journal) =>
     selectedLetter === "All" || journal.title.trim().toUpperCase().startsWith(selectedLetter),
   );
-  if (page.error || (!page.loading && filteredJournals.length === 0)) {
-    return <NotFoundPage />;
-  }
-
   const journalGroups = Object.entries(
     filteredJournals.reduce<Record<string, JournalSummary[]>>((groups, journal) => {
       const letter = journal.title.trim().charAt(0).toUpperCase();
@@ -76,7 +72,7 @@ export default function AllJournalsPage({
         <div className={styles.container}>
           <header className={styles.searchSection}>
             <h1>Showing {page.pagination.total} Journals</h1>
-            <form className={styles.searchForm} onSubmit={handleSearch} role="search">
+            <Form className={styles.searchForm} onSubmit={handleSearch} role="search">
               <label className={styles.searchLabel} htmlFor="journal-search">Search Journals</label>
               <div className={styles.searchControls}>
                 <div className={styles.inputWrap}>
@@ -107,7 +103,7 @@ export default function AllJournalsPage({
                   Find Journal
                 </PrimaryButton>
               </div>
-            </form>
+            </Form>
 
             <nav className={styles.alphabet} aria-label="Filter journals by first letter">
               {alphabet.map((letter) => (
@@ -127,6 +123,10 @@ export default function AllJournalsPage({
               ))}
             </nav>
           </header>
+
+          {page.error ? (
+            <p className={styles.emptyState} role="alert">We couldn&apos;t load the journal list. Please try again.</p>
+          ) : null}
 
           {initialPage.source === "api" ? (
             <details className={styles.filtersDisclosure}>
@@ -202,6 +202,8 @@ export default function AllJournalsPage({
             </section>
           ) : page.loading ? (
             <p className={styles.emptyState} role="status">Loading journals...</p>
+          ) : !page.error ? (
+            <p className={styles.emptyState} role="status">No journals found. Try changing your search or filters.</p>
           ) : null}
 
           {page.loading && page.data.length > 0 ? <p className={styles.loadingStatus} role="status">Updating journal results...</p> : null}

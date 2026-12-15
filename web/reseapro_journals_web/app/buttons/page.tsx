@@ -12,6 +12,7 @@ import {
   TertiaryRightIcon,
 } from "@/assets/buttons";
 import { Card } from "@/assets/cards";
+import { Form } from "@/assets/forms";
 import { InputField } from "@/assets/textbox";
 import AdvancedSearchIcon from "@/assets/icons/button-icon/advanced-search.svg";
 import ArrowRightIcon from "@/assets/icons/button-icon/arrow-right.svg";
@@ -343,6 +344,37 @@ export default function ButtonsPage() {
               statusMessage="Field is checking or fetching data"
             />
           </article>
+        </div>
+      </section>
+      <section className={styles.inputSection} aria-labelledby="form-component-title">
+        <div className={styles.inputSectionHeading}>
+          <p className={styles.eyebrow}>Reusable form shell</p>
+          <h2 id="form-component-title">Form Component</h2>
+        </div>
+        <p className={styles.cardSectionDescription}>
+          Use the shared Form to wrap feature-specific fields and submit actions. It accepts native form attributes;
+          fields, layout, and submission behavior remain configurable by each feature.
+        </p>
+        <div className={styles.cardPreviewGrid}>
+          <Card as="article" variant="outlined" padding="lg" radius="md">
+            <p className={styles.cardPreviewVariant}>Live example</p>
+            <Form action="/buttons" method="get">
+              <InputField
+                label="Search example"
+                name="q"
+                placeholder="Enter a search term"
+                type="search"
+              />
+              <div style={{ marginTop: "var(--spacing-16)" }}>
+                <PrimaryButton type="submit">Submit form</PrimaryButton>
+              </div>
+            </Form>
+          </Card>
+          <Card as="article" variant="outlined" padding="lg" radius="md">
+            <p className={styles.cardPreviewVariant}>Component</p>
+            <h3>Form</h3>
+            <p>Import from <code>@/assets/forms</code> and compose it with shared fields and buttons.</p>
+          </Card>
         </div>
       </section>
       <section className={styles.cardSection} aria-labelledby="card-shell-title">

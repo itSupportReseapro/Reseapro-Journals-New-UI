@@ -3,6 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
+import JournalHomeIcon from "@/assets/icons/journal-icon/home.svg";
+import SubmitManuscriptButton from "@/components/navbar/desktop/SubmitManuscriptButton";
 import DropdownMenuItem from "@/assets/links/DropdownMenuItem";
 import type { JournalNavigationItem } from "@/lib/journals/types";
 import styles from "./journal-detail.module.css";
@@ -22,23 +25,25 @@ function closeDropdownsOutsideTarget(nav: HTMLElement | null, target: EventTarge
 
 const defaultItems: JournalNavigationItem[] = [
   { id: "journal-home", label: "Journal Home", href: "#journal-top" },
-  { id: "journal-highlights", label: "Journal Highlight", href: "#journal-highlights" },
-  { id: "aim-scope", label: "Aim & Scope", href: "#about-journal" },
+  { id: "journal-highlights", label: "Journal Highlights", href: "#journal-highlights" },
+  { id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" },
   { id: "editorial-panel", label: "Editorial Panel", href: "#editorial-panel" },
-  { id: "author-instruction", label: "Author Instruction", href: "#author-information" },
-  { id: "article-in-press", label: "Article in press", href: "#journal-indexing" },
-  { id: "archive", label: "Archive", href: "#journal-indexing" },
-  { id: "publication-policies", label: "Publication Policies", href: "#about-journal" },
+  { id: "author-instruction", label: "Author Instructions", href: "#author-instruction" },
+  { id: "article-in-press", label: "Article in Press", href: "#article-in-press" },
+  { id: "archive", label: "Archive", href: "#archive" },
+  { id: "publication-policies", label: "Publication Policies", href: "#publication-policies" },
 ];
 
 export default function JournalNavigation({
   items = [],
   journalId,
   activeId = "journal-home",
+  topBar = false,
 }: {
   items?: JournalNavigationItem[];
   journalId?: string;
   activeId?: string;
+  topBar?: boolean;
 }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -49,6 +54,7 @@ export default function JournalNavigation({
     const children = backendItems.get(item.id)?.children;
     const hydratedItem = {
       ...item,
+      label: backendItems.get(item.id)?.label || item.label,
       hasDropdown: Boolean(children?.length),
       children: children?.length ? children : undefined,
     };
@@ -56,8 +62,8 @@ export default function JournalNavigation({
     if (!journalId) return hydratedItem;
 
     const routeForChild = (id: string) => {
-      if (id === "editorial-in-chief") return `/journals/${journalId}/editorial-panel/editorial-in-chief`;
-      if (id === "editorial-board") return `/journals/${journalId}/editorial-panel/editorial-board`;
+      if (id === "editorial-in-chief") return `/journals/${encodeURIComponent(journalId)}/editorial-panel/editorial-in-chief`;
+      if (id === "editorial-board") return `/journals/${encodeURIComponent(journalId)}/editorial-panel/editorial-board`;
       if (item.id === "editorial-panel") return `/journals/${encodeURIComponent(journalId)}/editorial-panel/${encodeURIComponent(id)}`;
       if (item.id === "author-instruction") return `/journals/${encodeURIComponent(journalId)}/author-instruction/${encodeURIComponent(id)}`;
       if (item.id === "publication-policies") return `/journals/${encodeURIComponent(journalId)}/publication-policies/${encodeURIComponent(id)}`;
@@ -65,19 +71,36 @@ export default function JournalNavigation({
       return undefined;
     };
 
+    const sectionRoute: Record<string, string> = {
+      "journal-home": `/journals/${encodeURIComponent(journalId)}`,
+      "aim-scope": `/journals/${encodeURIComponent(journalId)}/aim-and-scope`,
+      "editorial-panel": `/journals/${encodeURIComponent(journalId)}/editorial-panel`,
+      "article-in-press": `/journals/${encodeURIComponent(journalId)}/article-in-press`,
+      archive: `/journals/${encodeURIComponent(journalId)}/archive`,
+    };
+
     return {
       ...hydratedItem,
-      href: hydratedItem.id === "journal-home"
-        ? `/journals/${journalId}`
-        : hydratedItem.id === "aim-scope"
-          ? `/journals/${journalId}/aim-and-scope`
-          : hydratedItem.href,
+      href: sectionRoute[hydratedItem.id] ?? hydratedItem.href,
       children: hydratedItem.children?.map((child) => ({
         ...child,
         href: routeForChild(child.id) || child.href,
       })),
     };
   });
+  const currentRouteActiveId = (() => {
+    if (!journalId || !pathname) return activeId;
+    const base = `/journals/${encodeURIComponent(journalId)}`;
+    if (pathname === base) return "journal-home";
+    if (pathname.startsWith(`${base}/aim-and-scope`)) return "aim-scope";
+    if (pathname.startsWith(`${base}/highlights/`)) return "journal-highlights";
+    if (pathname.startsWith(`${base}/editorial-panel`)) return "editorial-panel";
+    if (pathname.startsWith(`${base}/author-instruction/`)) return "author-instruction";
+    if (pathname.startsWith(`${base}/publication-policies/`)) return "publication-policies";
+    if (pathname.startsWith(`${base}/article-in-press`)) return "article-in-press";
+    if (pathname.startsWith(`${base}/archive`)) return "archive";
+    return activeId;
+  })();
 
   useEffect(() => {
     const handleDocumentPointerDown = (event: PointerEvent) => {
@@ -91,7 +114,7 @@ export default function JournalNavigation({
   return (
     <nav
       aria-label="Journal navigation"
-      className={`${styles.journalNav} ${mobileMenuOpen ? styles.journalNavOpen : ""}`}
+      className={`${styles.journalNav} ${topBar ? styles.journalNavTopBar : ""} ${mobileMenuOpen ? styles.journalNavOpen : ""}`}
       onPointerDownCapture={(event) => {
         closeDropdownsOutsideTarget(navRef.current, event.target);
       }}
@@ -111,7 +134,7 @@ export default function JournalNavigation({
       </button>
       <div className={styles.journalNavInner} id="journal-navigation-items">
         {navigationItems.map((item) => {
-          const isActive = item.id === activeId
+          const isActive = item.id === currentRouteActiveId
             || Boolean(item.children?.some((child) => child.href && pathname === child.href));
 
           return item.hasDropdown && item.children?.length ? (
@@ -139,17 +162,33 @@ export default function JournalNavigation({
             </details>
           ) : (
             <Link
-              aria-current={item.id === activeId ? "page" : undefined}
-              className={`${styles.journalNavLink} ${isActive ? styles.activeJournalNavLink : ""}`}
+              aria-label={item.id === "journal-home" ? item.label : undefined}
+              aria-current={item.id === currentRouteActiveId ? "page" : undefined}
+              className={`${styles.journalNavLink} ${item.id === "journal-home" ? styles.journalHomeLink : ""} ${isActive ? styles.activeJournalNavLink : ""}`}
               href={item.href || "#journal-top"}
               key={item.id}
               onClick={() => setMobileMenuOpen(false)}
             >
-              {item.label}
+              {item.id === "journal-home" ? (
+                <Image
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.journalHomeIcon}
+                  height={16}
+                  src={JournalHomeIcon}
+                  width={16}
+                />
+              ) : item.label}
               {item.hasDropdown ? <span aria-hidden="true" className={styles.navCaret} /> : null}
             </Link>
           );
         })}
+        {topBar ? (
+          <SubmitManuscriptButton
+            className={styles.journalSubmitButton}
+            disabled
+          />
+        ) : null}
       </div>
     </nav>
   );

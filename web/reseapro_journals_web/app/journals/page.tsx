@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
 import AllJournalsPage from "./page-client";
+import { connection } from "next/server";
 import { getJournalListing } from "@/lib/journals/journal-service";
 import { isJournalApiConfigured } from "@/lib/journals/public-api";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
@@ -18,6 +18,8 @@ const initialQuery: JournalListQuery = {
 };
 
 export default async function JournalsPage() {
+  await connection();
+  let initialError: string | undefined;
   let initialPage: JournalPage<JournalSummary> = {
     data: [],
     pagination: { total: 0, limit: initialQuery.limit ?? 100, offset: 0 },
@@ -26,15 +28,16 @@ export default async function JournalsPage() {
 
   try {
     initialPage = await getJournalListing(initialQuery);
-  } catch {
-    notFound();
+  } catch (error) {
+    console.error("[journals] Failed to load the public journal listing:", error);
+    initialError = "We couldn't load the journal list. Please try again.";
   }
-  if (initialPage.data.length === 0) notFound();
 
   return (
     <AllJournalsPage
       initialPage={initialPage}
       initialQuery={initialQuery}
+      initialError={initialError}
     />
   );
 }
