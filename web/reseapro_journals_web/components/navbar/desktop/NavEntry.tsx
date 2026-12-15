@@ -10,11 +10,13 @@ import type { NavbarItem } from "./types";
 export default function NavEntry({
   item,
   isOpen = false,
+  groupName,
   onDropdownToggle,
   onLinkClick,
 }: {
   item: NavbarItem;
   isOpen?: boolean;
+  groupName?: string;
   onDropdownToggle?: (isOpen: boolean) => void;
   onLinkClick?: () => void;
 }) {
@@ -31,6 +33,7 @@ export default function NavEntry({
     return (
       <details
         className={styles.dropdown}
+        name={groupName}
         onToggle={(event) => onDropdownToggle?.(event.currentTarget.open)}
         open={isOpen}
       >

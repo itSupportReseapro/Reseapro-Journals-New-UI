@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import JournalContentPage from "@/components/journal-detail/JournalContentPage";
+import WorldBankClassificationTable from "@/components/journal-detail/WorldBankClassificationTable";
 import { getJournalByIdentifier } from "@/lib/journals/journal-service";
 
 function normalizeInstructionId(value: string) {
@@ -18,6 +19,17 @@ export default async function AuthorInstructionPage({
   const { journalId, instructionId } = await params;
   const journal = await getJournalByIdentifier(journalId);
   if (!journal) notFound();
+
+  if (instructionId === "classification-of-countries-according-to-the-world-bank") {
+    return (
+      <JournalContentPage
+        journal={journal}
+        title="Classification of Countries According to the World Bank"
+        activeId="author-instruction"
+        contentNode={<WorldBankClassificationTable />}
+      />
+    );
+  }
 
   const instructionBlocks = journal.authorInstructions ?? [];
   const selectedInstruction = instructionBlocks.find((block) =>

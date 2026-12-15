@@ -118,6 +118,7 @@ export default function Navbar({
                     <span className={styles.navItemSlot}>
                       <NavEntry
                         isOpen={openDropdownId === dropdownId}
+                        groupName="desktop-navbar-dropdown"
                         item={item}
                         onDropdownToggle={(isOpen) => {
                           setOpenDropdownId(isOpen ? dropdownId : null);

@@ -67,7 +67,7 @@
   color: var(--ffffff);
   font-size: var(--font-size-b2);
   font-weight: var(--font-weight-regular);
-  line-height: 20px;
+  line-height: 19.6px;
 }
 
 .subscribe h2,
@@ -76,13 +76,16 @@
   font-family: var(--font-family-heading);
   font-size: var(--font-size-h5);
   font-weight: 700;
-  line-height: 120%;
+  line-height: 19.2px;
 }
 
 .section h3 {
   width: 186px;
   min-height: 24px;
-  font-size: 20px;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
   vertical-align: middle;
 }
 
@@ -163,7 +166,7 @@
   border-radius: var(--radius-sm);
   font-size: var(--font-size-b2);
   font-weight: var(--font-weight-medium);
-  line-height: 140%;
+  line-height: 19.6px;
   text-align: center;
 }
 
@@ -311,7 +314,7 @@
   color: var(--ffffff);
   font-size: var(--font-size-b2);
   font-weight: var(--font-weight-medium);
-  line-height: 140%;
+  line-height: 19.6px;
   text-decoration: none;
 }
 
@@ -342,10 +345,11 @@
 }
 
 .sectionText {
-  color: var(--color-f0f0f0);
-  font-size: var(--font-size-b1);
-  font-weight: var(--font-weight-regular);
-  line-height: 22px;
+  color: var(--ffffff);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
+  line-height: 19.6px;
   white-space: pre-line;
 }
 
@@ -361,15 +365,17 @@
   gap: 20px;
   padding-top: 0;
   color: var(--ffffff);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-b2);
-  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+  line-height: 19.6px;
 }
 
 .bottom > span {
   width: max-content;
   height: 20px;
   font-weight: var(--font-weight-regular);
-  line-height: 140%;
+  line-height: 19.6px;
 }
 
 .legalLinks {
@@ -448,7 +454,7 @@
 
   .sectionText {
     font-size: var(--font-size-b2);
-    line-height: var(--line-height-1-6);
+    line-height: 19.6px;
   }
 
   .bottom {
@@ -550,9 +556,11 @@
   }
 
   .columns {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     row-gap: 20px;
-    padding: 22px 0 24px;
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+    padding: 20px 20px;
   }
 
   .column {
@@ -569,23 +577,32 @@
   }
 
   .sectionContent {
-    grid-column: 1;
+    grid-column: 2;
     gap: 0;
+    margin-top: 0;
+    align-self: start;
   }
 
-  .section > [data-footer-section="Further Information"] { order: 1; }
-  .section > [data-footer-section="Roles and Responsibility"] { order: 2; }
-  .section > [data-footer-section="Follow Us"] { order: 3; }
-  .section > [data-footer-section="E-mail"] { order: 4; }
-  .section > [data-footer-section="Contact"] { order: 5; }
-  .section > [data-footer-section="Office Address"] { order: 6; }
+  .section > h3[data-footer-section="Further Information"] { order: 1; }
+  .section > h3[data-footer-section="Roles and Responsibility"] { order: 3; }
+  .section > h3[data-footer-section="Follow Us"] { order: 5; }
+  .section > h3[data-footer-section="E-mail"] { order: 7; }
+  .section > h3[data-footer-section="Contact"] { order: 9; }
+  .section > h3[data-footer-section="Office Address"] { order: 11; }
+
+  .section > .sectionContent[data-footer-section="Further Information"] { order: 2; }
+  .section > .sectionContent[data-footer-section="Roles and Responsibility"] { order: 4; }
+  .section > .sectionContent[data-footer-section="Follow Us"] { order: 6; }
+  .section > .sectionContent[data-footer-section="E-mail"] { order: 8; }
+  .section > .sectionContent[data-footer-section="Contact"] { order: 10; }
+  .section > .sectionContent[data-footer-section="Office Address"] { order: 12; }
 
   .section h3 {
     width: auto;
     height: auto;
     max-width: none;
-    font-size: var(--font-size-h5);
-    line-height: var(--line-height-bold);
+    font-size: var(--font-size-b2);
+    line-height: 16.8px;
   }
 
   .section h3[data-footer-section] {
@@ -595,6 +612,10 @@
 
   .sectionContent {
     min-width: 0;
+  }
+
+  .sectionContent[data-footer-section] {
+    margin-top: 0;
   }
 
   .socialLinks {
@@ -613,10 +634,22 @@
     overflow-wrap: anywhere;
   }
 
+  .sectionContent[data-footer-section="E-mail"] .textLinks a {
+    white-space: nowrap;
+  }
+
   .sectionText {
-    font-size: var(--font-size-b1);
-    line-height: var(--line-height-1-4);
+    font-size: var(--font-size-b2);
+    line-height: 19.6px;
     overflow-wrap: anywhere;
+  }
+
+  .sectionContent[data-footer-section="Office Address"] .sectionText {
+    color: var(--color-f0f0f0);
+    font-size: var(--font-size-b1);
+    font-weight: var(--font-weight-regular);
+    line-height: 22.4px;
+    white-space: pre;
   }
 
   .bottom {

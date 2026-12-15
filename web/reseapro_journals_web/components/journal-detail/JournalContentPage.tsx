@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalBreadcrumbs from "./JournalBreadcrumbs";
@@ -16,6 +17,7 @@ export default function JournalContentPage({
   underTitleHref,
   contentHeading,
   orderedLists = false,
+  contentNode,
 }: {
   journal: Journal;
   title: string;
@@ -26,6 +28,7 @@ export default function JournalContentPage({
   underTitleHref?: string;
   contentHeading?: string;
   orderedLists?: boolean;
+  contentNode?: ReactNode;
 }) {
   return (
     <>
@@ -45,7 +48,7 @@ export default function JournalContentPage({
               {section.title ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
               {section.isHtml ? <div className={`${styles.policyHtml} ${styles.richHtml}`} dangerouslySetInnerHTML={{ __html: section.content }} /> : <p>{section.content}</p>}
               {section.items?.length ? (orderedLists ? <ol className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ol> : <ul className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>) : null}
-            </section>) : content.trim() ? <section className={styles.policySection}><p>{content}</p></section> : null}
+            </section>) : contentNode ? <section className={styles.policySection}>{contentNode}</section> : content.trim() ? <section className={styles.policySection}><p>{content}</p></section> : null}
           </section>
         </div>
       </main>

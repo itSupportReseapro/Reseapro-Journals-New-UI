@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { PrimaryButton, SecondaryButton } from "@/assets/buttons";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import SubmitArrowIcon from "@/assets/icons/navbar-icon/arrow-up-right.svg";
-import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
 import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
 import NavEntry from "./NavEntry";
@@ -34,8 +33,6 @@ export default function MobileMenuDrawer({
   loginHref,
   submitLabel,
   submitHref,
-  advanceSearchLabel,
-  advanceSearchHref,
   onNavigate,
 }: MobileMenuDrawerProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -136,24 +133,26 @@ export default function MobileMenuDrawer({
             <Image src={CloseIcon} width={16} height={16} alt="" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Mobile navigation" className={styles.mobileNavigation}>
-          {navigationItems.map((item, index) => {
-            const dropdownId = item.id ?? `${item.label}-${index}`;
+        <div className={styles.mobileMenuContent}>
+          <nav aria-label="Mobile navigation" className={styles.mobileNavigation}>
+            {navigationItems.map((item, index) => {
+              const dropdownId = item.id ?? `${item.label}-${index}`;
 
-            return (
-              <NavEntry
-                isOpen={openDropdownId === dropdownId}
-                item={item}
-                key={item.id ?? `${item.label}-${index}`}
-                onDropdownToggle={(isDropdownOpen) => {
-                  setOpenDropdownId(isDropdownOpen ? dropdownId : null);
-                }}
-                onLinkClick={closeMenu}
-              />
-            );
-          })}
-        </nav>
-        <div className={styles.mobileMenuActions}>
+              return (
+                <NavEntry
+                  isOpen={openDropdownId === dropdownId}
+                groupName="mobile-navbar-dropdown"
+                  item={item}
+                  key={item.id ?? `${item.label}-${index}`}
+                  onDropdownToggle={(isDropdownOpen) => {
+                    setOpenDropdownId(isDropdownOpen ? dropdownId : null);
+                  }}
+                  onLinkClick={closeMenu}
+                />
+              );
+            })}
+          </nav>
+          <div className={styles.mobileMenuActions}>
           <SecondaryButton
             className={styles.loginButton}
             leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />}
@@ -171,15 +170,7 @@ export default function MobileMenuDrawer({
           >
             {submitLabel}
           </PrimaryButton>
-          <SecondaryButton
-            className={styles.advanceButton}
-            leftIcon={<Image src={AdvancedSearchIcon} width={20} height={20} alt="" />}
-            onClick={() => onNavigate(advanceSearchHref)}
-            rightIcon={null}
-            size="md"
-          >
-            {advanceSearchLabel}
-          </SecondaryButton>
+          </div>
         </div>
       </div>
     </div>

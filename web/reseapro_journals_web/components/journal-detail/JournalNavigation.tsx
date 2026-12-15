@@ -25,7 +25,18 @@ const defaultItems: JournalNavigationItem[] = [
   { id: "journal-highlights", label: "Journal Highlight", href: "#journal-highlights" },
   { id: "aim-scope", label: "Aim & Scope", href: "#about-journal" },
   { id: "editorial-panel", label: "Editorial Panel", href: "#editorial-panel" },
-  { id: "author-instruction", label: "Author Instruction", href: "#author-information" },
+  {
+    id: "author-instruction",
+    label: "Author Instruction",
+    href: "#author-information",
+    hasDropdown: true,
+    children: [
+      {
+        id: "classification-of-countries-according-to-the-world-bank",
+        label: "Classification of Countries According to the World Bank",
+      },
+    ],
+  },
   { id: "article-in-press", label: "Article in press", href: "#journal-indexing" },
   { id: "archive", label: "Archive", href: "#journal-indexing" },
   { id: "publication-policies", label: "Publication Policies", href: "#about-journal" },
@@ -46,7 +57,12 @@ export default function JournalNavigation({
   const navRef = useRef<HTMLElement>(null);
   const backendItems = new Map(items.map((item) => [item.id, item]));
   const navigationItems = defaultItems.map((item) => {
-    const children = backendItems.get(item.id)?.children;
+    const backendChildren = backendItems.get(item.id)?.children ?? [];
+    const children = Array.from(
+      new Map(
+        [...(item.children ?? []), ...backendChildren].map((child) => [child.id, child]),
+      ).values(),
+    );
     const hydratedItem = {
       ...item,
       hasDropdown: Boolean(children?.length),

@@ -60,8 +60,12 @@ export const defaultSiteFooterContent: SiteFooterContent = {
         },
         {
           title: "Office Address",
-          text: `Unit No - DCB-401, 4th Floor, DLF Cyber City, Chandaka Industrial Estate, Patia,
-Bhubaneswar - 751024, Odisha, India`,
+          text: `Unit No - DCB-401, 4th Floor,
+DLF Cyber City, Chandaka
+Industrial Estate, Patia,
+
+Bhubaneswar - 751024,
+Odisha, India`,
         },
       ],
     },

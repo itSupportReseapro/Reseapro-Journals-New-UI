@@ -353,53 +353,11 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    column-gap: 20px;
+    column-gap: 6px;
     row-gap: 10px;
     margin-top: 20px;
-  }
-
-  .alphabet .letterButton {
-    width: auto;
-    min-width: 0;
-    height: auto;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    color: var(--4d4d4d);
-    background: transparent;
-    font-size: var(--font-size-b3);
-    line-height: 1.4;
-    transform: none;
-  }
-
-  .alphabet .letterButton:not(:disabled):hover,
-  .alphabet .letterButton:not(:disabled):hover:not(.activeLetter),
-  .alphabet .activeLetter:not(:disabled):hover {
-    border: 0;
-    color: var(--4d4d4d);
-    background: transparent;
-    transform: none;
-  }
-
-  .alphabet .activeLetter {
-    color: var(--0466c8);
-    background: transparent;
-    font-weight: var(--font-weight-medium);
-    text-decoration: underline;
-    text-decoration-color: var(--0466c8);
-    text-underline-offset: 5px;
-  }
-
-  .alphabet .activeLetter:not(:disabled):hover {
-    color: var(--0466c8);
-  }
-
-  .alphabet .letterButton:disabled {
-    border: 0;
-    color: var(--neutral-200);
-    background: transparent;
-    opacity: 1;
+    padding-top: 20px;
+    border-top: 1px solid var(--b8b8b8);
   }
 
   .journalGrid {

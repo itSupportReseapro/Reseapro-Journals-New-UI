@@ -13,6 +13,7 @@ import {
 } from "@/assets/buttons";
 import { Card } from "@/assets/cards";
 import { InputField } from "@/assets/textbox";
+import SiteFooter from "@/components/site-footer/SiteFooter";
 import AdvancedSearchIcon from "@/assets/icons/button-icon/advanced-search.svg";
 import ArrowRightIcon from "@/assets/icons/button-icon/arrow-right.svg";
 import ArrowUpRightIcon from "@/assets/icons/button-icon/arrow-up-right.svg";
@@ -32,6 +33,7 @@ const buttonSizes = ["sm", "md", "lg"] as const;
 
 export default function ButtonsPage() {
   return (
+    <>
     <main className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Reseapro Journals · UI assets</p>
@@ -372,7 +374,8 @@ export default function ButtonsPage() {
           </Card>
         </div>
       </section>
-      <footer className={styles.footer}>UI asset preview · /buttons</footer>
     </main>
+    <SiteFooter />
+    </>
   );
 }
