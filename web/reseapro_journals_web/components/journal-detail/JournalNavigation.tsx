@@ -34,6 +34,13 @@ const defaultItems: JournalNavigationItem[] = [
   { id: "publication-policies", label: "Publication Policies", href: "#publication-policies" },
 ];
 
+const staticAuthorInstructionChildren: JournalNavigationItem[] = [
+  {
+    id: "classification-of-countries-according-to-the-world-bank",
+    label: "Classification of Countries According to the World Bank",
+  },
+];
+
 export default function JournalNavigation({
   items = [],
   journalId,
@@ -51,7 +58,12 @@ export default function JournalNavigation({
   const navRef = useRef<HTMLElement>(null);
   const backendItems = new Map(items.map((item) => [item.id, item]));
   const navigationItems = defaultItems.map((item) => {
-    const children = backendItems.get(item.id)?.children;
+    const backendChildren = backendItems.get(item.id)?.children ?? [];
+    const children = item.id === "author-instruction"
+      ? [...backendChildren, ...staticAuthorInstructionChildren.filter(
+          (staticChild) => !backendChildren.some((child) => child.id === staticChild.id),
+        )]
+      : backendChildren;
     const hydratedItem = {
       ...item,
       label: backendItems.get(item.id)?.label || item.label,

@@ -9,6 +9,7 @@
 .table {
   width: 100%;
   min-width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   color: var(--color-4d4d4d);
   font-family: var(--font-family-body);
@@ -17,7 +18,11 @@
 
 .table caption {
   padding: 8px 16px;
-  color: var(--color-4d4d4d);
+  color: var(--heading-color);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-1-2);
   text-align: left;
 }
 

@@ -472,12 +472,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 900px) {
-  body {
-    padding-top: 60px;
-  }
-}
-
 * {
   box-sizing: border-box;
   padding: 0;

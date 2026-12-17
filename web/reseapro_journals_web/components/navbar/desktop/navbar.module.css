@@ -22,6 +22,10 @@
   margin-inline: auto;
 }
 
+.journalHomeLabel {
+  display: none;
+}
+
 .brandAndNav {
   display: flex;
   flex: 0 0 655.3665px;
@@ -511,8 +515,20 @@
 }
 
 @media (max-width: 900px) {
+  .desktopNavbar { display: none; }
   .mainInner { width: 100%; min-height: 60px; padding: 12px 20px; }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
+  .journalDetailBrandAndNav { flex: 1 1 auto; width: auto; }
+  .journalDetailBrandAndNav .logo,
+  .journalDetailBrandAndNav .navigation { display: none; }
+  .journalDetailBrandAndNav .journalHomeLabel {
+    display: block;
+    color: var(--4d4d4d);
+    font: 500 16px/1.4 var(--font-family-body);
+    text-align: justify;
+    text-decoration: none;
+    vertical-align: middle;
+  }
   .logo, .logoImage { width: 126px; height: 24px; margin: 0; }
   .navigation, .actions { display: none; }
   .mobileActions { display: flex; align-items: center; gap: 20px; }

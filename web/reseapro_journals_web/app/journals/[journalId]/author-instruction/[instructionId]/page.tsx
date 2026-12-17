@@ -26,6 +26,8 @@ export default async function AuthorInstructionPage({
         journal={journal}
         title="Classification of Countries According to the World Bank"
         activeId="author-instruction"
+        titleVariant="worldBank"
+        hideForm
         contentNode={<WorldBankClassificationTable />}
       />
     );
