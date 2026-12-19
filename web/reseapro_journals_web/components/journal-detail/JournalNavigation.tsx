@@ -27,7 +27,16 @@ const defaultItems: JournalNavigationItem[] = [
   { id: "journal-home", label: "Journal Home", href: "#journal-top" },
   { id: "journal-highlights", label: "Journal Highlights", href: "#journal-highlights" },
   { id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" },
-  { id: "editorial-panel", label: "Editorial Panel", href: "#editorial-panel" },
+  {
+    id: "editorial-panel",
+    label: "Editorial Panel",
+    href: "#editorial-panel",
+    hasDropdown: true,
+    children: [
+      { id: "editorial-in-chief", label: "Editorial in Chief" },
+      { id: "editorial-board", label: "Editorial Board" },
+    ],
+  },
   { id: "author-instruction", label: "Author Instructions", href: "#author-instruction" },
   { id: "article-in-press", label: "Article in Press", href: "#article-in-press" },
   { id: "archive", label: "Archive", href: "#archive" },
@@ -51,7 +60,9 @@ export default function JournalNavigation({
   const navRef = useRef<HTMLElement>(null);
   const backendItems = new Map(items.map((item) => [item.id, item]));
   const navigationItems = defaultItems.map((item) => {
-    const children = backendItems.get(item.id)?.children;
+    const children = backendItems.get(item.id)?.children?.length
+      ? backendItems.get(item.id)?.children
+      : item.children;
     const hydratedItem = {
       ...item,
       label: backendItems.get(item.id)?.label || item.label,

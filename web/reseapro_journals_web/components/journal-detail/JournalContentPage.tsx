@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import AuthorInformationForm from "./AuthorInformationForm";
@@ -17,6 +18,7 @@ export default function JournalContentPage({
   underTitleHref,
   contentHeading,
   orderedLists = false,
+  contentNode,
 }: {
   journal: Journal;
   title: string;
@@ -27,6 +29,7 @@ export default function JournalContentPage({
   underTitleHref?: string;
   contentHeading?: string;
   orderedLists?: boolean;
+  contentNode?: ReactNode;
 }) {
   return (
     <>
@@ -42,7 +45,7 @@ export default function JournalContentPage({
                 : <p className={styles.formattingGuidelinesText}>{underTitleText}</p>
                 : null}
               {contentHeading ? <h2 className={styles.authorGuidelinesContentHeading}>{contentHeading}</h2> : null}
-              {sections?.length ? sections.filter((section, index, all) => all.findIndex((candidate) => candidate.title === section.title && candidate.content === section.content && candidate.items?.join("|") === section.items?.join("|")) === index).map((section, sectionIndex) => <section className={styles.policySection} key={`${section.title || "section"}-${sectionIndex}`}>
+              {contentNode ? <section className={styles.policySection}>{contentNode}</section> : sections?.length ? sections.filter((section, index, all) => all.findIndex((candidate) => candidate.title === section.title && candidate.content === section.content && candidate.items?.join("|") === section.items?.join("|")) === index).map((section, sectionIndex) => <section className={styles.policySection} key={`${section.title || "section"}-${sectionIndex}`}>
                 {section.title && !(sectionIndex === 0 && section.title.trim().toLocaleLowerCase() === title.trim().toLocaleLowerCase()) ? <h2 className={section.normalTitle ? styles.policyNormalTitle : ""}>{section.title}</h2> : null}
                 {section.isHtml ? <JournalRichContent className={styles.aboutCopy} html={section.content} title={sectionIndex === 0 ? title : undefined} /> : <p>{section.content}</p>}
                 {section.items?.length ? (orderedLists ? <ol className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ol> : <ul className={styles.policyList}>{section.items.map((item, itemIndex) => <li key={`${item}-${itemIndex}`}>{item}</li>)}</ul>) : null}

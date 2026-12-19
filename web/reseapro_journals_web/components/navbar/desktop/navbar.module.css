@@ -219,6 +219,9 @@
 }
 
 .actions .loginButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 149px;
   min-width: 149px;
   height: 36px;
@@ -229,7 +232,7 @@
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
-  line-height: var(--nav-line-height);
+  line-height: 1;
   color: var(--0466c8);
   background: var(--ffffff);
 }
@@ -239,6 +242,9 @@
 }
 
 .submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 168px;
   min-width: 168px;
   height: 36px;
@@ -249,7 +255,7 @@
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
-  line-height: var(--nav-line-height);
+  line-height: 1;
   color: var(--ffffff);
   background: var(--0466c8);
 }

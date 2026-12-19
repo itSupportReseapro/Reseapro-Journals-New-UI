@@ -59,7 +59,16 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
     external_url: string | null;
     sort_order: number;
   }>;
-  indexing: Array<{ code: string; name: string; indexing_url: string | null; indexed_at: string | null }>;
+  indexing: Array<{
+    code: string;
+    name: string;
+    logo?: string | null;
+    logo_url?: string | null;
+    logo_image?: string | null;
+    image_url?: string | null;
+    indexing_url: string | null;
+    indexed_at: string | null;
+  }>;
   author_instructions: Array<{
     instruction_key: string;
     section_title: string;

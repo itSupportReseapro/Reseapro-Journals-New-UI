@@ -298,6 +298,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   const indexingDatabases = (detail.indexing ?? []).map((entry, index) => ({
     id: entry.code || `indexing-${index + 1}`,
     name: entry.name,
+    logoImage: safeExternalUrl(entry.logo ?? entry.logo_url ?? entry.logo_image ?? entry.image_url ?? null),
     href: safeExternalUrl(entry.indexing_url),
   }));
 

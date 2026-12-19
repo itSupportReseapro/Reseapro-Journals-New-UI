@@ -11,6 +11,19 @@
   margin-inline: auto;
 }
 
+.editorialBoardPage .sectionFormGrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editorialBoardPage .aboutSection {
+  width: 100%;
+}
+
+.editorialBoardPage {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
 .breadcrumbs {
   display: flex;
   flex-wrap: nowrap;
@@ -111,8 +124,8 @@
 
 .heroCover {
   display: flex;
-  width: 332px;
-  height: 484px;
+  width: 80px;
+  height: 80px;
   flex: 0 0 80px;
   overflow: hidden;
   border-radius: 50%;
@@ -1148,18 +1161,24 @@ a.indexingItem:hover {
 }
 
 .editorProfileCard {
+  display: block;
   position: relative;
   width: 100%;
   margin-top: 0;
   padding: var(--spacing-16);
   border: 1.5px solid var(--color-dedede);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background: var(--ffffff);
 }
 
+.editorProfileCardExpanded {
+  height: auto;
+  min-height: 0;
+}
+
 .editorProfileCardCollapsed {
-  height: 197px;
-  min-height: 197px;
+  height: 205px;
+  min-height: 205px;
 }
 
 .editorProfileCardCollapsed .editorProfileContent {
@@ -1320,13 +1339,93 @@ a.indexingItem:hover {
   margin-top: var(--journal-section-title-margin-top);
 }
 
+.editorialSectionHeader {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.editorialSectionHeader .editorialTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.editorialSearchWrap {
+  position: relative;
+  flex: 0 0 234px;
+  width: 234px;
+  height: 24px;
+}
+
+.editorialSearch {
+  width: 100%;
+  height: 24px;
+}
+
+.editorialSearchControl {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  gap: 0;
+  border: 0;
+  border-bottom: 1px solid #0466c8;
+  border-radius: 0;
+  background: transparent;
+}
+
+.editorialSearchControl:focus-within {
+  border-bottom-color: #0466c8;
+  box-shadow: none;
+}
+
+.editorialSearchControl :global(input) {
+  padding-right: 18px;
+  color: #4d4d4d;
+  font-size: 10px;
+}
+
+.editorialSearchControl :global(input)::placeholder {
+  color: #a8a8a8;
+  opacity: 1;
+}
+
+.editorialSearchIcon {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .aboutSection .editorialTitle {
+    display: flex;
+    flex: 1 1 auto;
+    width: auto;
+    height: auto;
+    min-height: 36px;
+    padding-bottom: 0;
+    color: #0466c8;
+    font-family: var(--font-family-heading);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 0;
+    opacity: 1;
+  }
+}
+
 .editorProfileContent {
   display: grid;
-  width: 1097px;
+  width: 100%;
   max-width: 100%;
-  grid-template-columns: 108px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: var(--spacing-16);
-  margin-inline: auto;
 }
 
 .editorProfileDetails {
@@ -1339,50 +1438,83 @@ a.indexingItem:hover {
 }
 
 .editorAvatar {
+  position: relative;
   display: grid;
-  width: 108px;
-  height: 126px;
-  flex: 0 0 108px;
+  width: 160px;
+  height: 160px;
+  flex: 0 0 160px;
   place-items: center;
+  overflow: hidden;
   border-radius: var(--radius-sm);
-  background: linear-gradient(145deg, var(--color-163e62), var(--color-1687c9));
-  color: var(--ffffff);
-  font: var(--font-weight-bold) var(--font-size-18)/var(--line-height-1) var(--heading-font-family);
+  background: #e2f1ff;
+}
+.editorAvatar::before {
+  position: absolute;
+  top: 40px;
+  left: 64px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #c2e1ff;
+  content: "";
+}
+.editorAvatar::after {
+  position: absolute;
+  bottom: 40px;
+  left: 48px;
+  width: 64px;
+  height: 32px;
+  border-radius: 50% 50% 42% 42%;
+  background: #c2e1ff;
+  content: "";
+}
+.editorAvatar span {
+  color: transparent;
 }
 
 .editorIdentity { min-width: 0; }
 .editorSubtitle {
-  color: var(--editor-subtitle-color) !important;
-  font-family: var(--editor-subtitle-font-family) !important;
-  font-size: var(--editor-subtitle-font-size) !important;
+  color: #4d4d4d !important;
+  font-family: var(--font-family-body) !important;
+  font-size: 20px !important;
   font-style: normal;
-  font-weight: var(--editor-subtitle-font-weight) !important;
-  line-height: var(--editor-subtitle-line-height) !important;
-  letter-spacing: var(--editor-subtitle-letter-spacing);
+  font-weight: 400 !important;
+  line-height: 140% !important;
+  letter-spacing: 0;
 }
 .editorIdentity h2 {
-  color: var(--editor-profile-title-color);
+  width: 100%;
+  height: auto;
+  min-height: 34px;
+  color: #0466c8;
   font-family: var(--editor-profile-title-font-family);
-  font-size: var(--editor-profile-title-font-size);
-  font-weight: var(--editor-profile-title-font-weight);
-  line-height: var(--editor-profile-title-line-height);
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
   letter-spacing: var(--editor-profile-title-letter-spacing);
 }
 .editorIdentity p, .editorIdentity a { display: block; margin-top: 5px; color: var(--4d4d4d); font-size: var(--font-size-b3); line-height: var(--line-height-1-4); }
 .editorIdentity a { display: inline-flex; align-items: center; gap: 4px; color: var(--color-777); text-decoration: none; }
 .editorContactLabel,
 .editorContactValue {
-  font-family: var(--editor-contact-font-family);
-  font-size: var(--editor-contact-font-size);
+  font-family: var(--font-family-body);
+  font-size: 20px;
   font-style: normal;
-  line-height: var(--editor-contact-line-height);
+  font-weight: 400;
+  line-height: 140%;
   letter-spacing: 0%;
-  color: var(--editor-contact-color);
+  color: #4d4d4d;
 }
 
-.editorContactLabel { font-weight: var(--editor-contact-label-weight); }
-.editorContactValue { font-weight: var(--editor-contact-value-weight); }
-.editorBiography { margin-top: 12px; padding-top: 8px; padding-bottom: 16px; border-top: 1px solid var(--0466c8); }
+.editorContactLabel,
+.editorContactValue { font-weight: 400; }
+.editorBiography {
+  margin-top: 12px;
+  padding-top: 10px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--color-dedede);
+}
 .editorBiography h3 {
   color: var(--editor-biography-heading-color);
   font-family: var(--editor-biography-heading-font-family);
@@ -1392,15 +1524,19 @@ a.indexingItem:hover {
   line-height: var(--editor-biography-heading-line-height);
 }
 .editorBiography p {
-  margin-top: var(--spacing-8);
-  color: var(--editor-biography-content-color);
-  font-family: var(--editor-biography-content-font-family);
-  font-size: var(--editor-biography-content-font-size);
+  margin-top: 0;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 16px;
   font-style: normal;
-  font-weight: var(--editor-biography-content-font-weight);
-  line-height: var(--editor-biography-content-line-height);
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: 0;
 }
-.editorToggle { position: absolute; right: 14px; bottom: 10px; font-size: var(--font-size-11); }
+.editorToggle { position: absolute; right: 14px; bottom: 10px; gap: 4px; font-size: 16px; }
+.editorToggleIcon { width: 10px; height: 5px; }
+.editorToggle:hover:not(:disabled) .editorToggleIcon,
+.editorToggle:focus-visible:not(:disabled) .editorToggleIcon { transform: none !important; }
 
 @media (max-width: 1023px) {
   .overviewGrid {
