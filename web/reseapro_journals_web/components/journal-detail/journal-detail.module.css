@@ -799,6 +799,9 @@
 }
 
 .authorFields > div > label {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
   color: var(--color-505050);
   font-family: var(--font-family-body);
   font-size: 14px;
@@ -806,6 +809,7 @@
   font-weight: 400;
   line-height: 140%;
   letter-spacing: 0;
+  text-align: left;
 }
 
 .authorFields > div > div {

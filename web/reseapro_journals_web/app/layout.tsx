@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
+import BackToTopButton from "@/components/back-to-top/BackToTopButton";
 import "./globals.css";
 
 const hind = localFont({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <Navbar />
         {children}
+        <BackToTopButton />
       </body>
     </html>
   );
