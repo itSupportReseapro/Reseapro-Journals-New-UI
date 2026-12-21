@@ -68,35 +68,21 @@ export default function JournalNavigation({
   const setJournalNavigation = useSetJournalNavigation();
   const dropdownGroupName = useId();
   const navRef = useRef<HTMLElement>(null);
-<<<<<<< HEAD
   const navigationItems = useMemo(() => {
     const backendItems = new Map(items.map((item) => [item.id, item]));
     return defaultItems.map((item) => {
-      const backendChildren = backendItems.get(item.id)?.children ?? [];
+      const backendChildren = backendItems.get(item.id)?.children;
       const children = item.id === "author-instruction"
-        ? [...backendChildren, ...staticAuthorInstructionChildren.filter(
-            (staticChild) => !backendChildren.some((child) => child.id === staticChild.id),
+        ? [...(backendChildren?.length ? backendChildren : item.children ?? []), ...staticAuthorInstructionChildren.filter(
+            (staticChild) => !(backendChildren?.length ? backendChildren : item.children ?? []).some((child) => child.id === staticChild.id),
           )]
-        : backendChildren;
+        : backendChildren?.length ? backendChildren : item.children;
       const hydratedItem = {
         ...item,
         label: backendItems.get(item.id)?.label || item.label,
         hasDropdown: Boolean(children?.length),
         children: children?.length ? children : undefined,
       };
-=======
-  const backendItems = new Map(items.map((item) => [item.id, item]));
-  const navigationItems = defaultItems.map((item) => {
-    const children = backendItems.get(item.id)?.children?.length
-      ? backendItems.get(item.id)?.children
-      : item.children;
-    const hydratedItem = {
-      ...item,
-      label: backendItems.get(item.id)?.label || item.label,
-      hasDropdown: Boolean(children?.length),
-      children: children?.length ? children : undefined,
-    };
->>>>>>> 4faa109e21c0187490c47a46aa36208e4b89a0b2
 
       if (!journalId) return hydratedItem;
 
