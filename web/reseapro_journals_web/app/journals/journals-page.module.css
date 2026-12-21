@@ -283,6 +283,10 @@
     justify-content: stretch;
   }
 
+  .page {
+    padding-top: calc(60px + var(--spacing-16));
+  }
+
   .searchSection {
     grid-template-columns: 300px minmax(0, 1fr);
   }
@@ -381,5 +385,11 @@
     gap: var(--spacing-16);
   }
 
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .page {
+    padding-top: var(--spacing-16);
+  }
 }
 

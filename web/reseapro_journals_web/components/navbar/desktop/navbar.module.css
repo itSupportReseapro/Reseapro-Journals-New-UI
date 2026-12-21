@@ -223,17 +223,20 @@
 }
 
 .actions .loginButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 149px;
   min-width: 149px;
   height: 36px;
-  padding: var(--spacing-8) var(--spacing-12);
+  padding: 0 var(--spacing-12);
   gap: var(--spacing-8);
   border: 1px solid var(--0466c8);
   border-radius: var(--radius-sm);
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
-  line-height: var(--nav-line-height);
+  line-height: 20px;
   color: var(--0466c8);
   background: var(--ffffff);
 }
@@ -243,17 +246,20 @@
 }
 
 .submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 168px;
   min-width: 168px;
   height: 36px;
-  padding: var(--spacing-8) var(--spacing-12);
+  padding: 0 var(--spacing-12);
   gap: var(--spacing-8);
   border: 1px solid var(--0466c8);
   border-radius: var(--radius-sm);
   font-family: var(--nav-font-family);
   font-size: var(--nav-font-size);
   font-weight: var(--nav-font-weight);
-  line-height: var(--nav-line-height);
+  line-height: 20px;
   color: var(--ffffff);
   background: var(--0466c8);
 }
