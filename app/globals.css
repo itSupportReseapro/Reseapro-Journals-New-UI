@@ -2350,6 +2350,10 @@ button,
 
   .navbar-mobileMenu {
     display: block;
+    width: 260px;
+    min-height: 344px;
+    height: auto;
+    gap: 32px;
     padding: var(--spacing-20);
     background: #ffffff;
     animation: mobile-menu-in 180ms ease both;

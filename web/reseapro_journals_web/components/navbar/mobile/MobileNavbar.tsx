@@ -13,6 +13,7 @@ import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
 import MobileSearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import MobileMenuDrawer from "../desktop/MobileMenuDrawer";
+import { useJournalNavigation } from "../JournalNavigationContext";
 import { defaultNavigationItems } from "../desktop/Navbar";
 import sharedStyles from "../desktop/navbar.module.css";
 import styles from "./mobile-navbar.module.css";
@@ -30,6 +31,7 @@ export default function MobileNavbar({
   onSearch,
 }: NavbarProps) {
   const pathname = usePathname();
+  const journalNavigation = useJournalNavigation();
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -100,7 +102,10 @@ export default function MobileNavbar({
         isOpen={mobileMenuOpen}
         loginHref={loginHref}
         loginLabel={loginLabel}
-        navigationItems={navigationItems}
+        navigationItems={isJournalDetailRoute
+          ? journalNavigation?.pathname === pathname ? journalNavigation.items : null
+          : navigationItems}
+        journalMenu={isJournalDetailRoute}
         onNavigate={navigateTo}
         onOpenChange={setMobileMenuOpen}
         submitHref={submitHref}

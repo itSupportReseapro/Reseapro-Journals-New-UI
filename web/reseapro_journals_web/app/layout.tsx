@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
 import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
+import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
 import "./globals.css";
 
 const hind = localFont({
@@ -32,9 +33,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${hind.variable} ${cardo.variable}`}>
       <body>
-        <Navbar />
-        <MobileNavbar />
-        {children}
+        <JournalNavigationProvider>
+          <Navbar />
+          <MobileNavbar />
+          {children}
+        </JournalNavigationProvider>
       </body>
     </html>
   );
