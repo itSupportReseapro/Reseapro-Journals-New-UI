@@ -15,7 +15,8 @@ import type { NavbarItem } from "./types";
 type MobileMenuDrawerProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  navigationItems: NavbarItem[];
+  navigationItems: NavbarItem[] | null;
+  journalMenu?: boolean;
   loginLabel: string;
   loginHref?: string;
   submitLabel: string;
@@ -29,6 +30,7 @@ export default function MobileMenuDrawer({
   isOpen,
   onOpenChange,
   navigationItems,
+  journalMenu = false,
   loginLabel,
   loginHref,
   submitLabel,
@@ -42,10 +44,15 @@ export default function MobileMenuDrawer({
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflowY = document.documentElement.style.overflowY;
     const previousActiveElement = document.activeElement;
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflowY = "hidden";
     closeButtonRef.current?.focus();
+    const mobileViewport = window.matchMedia("(max-width: 900px)");
+
+    function handleViewportChange() {
+      if (!mobileViewport.matches) onOpenChange(false);
+    }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -72,10 +79,13 @@ export default function MobileMenuDrawer({
     }
 
     document.addEventListener("keydown", handleKeyDown);
+    mobileViewport.addEventListener("change", handleViewportChange);
+    handleViewportChange();
 
     return () => {
-      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflowY = previousRootOverflowY;
       document.removeEventListener("keydown", handleKeyDown);
+      mobileViewport.removeEventListener("change", handleViewportChange);
       if (previousActiveElement instanceof HTMLElement && previousActiveElement.isConnected) {
         previousActiveElement.focus();
       }
@@ -110,22 +120,22 @@ export default function MobileMenuDrawer({
         role="dialog"
       >
         <div className={styles.mobileMenuHeader}>
-          <Link
-            aria-label="Reseapro Journals home"
-            className={styles.mobileMenuLogoLink}
-            href="/"
-          >
-            <Image
-              alt=""
-              className={styles.mobileMenuLogo}
-              height={28}
-              src={ReseaproLogo}
-              width={147}
-            />
-          </Link>
+          {journalMenu ? (
+            <span className={styles.mobileMenuTitle}>Journal Menu</span>
+          ) : (
+            <Link aria-label="Reseapro Journals home" className={styles.logo} href="/">
+              <Image
+                alt=""
+                className={styles.logoImage}
+                height={36}
+                src={ReseaproLogo}
+                width={190}
+              />
+            </Link>
+          )}
           <button
             aria-label="Close menu"
-            className={styles.mobileMenuClose}
+            className={`${styles.mobileMenuButton} ${styles.mobileMenuClose}`}
             onClick={closeMenu}
             ref={closeButtonRef}
             type="button"
@@ -134,14 +144,14 @@ export default function MobileMenuDrawer({
           </button>
         </div>
         <div className={styles.mobileMenuContent}>
-          <nav aria-label="Mobile navigation" className={styles.mobileNavigation}>
-            {navigationItems.map((item, index) => {
+          <nav aria-label={journalMenu ? "Journal navigation" : "Mobile navigation"} className={styles.mobileNavigation}>
+            {navigationItems ? navigationItems.map((item, index) => {
               const dropdownId = item.id ?? `${item.label}-${index}`;
 
               return (
                 <NavEntry
                   isOpen={openDropdownId === dropdownId}
-                groupName="mobile-navbar-dropdown"
+                  groupName="mobile-navbar-dropdown"
                   item={item}
                   key={item.id ?? `${item.label}-${index}`}
                   onDropdownToggle={(isDropdownOpen) => {
@@ -150,7 +160,7 @@ export default function MobileMenuDrawer({
                   onLinkClick={closeMenu}
                 />
               );
-            })}
+            }) : <p role="status">Journal navigation is unavailable.</p>}
           </nav>
           <div className={styles.mobileMenuActions}>
           <SecondaryButton

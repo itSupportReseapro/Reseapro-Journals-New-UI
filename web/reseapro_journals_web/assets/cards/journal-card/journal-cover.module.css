@@ -19,6 +19,10 @@
   border-radius: 50%;
 }
 
+.hero .coverImage {
+  object-fit: contain;
+}
+
 .coverImage {
   z-index: 0;
   object-fit: cover;

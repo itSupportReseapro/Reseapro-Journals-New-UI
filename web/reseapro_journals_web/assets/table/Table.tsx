@@ -12,11 +12,12 @@ export type TableProps<T> = {
   rows: T[];
   getRowKey?: (row: T, index: number) => string | number;
   caption?: string;
+  className?: string;
 };
 
-export default function Table<T>({ columns, rows, getRowKey, caption }: TableProps<T>) {
+export default function Table<T>({ columns, rows, getRowKey, caption, className }: TableProps<T>) {
   return (
-    <div className={styles.container}>
+    <div className={[styles.container, className].filter(Boolean).join(" ")}>
       <table className={styles.table}>
         {caption ? <caption>{caption}</caption> : null}
         <thead>

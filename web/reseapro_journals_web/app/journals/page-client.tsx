@@ -16,6 +16,10 @@ import styles from "./journals-page.module.css";
 
 const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
+function getJournalLetter(title: string) {
+  return title.trim().replace(/^journal\s+of\s+/i, "").charAt(0).toUpperCase();
+}
+
 export default function AllJournalsPage({
   initialPage,
   initialQuery,
@@ -43,7 +47,7 @@ export default function AllJournalsPage({
 
   const availableLetters = new Set(
     page.data
-      .map((journal) => journal.title.trim().charAt(0).toUpperCase())
+      .map((journal) => getJournalLetter(journal.title))
       .filter((letter) => /^[A-Z]$/.test(letter)),
   );
   const selectedLetter = activeLetter === "All" || availableLetters.has(activeLetter)
@@ -51,11 +55,11 @@ export default function AllJournalsPage({
     : "All";
 
   const filteredJournals = page.data.filter((journal) =>
-    selectedLetter === "All" || journal.title.trim().toUpperCase().startsWith(selectedLetter),
+    selectedLetter === "All" || getJournalLetter(journal.title) === selectedLetter,
   );
   const journalGroups = Object.entries(
     filteredJournals.reduce<Record<string, JournalSummary[]>>((groups, journal) => {
-      const letter = journal.title.trim().charAt(0).toUpperCase();
+      const letter = getJournalLetter(journal.title);
       if (!letter) return groups;
       (groups[letter] ??= []).push(journal);
       return groups;

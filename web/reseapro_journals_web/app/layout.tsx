@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
+<<<<<<< HEAD
+import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
+import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
+=======
+import BackToTopButton from "@/components/back-to-top/BackToTopButton";
+>>>>>>> 4faa109e21c0187490c47a46aa36208e4b89a0b2
 import "./globals.css";
 
 const hind = localFont({
@@ -31,8 +37,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${hind.variable} ${cardo.variable}`}>
       <body>
+<<<<<<< HEAD
+        <JournalNavigationProvider>
+          <Navbar />
+          <MobileNavbar />
+          {children}
+        </JournalNavigationProvider>
+=======
         <Navbar />
         {children}
+        <BackToTopButton />
+>>>>>>> 4faa109e21c0187490c47a46aa36208e4b89a0b2
       </body>
     </html>
   );

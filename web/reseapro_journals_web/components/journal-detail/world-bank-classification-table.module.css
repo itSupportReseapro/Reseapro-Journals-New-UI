@@ -1,0 +1,138 @@
+.toolbar {
+  display: flex;
+  width: 100%;
+  max-width: 1140px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.downloadGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filterField {
+  position: relative;
+  width: 280px;
+}
+
+.filterField :global(select) {
+  width: 100%;
+  padding-right: 40px;
+  appearance: none;
+}
+
+.filterField :global(select:disabled) {
+  color: var(--color-454545);
+  background: var(--ffffff);
+  opacity: 1;
+}
+
+.filterField :global(label > span) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.dropdownIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.searchField {
+  position: relative;
+  width: 381px;
+}
+
+.searchControl {
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--dbdbdb);
+  border-radius: var(--radius-sm);
+  background: var(--ffffff);
+}
+
+.searchControl :global(input) {
+  padding: 8px 40px 8px 0;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+
+.downloadButton {
+  min-width: 150px;
+  height: 40px;
+  padding: 8px 16px;
+  color: var(--ffffff);
+  font: var(--font-weight-medium) var(--font-size-b2)/140% var(--font-family-body);
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.downloadButton.downloadButton:hover:not(:disabled) :global(img),
+.downloadButton.downloadButton:focus-visible:not(:disabled) :global(img) {
+  transform: none;
+}
+
+.tableContainer {
+  width: 100%;
+  max-width: 1140px;
+}
+
+.tableContainer :global(table) {
+  width: 1134px;
+  min-width: 1134px;
+  max-width: 1134px;
+}
+
+.tableContainer :global(th),
+.tableContainer :global(td) {
+  border-right: 1px solid var(--color-dedede);
+}
+
+.tableContainer :global(tbody td) {
+  width: 378px;
+  height: 29px;
+  padding: 4px 16px;
+  border-bottom: 1px solid var(--color-dedede);
+}
+
+.tableContainer :global(th:last-child),
+.tableContainer :global(td:last-child) {
+  border-right: 0;
+}
+
+.tableContainer :global(table tbody tr:last-child td) {
+  border-bottom: 1px solid var(--color-dedede);
+}
+
+@media (max-width: 767px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchField,
+  .filterField {
+    width: 100%;
+  }
+
+  .downloadGroup {
+    align-items: stretch;
+  }
+}
