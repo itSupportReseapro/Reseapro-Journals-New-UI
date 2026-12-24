@@ -11,7 +11,7 @@ export default function JournalAimScopePage({ journal }: { journal: Journal }) {
     <>
       <main className={styles.page}>
         <JournalNavigation activeId="aim-scope" items={journal.navigation} journalId={journal.id} topBar />
-        <JournalHero breadcrumbSection="Aim & Scope" journal={journal} />
+        <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.sectionFormGrid}>
             <section className={styles.aboutSection} id="aim-and-scope">

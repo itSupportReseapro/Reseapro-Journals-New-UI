@@ -4,6 +4,7 @@ import AuthorInformationForm from "./AuthorInformationForm";
 import JournalAbout from "./JournalAbout";
 import JournalGlanceSection from "./JournalGlanceSection";
 import JournalHero from "./JournalHero";
+import JournalBreadcrumbs from "./JournalBreadcrumbs";
 import JournalIndexingSection from "./JournalIndexingSection";
 import LatestJournalSection from "./LatestJournalSection";
 import JournalNavigation from "./JournalNavigation";
@@ -16,6 +17,9 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
         <JournalNavigation items={journal.navigation} journalId={journal.id} topBar />
         <JournalHero journal={journal} />
         <div className={styles.container}>
+          <div className={styles.contentBreadcrumbs}>
+            <JournalBreadcrumbs journalId={journal.id} title={journal.title} />
+          </div>
           <div className={styles.overviewGrid}>
             <JournalAbout
               coverImage={journal.coverImage}

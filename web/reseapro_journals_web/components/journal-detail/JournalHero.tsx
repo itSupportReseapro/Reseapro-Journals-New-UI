@@ -2,26 +2,16 @@ import Image from "next/image";
 import OpenAccessIcon from "@/assets/icons/journal-icon/Open-Accses.svg";
 import JournalCover from "@/assets/cards/journal-card/JournalCover";
 import type { Journal } from "@/lib/journals/types";
-import JournalBreadcrumbs from "./JournalBreadcrumbs";
 import styles from "./journal-detail.module.css";
 
 export default function JournalHero({
   journal,
-  breadcrumbSection,
 }: {
   journal: Journal;
-  breadcrumbSection?: string;
 }) {
   return (
     <section aria-label="Journal overview" className={styles.heroBand} id="journal-top">
       <div className={styles.heroInner}>
-        <div className={styles.heroBreadcrumbs}>
-          <JournalBreadcrumbs
-            journalId={journal.id}
-            section={breadcrumbSection}
-            title={journal.title}
-          />
-        </div>
         <div className={styles.heroContent}>
           <div className={styles.heroCover}>
             <JournalCover

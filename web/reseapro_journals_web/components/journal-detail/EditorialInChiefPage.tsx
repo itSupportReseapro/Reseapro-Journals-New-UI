@@ -40,7 +40,7 @@ export default function EditorialInChiefPage({ journal }: { journal: Journal }) 
     <>
       <main className={`${styles.page} ${styles.editorialBoardPage}`}>
         <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} topBar />
-        <JournalHero breadcrumbSection="Editorial in Chief" journal={journal} />
+      <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.sectionFormGrid}>
             <section className={styles.aboutSection} id="editorial-in-chief">

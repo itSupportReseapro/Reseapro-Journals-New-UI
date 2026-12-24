@@ -10,7 +10,7 @@ export default function JournalHighlightPage({ journal, highlight }: { journal: 
     <>
       <main className={styles.page}>
         <JournalNavigation activeId="journal-highlights" items={journal.navigation} journalId={journal.id} topBar />
-        <JournalHero breadcrumbSection={highlight.title} journal={journal} />
+        <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.sectionFormGrid}>
             <section className={styles.aboutSection}>

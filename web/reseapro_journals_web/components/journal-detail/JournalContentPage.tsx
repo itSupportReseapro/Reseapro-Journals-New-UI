@@ -4,6 +4,7 @@ import type { Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import AuthorInformationForm from "./AuthorInformationForm";
 import JournalHero from "./JournalHero";
+import JournalBreadcrumbs from "./JournalBreadcrumbs";
 import JournalNavigation from "./JournalNavigation";
 import JournalRichContent from "./JournalRichContent";
 import styles from "./journal-detail.module.css";
@@ -34,16 +35,18 @@ export default function JournalContentPage({
   titleVariant?: "worldBank";
   hideForm?: boolean;
   orderedLists?: boolean;
-  contentNode?: ReactNode;
 }) {
   return (
     <>
       <main className={styles.page}>
         <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} topBar />
-        <JournalHero breadcrumbSection={title} journal={journal} />
+        <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={`${styles.sectionFormGrid} ${hideForm ? styles.contentOnlyGrid : ""}`}>
             <section className={`${styles.aboutSection} ${titleVariant === "worldBank" ? styles.worldBankSection : ""}`} id={activeId}>
+              <div className={styles.contentBreadcrumbs}>
+                <JournalBreadcrumbs journalId={journal.id} section={title} title={journal.title} />
+              </div>
               <h1 className={`${styles.sectionTitle} ${styles.editorialTitle} ${titleVariant === "worldBank" ? styles.worldBankTitle : ""}`}>{title}</h1>
               {underTitleText ? underTitleHref
                 ? <Link className={styles.formattingGuidelinesText} href={underTitleHref}>{underTitleText}</Link>

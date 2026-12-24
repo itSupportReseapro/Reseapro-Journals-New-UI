@@ -11,7 +11,7 @@ export default function EditorialBoardPage({ journal }: { journal: Journal }) {
   return <>
     <main className={styles.page}>
       <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} topBar />
-      <JournalHero breadcrumbSection="Editorial Board" journal={journal} />
+      <JournalHero journal={journal} />
       <div className={styles.container}><div className={styles.sectionFormGrid}>
         <section className={styles.aboutSection} id="editorial-board">
           <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>Editorial Board</h1>

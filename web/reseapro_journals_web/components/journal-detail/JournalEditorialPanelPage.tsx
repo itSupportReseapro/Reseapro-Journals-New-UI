@@ -10,7 +10,7 @@ export default function JournalEditorialPanelPage({ journal }: { journal: Journa
     <>
       <main className={styles.page}>
         <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} topBar />
-        <JournalHero breadcrumbSection="Editorial Panel" journal={journal} />
+        <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.sectionFormGrid}>
             <section className={styles.aboutSection} id="editorial-panel">

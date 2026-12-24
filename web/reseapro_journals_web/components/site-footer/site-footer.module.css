@@ -1,6 +1,7 @@
 .footer {
   width: 100%;
-  height: 510px;
+  min-height: 510px;
+  height: auto;
   padding: 48px max(24px, calc((100% - var(--layout-container-width)) / 2));
   background: var(--0466c8);
   color: var(--ffffff);
@@ -10,7 +11,7 @@
 .inner {
   display: flex;
   width: 100%;
-  height: 414px;
+  height: auto;
   max-width: var(--layout-container-width);
   flex-direction: column;
   gap: 20px;
@@ -206,13 +207,14 @@
 
 .columns {
   display: grid;
-  grid-template-columns: 186px 224px 191px minmax(0, 306px);
-  justify-content: space-between;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-content: stretch;
   gap: 24px;
   width: 100%;
   max-width: var(--layout-container-width);
-  height: 238px;
-  min-height: 238px;
+  height: auto;
+  min-height: 0;
   padding: 20px 0 24px;
   border-bottom: 0;
   background-image: repeating-linear-gradient(
@@ -238,14 +240,14 @@
 }
 
 .column:has(.section > h3[data-footer-section="E-mail"]) {
-  width: 191px;
-  height: 136px;
+  width: 100%;
+  height: auto;
   gap: 24px;
 }
 
 .column:has(.section > h3[data-footer-section="Follow Us"]) {
-  width: 306px;
-  height: 194px;
+  width: 100%;
+  height: auto;
   gap: 24px;
 }
 
@@ -257,8 +259,8 @@
 }
 
 .section:has(> h3[data-footer-section="Further Information"]) {
-  width: 186px;
-  height: 124px;
+  width: 100%;
+  height: auto;
 }
 
 .section h3[data-footer-section="Further Information"] {
@@ -266,8 +268,8 @@
 }
 
 .section:has(> h3[data-footer-section="Roles and Responsibility"]) {
-  width: 224px;
-  height: 120px;
+  width: 100%;
+  height: auto;
 }
 
 .sectionContent[data-footer-section="Roles and Responsibility"] {
@@ -288,6 +290,12 @@
 
 .sectionContent[data-footer-section="Office Address"] {
   margin-top: 16px;
+  min-width: 0;
+}
+
+.sectionContent[data-footer-section="Office Address"] .sectionText {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .sectionContent {
@@ -309,8 +317,8 @@
 
 .textLinks a,
 .textLinks span {
-  width: max-content;
-  height: 20px;
+  max-width: 100%;
+  height: auto;
   color: var(--ffffff);
   font-size: var(--font-size-b2);
   font-weight: var(--font-weight-medium);
@@ -357,10 +365,10 @@
   display: flex;
   width: 100%;
   max-width: var(--layout-container-width);
-  height: 20px;
+  height: auto;
   min-height: 20px;
-  margin-top: 16px;
-  align-items: flex-end;
+  margin-top: 0;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   padding-top: 0;
@@ -372,14 +380,17 @@
 }
 
 .bottom > span {
-  width: max-content;
-  height: 20px;
+  min-width: 0;
+  height: auto;
+  overflow-wrap: anywhere;
   font-weight: var(--font-weight-regular);
   line-height: 19.6px;
 }
 
 .legalLinks {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
 }
@@ -387,18 +398,17 @@
 .legalLinks > * {
   color: var(--ffffff);
   text-decoration: none;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .legalLinks > :first-child {
-  width: 84px;
-  height: 20px;
+  height: auto;
 }
 
 .legalLinks > :last-child {
-  box-sizing: content-box;
-  width: 120px;
-  height: 20px;
+  min-width: 0;
+  height: auto;
+  overflow-wrap: anywhere;
 }
 
 .legalLinks > * + * {
@@ -649,7 +659,7 @@
     font-size: var(--font-size-b1);
     font-weight: var(--font-weight-regular);
     line-height: 22.4px;
-    white-space: pre;
+    white-space: normal;
   }
 
   .bottom {
