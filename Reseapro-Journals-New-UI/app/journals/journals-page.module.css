@@ -1,0 +1,395 @@
+.page {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding: calc(80px + var(--spacing-16)) var(--spacing-24) var(--spacing-40);
+  background: var(--page-background);
+  color: var(--4d4d4d);
+  font-family: var(--font-family-body);
+}
+
+.container {
+  width: min(var(--layout-container-width), 100%);
+  margin-inline: auto;
+}
+
+.footerInner {
+  width: min(var(--layout-container-width), 100%);
+  margin-inline: auto;
+}
+
+.searchSection h1 {
+  display: none;
+}
+
+.searchSection {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 70px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-48);
+  align-items: start;
+}
+
+.searchSection::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 70px;
+  background: var(--b8b8b8);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.searchSection h1 {
+  color: var(--color-0669ca);
+  font-size: var(--font-size-30);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-1-25);
+}
+
+.searchForm {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.searchLabel {
+  margin-bottom: var(--spacing-4);
+  color: var(--text-secondary);
+  font-family: var(--font-family-body);
+  font-size: var(--label-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
+}
+
+.searchControls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.inputWrap {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.searchControl input {
+  padding-right: 28px;
+  text-overflow: ellipsis;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  pointer-events: none;
+}
+
+.searchControls .findButton {
+  display: none;
+}
+
+.searchControls .findButton {
+  height: 48px;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 28px);
+  align-items: center;
+  gap: var(--spacing-10);
+  margin-top: 0;
+}
+
+.alphabet .letterButton {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid var(--dbdbdb);
+  border-radius: var(--radius-sm);
+  color: var(--letter-color);
+  background: var(--ffffff);
+  font-family: var(--letter-font-family);
+  font-size: var(--font-size-b3);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-1);
+  letter-spacing: var(--letter-spacing-none);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.alphabet .letterButton:focus-visible {
+  outline: 2px solid var(--color-rgb-4-102-200-50);
+  outline-offset: 2px;
+}
+
+.alphabet .letterButton:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.alphabet .letterButton:not(:disabled):hover:not(.activeLetter) {
+  border-color: var(--dbdbdb);
+  color: var(--letter-color);
+  background: var(--ffffff);
+}
+
+.alphabet .letterButton:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.alphabet .activeLetter {
+  border-color: var(--e1f0fe);
+  color: var(--0466c8);
+  background: var(--e1f0fe);
+  font-weight: var(--font-weight-medium);
+}
+
+.alphabet .activeLetter:not(:disabled):hover {
+  border-color: var(--e1f0fe);
+  color: var(--0466c8);
+  background: var(--e1f0fe);
+}
+
+.alphabet .letterButton:disabled {
+  border-color: var(--neutral-50);
+  color: var(--neutral-200);
+  background: var(--ffffff);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.journalGrid {
+  display: grid;
+  width: min(var(--layout-container-width), 100%);
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+  justify-items: center;
+  gap: var(--spacing-32);
+  margin-top: 0;
+}
+
+.journalGroup {
+  width: 100%;
+}
+
+.letterHeading {
+  display: inline-block;
+  margin: var(--spacing-6) 0 var(--spacing-6);
+  padding-bottom: 0;
+  color: var(--color-0669ca);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  border-bottom: 1px solid var(--color-0669ca);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alphabet .letterButton {
+    transition: none;
+  }
+}
+
+.journalGroupCards {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.emptyState {
+  padding: 80px 0 140px;
+  color: var(--color-5c6672);
+  font-size: var(--font-size-b1);
+}
+
+.apiState {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--spacing-14);
+  color: var(--color-5c6672);
+}
+
+.loadingStatus {
+  margin-top: var(--spacing-16);
+  color: var(--color-5c6672);
+  font-size: var(--font-size-b2);
+}
+
+.filtersDisclosure {
+  width: min(var(--layout-container-width), 100%);
+  margin: var(--spacing-12) auto var(--spacing-20);
+  color: var(--color-4d4d4d);
+  font-family: var(--font-family-body);
+}
+
+.filtersDisclosure summary {
+  width: fit-content;
+  color: var(--0466c8);
+  font-size: var(--font-size-b2);
+  cursor: pointer;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  margin-top: var(--spacing-12);
+  border: 1px solid var(--color-dedede);
+  border-radius: var(--radius-md);
+  background: var(--ffffff);
+}
+
+.filterError {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-12);
+  color: var(--color-777);
+  font-size: var(--font-size-b3);
+}
+
+@media (max-width: 1439px) {
+  .journalGrid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-top: calc(80px + var(--spacing-16));
+  }
+
+  .journalGrid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .page {
+    padding-top: calc(60px + var(--spacing-16));
+  }
+
+  .searchSection {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .searchSection::after {
+    left: calc(300px + var(--spacing-24));
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: var(--spacing-16);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 16px 0 32px;
+  }
+
+  .container {
+    width: min(var(--layout-container-width), calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .searchSection h1 {
+    font-size: var(--font-size-26);
+  }
+
+  .searchSection {
+    display: block;
+    height: auto;
+    padding-inline: 20px;
+  }
+
+  .filtersDisclosure {
+    width: calc(100% - 40px);
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--spacing-12);
+  }
+
+  .filterError {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .searchSection::after {
+    display: none;
+  }
+
+  .searchLabel {
+    margin-bottom: 8px;
+    font-size: var(--font-size-b2);
+  }
+
+  .searchControls {
+    align-items: stretch;
+    flex-direction: row;
+  }
+
+  .findButton {
+    align-self: flex-start;
+  }
+
+  .alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 6px;
+    row-gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--b8b8b8);
+  }
+
+  .journalGrid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    row-gap: var(--spacing-16);
+    margin-top: 16px;
+  }
+
+  .letterHeading {
+    display: none;
+  }
+
+  .journalGroupCards {
+    gap: var(--spacing-16);
+  }
+
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .page {
+    padding-top: var(--spacing-16);
+  }
+}
+

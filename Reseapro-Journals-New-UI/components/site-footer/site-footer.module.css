@@ -1,0 +1,687 @@
+.footer {
+  width: 100%;
+  min-height: 510px;
+  height: auto;
+  padding: 48px max(24px, calc((100% - var(--layout-container-width)) / 2));
+  background: var(--0466c8);
+  color: var(--ffffff);
+  font-family: var(--font-family-body);
+}
+
+.inner {
+  display: flex;
+  width: 100%;
+  height: auto;
+  max-width: var(--layout-container-width);
+  flex-direction: column;
+  gap: 20px;
+  margin-inline: auto;
+}
+
+.top {
+  display: grid;
+  width: 100%;
+  max-width: var(--layout-container-width);
+  height: 128px;
+  min-height: 128px;
+  grid-template-columns: repeat(2, minmax(0, 520px));
+  justify-content: space-between;
+  gap: 100px;
+  padding-bottom: 12px;
+  border-bottom: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--ffffff) 0 8px,
+    transparent 8px 16px
+  );
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 16px 1px;
+}
+
+.brandBlock {
+  width: 100%;
+  max-width: 520px;
+}
+
+.subscribe {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  height: 96px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.logo {
+  display: block;
+  width: 231.44436645507812px;
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brandBlock > p {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 520px;
+  color: var(--ffffff);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-regular);
+  line-height: 19.6px;
+}
+
+.subscribe h2,
+.section h3 {
+  color: var(--ffffff);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-h5);
+  font-weight: 700;
+  line-height: 19.2px;
+}
+
+.section h3 {
+  width: 186px;
+  min-height: 24px;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  vertical-align: middle;
+}
+
+.section h3[data-footer-section="Roles and Responsibility"] {
+  width: 224px;
+  height: 24px;
+}
+
+.section h3[data-footer-section="E-mail"] {
+  width: 191px;
+  height: 24px;
+}
+
+.section h3[data-footer-section="Contact"] {
+  width: 107px;
+  height: 24px;
+}
+
+.section h3[data-footer-section="Follow Us"] {
+  width: 152px;
+  height: 24px;
+}
+
+.section h3[data-footer-section="Office Address"] {
+  width: 306px;
+  height: 24px;
+}
+
+.subscribe h2 {
+  width: 100%;
+  max-width: 520px;
+  height: 24px;
+  margin-bottom: 0;
+}
+
+.subscribeForm {
+  display: flex;
+  width: 100%;
+  height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--ffffff);
+}
+
+.subscribeInput {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.subscribeInputControl {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.subscribeInputControl:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.subscribeInput input {
+  font-size: var(--font-size-b1);
+}
+
+.subscribeButton {
+  display: inline-flex;
+  width: 144px;
+  min-width: 144px;
+  height: 36px;
+  min-height: 36px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-width: 1px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
+  line-height: 19.6px;
+  text-align: center;
+}
+
+.subscribeArrowDesktop {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.subscribeArrowMobile {
+  display: none;
+}
+
+.subscribe .subscribeButton:hover:not(:disabled) .subscribeArrowDesktop,
+.subscribe .subscribeButton:focus-visible:not(:disabled) .subscribeArrowDesktop,
+.subscribe .subscribeButton:hover:not(:disabled) .subscribeArrowMobile,
+.subscribe .subscribeButton:focus-visible:not(:disabled) .subscribeArrowMobile {
+  transform: none;
+}
+
+.subscribe .subscribeButton {
+  border-color: var(--0466c8);
+  color: var(--ffffff);
+  background: var(--0466c8);
+}
+
+.subscribe .subscribeButton:hover:not(:disabled) {
+  border-color: var(--0352a0);
+  background: var(--0352a0);
+}
+
+.subscribeMessage {
+  margin-top: 6px;
+  color: var(--ffffff);
+  font-size: var(--font-size-b3);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-content: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--layout-container-width);
+  height: auto;
+  min-height: 0;
+  padding: 20px 0 24px;
+  border-bottom: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--ffffff) 0 8px,
+    transparent 8px 16px
+  );
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 16px 1px;
+}
+
+.top + .columns {
+  margin-top: -20px;
+}
+
+.column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.column:has(.section > h3[data-footer-section="E-mail"]) {
+  width: 100%;
+  height: auto;
+  gap: 24px;
+}
+
+.column:has(.section > h3[data-footer-section="Follow Us"]) {
+  width: 100%;
+  height: auto;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.section:has(> h3[data-footer-section="Further Information"]) {
+  width: 100%;
+  height: auto;
+}
+
+.section h3[data-footer-section="Further Information"] {
+  margin-bottom: 16px;
+}
+
+.section:has(> h3[data-footer-section="Roles and Responsibility"]) {
+  width: 100%;
+  height: auto;
+}
+
+.sectionContent[data-footer-section="Roles and Responsibility"] {
+  margin-top: 16px;
+}
+
+.sectionContent[data-footer-section="E-mail"] {
+  margin-top: 16px;
+}
+
+.sectionContent[data-footer-section="Contact"] {
+  margin-top: 16px;
+}
+
+.sectionContent[data-footer-section="Follow Us"] {
+  margin-top: 16px;
+}
+
+.sectionContent[data-footer-section="Office Address"] {
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.sectionContent[data-footer-section="Office Address"] .sectionText {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.textLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sectionContent[data-footer-section="Further Information"] .textLinks {
+  gap: 12px;
+}
+
+.textLinks a,
+.textLinks span {
+  max-width: 100%;
+  height: auto;
+  color: var(--ffffff);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
+  line-height: 19.6px;
+  text-decoration: none;
+}
+
+.textLinks a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.socialLink {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialLink img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.sectionText {
+  color: var(--ffffff);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
+  line-height: 19.6px;
+  white-space: pre-line;
+}
+
+.bottom {
+  display: flex;
+  width: 100%;
+  max-width: var(--layout-container-width);
+  height: auto;
+  min-height: 20px;
+  margin-top: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 0;
+  color: var(--ffffff);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-regular);
+  line-height: 19.6px;
+}
+
+.bottom > span {
+  min-width: 0;
+  height: auto;
+  overflow-wrap: anywhere;
+  font-weight: var(--font-weight-regular);
+  line-height: 19.6px;
+}
+
+.legalLinks {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.legalLinks > * {
+  color: var(--ffffff);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.legalLinks > :first-child {
+  height: auto;
+}
+
+.legalLinks > :last-child {
+  min-width: 0;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+
+.legalLinks > * + * {
+  padding-left: 20px;
+  border-left: 1px solid var(--color-rgb-255-255-255-70);
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    height: auto;
+    padding: 32px 32px;
+  }
+
+  .inner {
+    max-width: var(--layout-container-width);
+    height: auto;
+    gap: 24px;
+    border-top: 0;
+  }
+
+  .top {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .brandBlock {
+    order: 2;
+  }
+
+  .subscribe {
+    order: 1;
+  }
+
+  .columns {
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+    row-gap: 24px;
+    padding: 24px 0 28px;
+  }
+
+  .top + .columns {
+    margin-top: -24px;
+  }
+
+  .column {
+    display: contents;
+  }
+
+  .sectionText {
+    font-size: var(--font-size-b2);
+    line-height: 19.6px;
+  }
+
+  .bottom {
+    width: 100%;
+    height: auto;
+    min-height: 20px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 20px 20px 24px;
+  }
+
+  .subscribe {
+    width: 100%;
+    height: auto;
+  }
+
+  .subscribe h2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .subscribeForm,
+  .brandBlock > p {
+    width: 100%;
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+
+  .brandBlock {
+    order: 2;
+  }
+
+  .logo {
+    width: min(190px, 100%);
+    height: auto;
+  }
+
+  .brandBlock > p {
+    margin-top: 16px;
+  }
+
+  .subscribe {
+    order: 1;
+  }
+
+  .subscribe h2 {
+    margin-bottom: 10px;
+  }
+
+  .subscribeForm {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .subscribeInputControl {
+    min-height: 40px;
+    padding: 0 12px;
+    border-color: var(--ffffff);
+    background: var(--ffffff);
+  }
+
+  .subscribeButton {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .subscribe .subscribeButton {
+    border-color: var(--c3e0fe);
+    color: var(--0466c8);
+    background: var(--c3e0fe);
+  }
+
+  .subscribe .subscribeButton:hover:not(:disabled) {
+    border-color: var(--c3e0fe);
+    background: var(--c3e0fe);
+  }
+
+  .subscribeArrowDesktop {
+    display: none;
+  }
+
+  .subscribeArrowMobile {
+    display: block;
+  }
+
+  .columns {
+    grid-template-columns: 120px minmax(0, 1fr);
+    row-gap: 20px;
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+    padding: 20px 20px;
+  }
+
+  .column {
+    display: contents;
+  }
+
+  .section {
+    display: contents;
+  }
+
+  .section > h3 {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .sectionContent {
+    grid-column: 2;
+    gap: 0;
+    margin-top: 0;
+    align-self: start;
+  }
+
+  .section > h3[data-footer-section="Further Information"] { order: 1; }
+  .section > h3[data-footer-section="Roles and Responsibility"] { order: 3; }
+  .section > h3[data-footer-section="Follow Us"] { order: 5; }
+  .section > h3[data-footer-section="E-mail"] { order: 7; }
+  .section > h3[data-footer-section="Contact"] { order: 9; }
+  .section > h3[data-footer-section="Office Address"] { order: 11; }
+
+  .section > .sectionContent[data-footer-section="Further Information"] { order: 2; }
+  .section > .sectionContent[data-footer-section="Roles and Responsibility"] { order: 4; }
+  .section > .sectionContent[data-footer-section="Follow Us"] { order: 6; }
+  .section > .sectionContent[data-footer-section="E-mail"] { order: 8; }
+  .section > .sectionContent[data-footer-section="Contact"] { order: 10; }
+  .section > .sectionContent[data-footer-section="Office Address"] { order: 12; }
+
+  .section h3 {
+    width: auto;
+    height: auto;
+    max-width: none;
+    font-size: var(--font-size-b2);
+    line-height: 16.8px;
+  }
+
+  .section h3[data-footer-section] {
+    width: auto;
+    height: auto;
+  }
+
+  .sectionContent {
+    min-width: 0;
+  }
+
+  .sectionContent[data-footer-section] {
+    margin-top: 0;
+  }
+
+  .socialLinks {
+    flex-wrap: wrap;
+  }
+
+  .textLinks {
+    gap: 12px;
+  }
+
+  .textLinks a,
+  .textLinks span {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .sectionContent[data-footer-section="E-mail"] .textLinks a {
+    white-space: nowrap;
+  }
+
+  .sectionText {
+    font-size: var(--font-size-b2);
+    line-height: 19.6px;
+    overflow-wrap: anywhere;
+  }
+
+  .sectionContent[data-footer-section="Office Address"] .sectionText {
+    color: var(--color-f0f0f0);
+    font-size: var(--font-size-b1);
+    font-weight: var(--font-weight-regular);
+    line-height: 22.4px;
+    white-space: normal;
+  }
+
+  .bottom {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding-top: 24px;
+  }
+
+  .bottom > span {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .legalLinks {
+    gap: 12px;
+  }
+
+  .legalLinks > * + * {
+    padding-left: 12px;
+  }
+}

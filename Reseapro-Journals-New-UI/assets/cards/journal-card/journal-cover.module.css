@@ -1,0 +1,38 @@
+.cover {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: var(--ededed);
+}
+
+.card {
+  width: 239px;
+  height: 326px;
+  flex-basis: 326px;
+}
+
+.hero {
+  width: 80px;
+  height: 80px;
+  flex-basis: 80px;
+  border-radius: 50%;
+}
+
+.hero .coverImage {
+  object-fit: contain;
+}
+
+.coverImage {
+  z-index: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 374px) {
+  .card {
+    width: 100%;
+    height: auto;
+    flex-basis: auto;
+    aspect-ratio: 239 / 326;
+  }
+}

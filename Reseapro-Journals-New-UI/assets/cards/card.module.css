@@ -1,0 +1,48 @@
+.card {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--ffffff);
+}
+
+.plain {
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.outlined {
+  border: 1px solid var(--color-e1e7ee);
+  box-shadow: none;
+}
+
+.elevated {
+  border: 1px solid var(--color-edf0f4);
+  box-shadow: 0 8px 24px var(--color-rgb-18-42-69-8);
+}
+
+.paddingNone {
+  padding: 0;
+}
+
+.paddingSm {
+  padding: var(--spacing-12);
+}
+
+.paddingMd {
+  padding: var(--spacing-20);
+}
+
+.paddingLg {
+  padding: var(--spacing-28);
+}
+
+.radiusSm {
+  border-radius: var(--radius-sm);
+}
+
+.radiusMd {
+  border-radius: var(--radius-md);
+}
+
+.radiusLg {
+  border-radius: var(--radius-14);
+}

@@ -1,0 +1,41 @@
+.backToTop {
+  position: fixed;
+  z-index: 1000;
+  right: clamp(19px, calc((100vw - min(75vw, 1425px)) / 2 + 7px), 255px);
+  bottom: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: #0466c8;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 220ms ease, transform 220ms ease, background-color 150ms ease;
+}
+
+.backToTop.visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop {
+    transition: none;
+  }
+}
+
+.backToTop:hover:not(:disabled) {
+  background: #0352a0;
+}
+
+@media (max-width: 480px) {
+  .backToTop {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+

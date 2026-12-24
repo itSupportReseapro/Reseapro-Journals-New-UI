@@ -1,0 +1,28 @@
+.item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 132px;
+  height: 36px;
+  overflow: hidden;
+  padding: var(--spacing-8) var(--spacing-12);
+  background: var(--ffffff);
+  color: var(--4d4d4d);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-regular);
+  letter-spacing: var(--letter-spacing-none);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item:hover,
+.active {
+  background: var(--color-f2f8ff);
+  color: var(--0466c8);
+}
+
+.active {
+  font-weight: var(--font-weight-semibold);
+}
