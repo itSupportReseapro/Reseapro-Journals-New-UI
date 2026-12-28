@@ -190,6 +190,12 @@
   margin-top: -24px;
 }
 
+@media (max-width: 1092px) {
+  .journalNavTopBar {
+    display: none;
+  }
+}
+
 .journalNavTopBar .journalNavInner {
   width: min(1140px, calc(100% - 48px));
   min-height: 59px;

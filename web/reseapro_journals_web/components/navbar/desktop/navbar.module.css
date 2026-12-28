@@ -242,7 +242,7 @@
 }
 
 .actions .loginButton:hover:not(:disabled) {
-  background: var(--color-f2f8ff);
+  background: var(--color-e1f0ff);
 }
 
 .submitButton {
@@ -592,7 +592,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1092px) {
   .desktopNavbar { display: none; }
   .searchPanelOpen { padding-top: 0; }
   .mainInner { width: 100%; min-height: 60px; padding: 12px 20px; }
@@ -680,7 +680,7 @@
   .mobileMenuClose:focus-visible,
   .mobileMenuBackdrop:focus-visible { outline: 2px solid var(--color-0875d1); outline-offset: -2px; }
   .mobileMenuContent { display: flex; width: 260px; flex-direction: column; gap: 32px; }
-  .mobileNavigation { display: grid; gap: 4px; }
+  .mobileNavigation { display: grid; gap: 8px; padding-block: 8px; }
   .mobileNavigation .navEntry {
     justify-content: space-between;
     padding: 12px 16px;
@@ -719,17 +719,16 @@
   .mobileNavigation .dropdownTitle {
     position: relative;
     padding-left: 6px;
+    color: var(--color-4d4d4d);
+    font-weight: var(--font-weight-medium);
   }
   .mobileNavigation .dropdownTitle::before {
-    position: absolute;
-    top: 50%;
-    left: -2px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--0466c8);
-    content: "";
-    transform: translateY(-50%);
+    display: none;
+  }
+  .mobileNavigation .mobileActive {
+    color: var(--0466c8);
+    background: var(--color-f2f8ff);
+    font-weight: var(--font-weight-semibold);
   }
   .mobileNavigation .dropdownMenu > a {
     position: relative;
@@ -744,9 +743,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--0466c8);
+    background: var(--dbdbdb);
     content: "";
     transform: translateY(-50%);
+  }
+  .mobileNavigation .dropdownMenu > a[aria-current="page"]::before {
+    background: var(--0466c8);
   }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .mobileNavigation .dropdown { interpolate-size: allow-keywords; }

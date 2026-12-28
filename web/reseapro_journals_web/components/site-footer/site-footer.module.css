@@ -158,13 +158,6 @@
   display: none;
 }
 
-.subscribe .subscribeButton:hover:not(:disabled) .subscribeArrowDesktop,
-.subscribe .subscribeButton:focus-visible:not(:disabled) .subscribeArrowDesktop,
-.subscribe .subscribeButton:hover:not(:disabled) .subscribeArrowMobile,
-.subscribe .subscribeButton:focus-visible:not(:disabled) .subscribeArrowMobile {
-  transform: none;
-}
-
 .subscribe .subscribeButton {
   border-color: var(--0466c8);
   color: var(--ffffff);
