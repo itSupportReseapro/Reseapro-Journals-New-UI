@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar/desktop";
 import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
 import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
 import BackToTopButton from "@/components/back-to-top/BackToTopButton";
+import { isJournalApiConfigured } from "@/lib/journals/public-api";
 import "./globals.css";
 
 const hind = localFont({
@@ -31,12 +32,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const supportsJournalFilters = isJournalApiConfigured();
+
   return (
     <html lang="en" className={`${hind.variable} ${cardo.variable}`}>
       <body>
         <JournalNavigationProvider>
-          <Navbar />
-          <MobileNavbar />
+          <Navbar supportsJournalFilters={supportsJournalFilters} />
+          <MobileNavbar supportsJournalFilters={supportsJournalFilters} />
           {children}
         </JournalNavigationProvider>
         <BackToTopButton />

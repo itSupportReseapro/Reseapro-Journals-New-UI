@@ -7,6 +7,7 @@ export type SiteFooterLink = {
 
 export type SiteFooterSocialLink = SiteFooterLink & {
   icon: StaticImageData | string;
+  hoverIcon?: StaticImageData | string;
 };
 
 export type SiteFooterSection = {

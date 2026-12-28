@@ -3,17 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
-import { IconButton, SecondaryButton } from "@/assets/buttons";
-import { Form } from "@/assets/forms";
-import { InputField } from "@/assets/textbox";
+import { Fragment, Suspense, useEffect, useRef, useState } from "react";
+import { SecondaryButton } from "@/assets/buttons";
 import { VerticalDivider } from "@/assets/dividers";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
-import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
-import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
 import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
+import JournalSearchForm from "../JournalSearchForm";
 import NavEntry from "./NavEntry";
 import SubmitManuscriptButton from "./SubmitManuscriptButton";
 import styles from "./navbar.module.css";
@@ -38,23 +35,31 @@ export default function Navbar({
   submitLabel = "Submit Manuscript",
   submitHref,
   advanceSearchLabel = "Advance Search",
-  advanceSearchHref,
-  searchPlaceholder = "Search here...",
+  searchPlaceholder = "Search by journal name, subject, or keyword...",
   onSearch,
+  supportsJournalFilters = true,
 }: NavbarProps) {
   const pathname = usePathname();
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
   const navbarRef = useRef<HTMLElement | null>(null);
+  const searchPanelRef = useRef<HTMLDivElement | null>(null);
+  const searchToggleRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
-  const [query, setQuery] = useState("");
   const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent | TouchEvent) {
       const target = event.target;
-      if (!(target instanceof Node) || navbarRef.current?.contains(target)) return;
-      setOpenDropdown((current) => ({ ...current, id: null }));
+      if (!(target instanceof Node)) return;
+      if (!navbarRef.current?.contains(target)) {
+        setOpenDropdown((current) => ({ ...current, id: null }));
+        setSearchOpen(false);
+        return;
+      }
+      if (!searchPanelRef.current?.contains(target) && !searchToggleRef.current?.contains(target)) {
+        setSearchOpen(false);
+      }
     }
 
     document.addEventListener("mousedown", handlePointerDown);
@@ -64,12 +69,6 @@ export default function Navbar({
       document.removeEventListener("touchstart", handlePointerDown);
     };
   }, []);
-
-  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
-    if (!onSearch) return;
-    event.preventDefault();
-    onSearch(query);
-  }
 
   function navigateTo(href?: string) {
     if (href) window.location.assign(href);
@@ -109,6 +108,7 @@ export default function Navbar({
                     aria-expanded={searchOpen}
                     className={`${styles.searchToggle} ${searchOpen ? styles.searchActive : ""}`}
                     onClick={() => setSearchOpen((open) => !open)}
+                    ref={searchToggleRef}
                     type="button"
                   >
                     <span>Search</span>
@@ -135,33 +135,18 @@ export default function Navbar({
         aria-hidden={!searchOpen}
         className={`${styles.searchPanel} ${searchOpen ? styles.searchPanelOpen : ""}`}
         inert={!searchOpen}
+        ref={searchPanelRef}
       >
         <div className={styles.searchPanelInner}>
-          <Form action="/search" className={styles.searchForm} method="get" onSubmit={handleSearchSubmit}>
-            <InputField
-              aria-label={searchPlaceholder}
-              className={styles.searchInput}
-              controlClassName={styles.searchInputControl}
-              inputSize="sm"
-              name="q"
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={searchPlaceholder}
-              value={query}
+          <Suspense fallback={null}>
+            <JournalSearchForm
+              advanceSearchLabel={advanceSearchLabel}
+              onClose={() => setSearchOpen(false)}
+              onSearch={onSearch}
+              searchPlaceholder={searchPlaceholder}
+              supportsJournalFilters={supportsJournalFilters}
             />
-            <IconButton aria-label="Submit search" className={styles.searchSubmit} size="md" type="submit" />
-            <SecondaryButton
-              className={styles.advanceButton}
-              leftIcon={<Image src={AdvancedSearchIcon} width={20} height={20} alt="" />}
-              onClick={() => navigateTo(advanceSearchHref)}
-              rightIcon={null}
-              size="md"
-            >
-              {advanceSearchLabel}
-            </SecondaryButton>
-            <button aria-label="Close search" className={styles.closeSearch} onClick={() => setSearchOpen(false)} type="button">
-              <Image src={CloseIcon} width={13} height={13} alt="" aria-hidden="true" />
-            </button>
-          </Form>
+          </Suspense>
         </div>
       </div>
     </header>

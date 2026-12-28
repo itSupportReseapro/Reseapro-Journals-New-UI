@@ -292,6 +292,8 @@
   border-bottom-color: var(--color-e5e5e5);
   opacity: 1;
   visibility: visible;
+  padding-top: var(--spacing-8);
+  background: var(--ffffff);
 }
 
 .searchPanelInner {
@@ -373,6 +375,72 @@
   justify-self: end;
 }
 
+.advancedFiltersPanel {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-rows: 0fr;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 180ms ease,
+    visibility 260ms;
+}
+
+.advancedFiltersPanelOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.advancedFilters {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-12);
+  overflow: hidden;
+  padding: 0;
+  transition: padding 260ms ease;
+}
+
+.advancedFiltersPanelOpen .advancedFilters {
+  padding-bottom: var(--spacing-16);
+}
+
+.advancedFilters label {
+  display: grid;
+  min-width: 0;
+  gap: var(--spacing-4);
+  color: var(--color-4d4d4d);
+  font-size: var(--font-size-b3);
+}
+
+.advancedFilters select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--spacing-8);
+  border: 1px solid var(--dbdbdb);
+  border-radius: var(--radius-sm);
+  color: var(--color-4d4d4d);
+  background: var(--ffffff);
+  font: inherit;
+}
+
+@media (max-width: 900px) {
+  .advancedFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .advancedFilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1050px) {
   .brandAndNav {
     flex: 1 1 auto;
@@ -438,6 +506,10 @@
   .searchForm {
     grid-template-columns: minmax(0, 1fr) 36px auto 20px;
     padding-left: 0;
+  }
+
+  .advancedFilters {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -522,6 +594,7 @@
 
 @media (max-width: 900px) {
   .desktopNavbar { display: none; }
+  .searchPanelOpen { padding-top: 0; }
   .mainInner { width: 100%; min-height: 60px; padding: 12px 20px; }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
   .journalDetailBrandAndNav { flex: 1 1 auto; width: auto; }
@@ -708,6 +781,8 @@
 @media (prefers-reduced-motion: reduce) {
   .searchPanel,
   .searchForm,
+  .advancedFiltersPanel,
+  .advancedFilters,
   .mobileMenuLayer,
   .mobileMenu,
   .dropdown > summary img {

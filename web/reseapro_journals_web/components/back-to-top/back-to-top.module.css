@@ -1,7 +1,7 @@
 .backToTop {
   position: fixed;
   z-index: 1000;
-  right: clamp(19px, calc((100vw - min(75vw, 1425px)) / 2 + 7px), 255px);
+  right: max(24px, calc((100vw - min(var(--layout-container-width), 100vw - 48px)) / 2));
   bottom: 16px;
   width: 40px;
   height: 40px;
@@ -32,9 +32,9 @@
   background: #0352a0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767px) {
   .backToTop {
-    right: 12px;
+    right: max(12px, calc((100vw - min(var(--layout-container-width), 100vw - 40px)) / 2));
     bottom: 12px;
   }
 }

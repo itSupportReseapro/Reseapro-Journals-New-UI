@@ -1,14 +1,18 @@
 import FacebookIcon from "@/assets/icons/social-icon/facebook.svg";
+import FacebookHoverIcon from "@/assets/icons/social-icon/facebook-hover.svg";
 import InstagramIcon from "@/assets/icons/social-icon/instagram.svg";
+import InstagramHoverIcon from "@/assets/icons/social-icon/instagram-hover.svg";
 import LinkedInIcon from "@/assets/icons/social-icon/linkedin.svg";
+import LinkedInHoverIcon from "@/assets/icons/social-icon/linkedin-hover.svg";
 import XIcon from "@/assets/icons/social-icon/x.svg";
+import XHoverIcon from "@/assets/icons/social-icon/x-hover.svg";
 import type { SiteFooterContent } from "./types";
 
 export const defaultSiteFooterContent: SiteFooterContent = {
   brandDescription:
-    "Reseapro Journals supports global researchers by publishing peer-reviewed open-access journals with rigorous and impartial peer-review research, DOI assignment, and wide research sharing across academic disciplines.",
+    "Reseapro Journals supports global researchers by publishing peer-reviewed\nopen-access journals with rigorous and impartial peer-review research, DOI\nassignment, and wide research sharing across academic disciplines.",
   newsletterTitle: "Get the latest information",
-  newsletterPlaceholder: "Enter your email address",
+  newsletterPlaceholder: "Enter your email",
   newsletterButtonLabel: "Subscribe Now",
   columns: [
     {
@@ -18,7 +22,7 @@ export const defaultSiteFooterContent: SiteFooterContent = {
           links: [
             { label: "Peer Review Policy" },
             { label: "Registration" },
-            { label: "Contact Reseapro Journals" },
+            { label: "Contact Reseapro Journal" },
           ],
         },
       ],
@@ -28,9 +32,9 @@ export const defaultSiteFooterContent: SiteFooterContent = {
         {
           title: "Roles and Responsibility",
           links: [
-            { label: "For Author" },
-            { label: "For Reviewer" },
-            { label: "For Editor" },
+            { label: "For Authors" },
+            { label: "For Reviewers" },
+            { label: "For Editors" },
           ],
         },
       ],
@@ -52,20 +56,17 @@ export const defaultSiteFooterContent: SiteFooterContent = {
         {
           title: "Follow Us",
           socialLinks: [
-            { label: "LinkedIn", icon: LinkedInIcon },
-            { label: "Facebook", icon: FacebookIcon },
-            { label: "Instagram", icon: InstagramIcon },
-            { label: "X", icon: XIcon },
+            { label: "LinkedIn", icon: LinkedInIcon, hoverIcon: LinkedInHoverIcon },
+            { label: "Facebook", icon: FacebookIcon, hoverIcon: FacebookHoverIcon },
+            { label: "Instagram", icon: InstagramIcon, hoverIcon: InstagramHoverIcon },
+            { label: "X", icon: XIcon, hoverIcon: XHoverIcon },
           ],
         },
         {
           title: "Office Address",
-          text: `Unit No - DCB-401, 4th Floor,
-DLF Cyber City, Chandaka
-Industrial Estate, Patia,
-
-Bhubaneswar - 751024,
-Odisha, India`,
+          text: `Unit No - DCB-401, 4th Floor, DLF Cyber City,
+Chandaka Industrial Estate, Patia,
+Bhubaneswar - 751024, Odisha, India`,
         },
       ],
     },
@@ -73,6 +74,6 @@ Odisha, India`,
   copyright: "Copyright © 2026 - www.reseaprojournals.com. All rights reserved.",
   legalLinks: [
     { label: "Privacy Policy" },
-    { label: "Terms & Conditions" },
+    { label: "Terms and Conditions" },
   ],
 };

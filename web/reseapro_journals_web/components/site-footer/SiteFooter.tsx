@@ -93,8 +93,15 @@ export default function SiteFooter({
                     ) : null}
                     {section.socialLinks?.length ? (
                       <div aria-label={section.title} className={styles.socialLinks}>
-                        {section.socialLinks.map(({ href, icon, label }) => {
-                          const socialIcon = <Image alt="" height={32} src={icon} width={32} />;
+                        {section.socialLinks.map(({ href, hoverIcon, icon, label }) => {
+                          const socialIcon = (
+                            <span className={styles.socialIcon}>
+                              <Image alt="" aria-hidden="true" className={styles.socialIconDefault} height={32} src={icon} width={32} />
+                              {hoverIcon ? (
+                                <Image alt="" aria-hidden="true" className={styles.socialIconHover} height={32} src={hoverIcon} width={32} />
+                              ) : null}
+                            </span>
+                          );
                           return href ? (
                             <a aria-label={label} className={styles.socialLink} href={href} key={label}>
                               {socialIcon}

@@ -16,4 +16,5 @@ export type NavbarProps = {
   advanceSearchHref?: string;
   searchPlaceholder?: string;
   onSearch?: (query: string) => void;
+  supportsJournalFilters?: boolean;
 };

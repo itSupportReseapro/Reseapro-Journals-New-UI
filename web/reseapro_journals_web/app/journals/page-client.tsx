@@ -1,13 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { useState, type FormEvent } from "react";
-import { Form } from "@/assets/forms";
+import { useState } from "react";
 import { JournalCard } from "@/assets/cards";
-import { IconButton, PrimaryButton } from "@/assets/buttons";
-import { InputField, SelectField } from "@/assets/textbox";
-import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
-import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
+import { IconButton } from "@/assets/buttons";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import { useJournals } from "@/hooks/journals/useJournals";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
@@ -31,9 +26,9 @@ export default function AllJournalsPage({
   initialError?: string;
   initialRetryAfter?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const query = initialQuery.q ?? "";
   const [activeLetter, setActiveLetter] = useState("All");
-  const [filters, setFilters] = useState<Pick<JournalListQuery, "access_type" | "accepts_submissions" | "sort" | "order">>({});
+  const filters = initialQuery;
   const journalQuery: JournalListQuery = {
     ...initialQuery,
     q: query.trim() || undefined,
@@ -66,119 +61,31 @@ export default function AllJournalsPage({
     }, {}),
   ).sort(([firstLetter], [secondLetter]) => firstLetter.localeCompare(secondLetter));
 
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-  }
-
   return (
     <>
       <main className={styles.page}>
         <div className={styles.container}>
-          <header className={styles.searchSection}>
-            <h1>Showing {page.pagination.total} Journals</h1>
-            <Form className={styles.searchForm} onSubmit={handleSearch} role="search">
-              <label className={styles.searchLabel} htmlFor="journal-search">Search Journals</label>
-              <div className={styles.searchControls}>
-                <div className={styles.inputWrap}>
-                  <InputField
-                    aria-label="Search journals"
-                    className={styles.searchInput}
-                    controlClassName={styles.searchControl}
-                    id="journal-search"
-                    inputSize="md"
-                    maxLength={100}
-                    name="q"
-                    onChange={(event) => {
-                      setQuery(event.target.value);
-                    }}
-                    placeholder="Search by journal name, subject, or keyword..."
-                    value={query}
-                  />
-                  <Image alt="" aria-hidden="true" className={styles.searchIcon} height={20} src={SearchIcon} width={20} />
-                </div>
-                <PrimaryButton
-                  className={styles.findButton}
-                  leftIcon={null}
-                  rightIcon={<Image src={ArrowIcon} width={16} height={16} alt="" aria-hidden="true" />}
-                  size="lg"
-                  style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
-                  type="submit"
-                >
-                  Find Journal
-                </PrimaryButton>
-              </div>
-            </Form>
-
-            <nav className={styles.alphabet} aria-label="Filter journals by first letter">
-              {alphabet.map((letter) => (
-                <IconButton
-                  aria-pressed={selectedLetter === letter}
-                  className={`${styles.letterButton} ${selectedLetter === letter ? styles.activeLetter : ""}`}
-                  disabled={letter !== "All" && !page.loading && !availableLetters.has(letter)}
-                  key={letter}
-                  label={letter === "All" ? "Show all journals" : `Filter journals starting with ${letter}`}
-                  onClick={() => {
-                    setActiveLetter(letter);
-                  }}
-                  type="button"
-                  icon={null}
-                  text={letter}
-                />
-              ))}
-            </nav>
-          </header>
+          <p className={styles.resultsSummary}>Showing {page.pagination.total} Journals</p>
+          <nav className={styles.alphabet} aria-label="Filter journals by first letter">
+            {alphabet.map((letter) => (
+              <IconButton
+                aria-pressed={selectedLetter === letter}
+                className={`${styles.letterButton} ${selectedLetter === letter ? styles.activeLetter : ""}`}
+                disabled={letter !== "All" && !page.loading && !availableLetters.has(letter)}
+                key={letter}
+                label={letter === "All" ? "Show all journals" : `Filter journals starting with ${letter}`}
+                onClick={() => {
+                  setActiveLetter(letter);
+                }}
+                type="button"
+                icon={null}
+                text={letter}
+              />
+            ))}
+          </nav>
 
           {page.error ? (
             <p className={styles.emptyState} role="alert">We couldn&apos;t load the journal list. Please try again.</p>
-          ) : null}
-
-          {initialPage.source === "api" ? (
-            <details className={styles.filtersDisclosure}>
-              <summary>More filters</summary>
-              <div className={styles.filters}>
-                <SelectField
-                  label="Access type"
-                  options={[
-                    { value: "open_access", label: "Open Access" },
-                    { value: "closed_access", label: "Closed Access" },
-                    { value: "hybrid", label: "Hybrid" },
-                  ]}
-                  onChange={(event) => setFilters((current) => ({ ...current, access_type: (event.target.value || undefined) as JournalListQuery["access_type"] }))}
-                  placeholder="Any access type"
-                  value={filters.access_type ?? ""}
-                />
-                <SelectField
-                  label="Accepts submissions"
-                  options={[
-                    { value: "true", label: "Yes" },
-                    { value: "false", label: "No" },
-                  ]}
-                  onChange={(event) => setFilters((current) => ({ ...current, accepts_submissions: (event.target.value || undefined) as JournalListQuery["accepts_submissions"] }))}
-                  placeholder="Any"
-                  value={filters.accepts_submissions ?? ""}
-                />
-                <SelectField
-                  label="Sort by"
-                  options={[
-                    { value: "name", label: "Journal name" },
-                    { value: "short_name", label: "Short name" },
-                    { value: "journal_code", label: "Journal code" },
-                    { value: "established_year", label: "Established year" },
-                  ]}
-                  onChange={(event) => setFilters((current) => ({ ...current, sort: (event.target.value || undefined) as JournalListQuery["sort"] }))}
-                  value={filters.sort ?? initialQuery.sort ?? "name"}
-                />
-                <SelectField
-                  label="Order"
-                  options={[
-                    { value: "asc", label: "Ascending" },
-                    { value: "desc", label: "Descending" },
-                  ]}
-                  onChange={(event) => setFilters((current) => ({ ...current, order: (event.target.value || undefined) as JournalListQuery["order"] }))}
-                  value={filters.order ?? initialQuery.order ?? "asc"}
-                />
-              </div>
-            </details>
           ) : null}
 
           {filteredJournals.length > 0 ? (

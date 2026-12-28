@@ -3,18 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
-import { IconButton, SecondaryButton } from "@/assets/buttons";
-import { Form } from "@/assets/forms";
-import { InputField } from "@/assets/textbox";
-import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
-import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
+import { Suspense, useEffect, useRef, useState } from "react";
 import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
 import MobileSearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
 import MobileMenuDrawer from "../desktop/MobileMenuDrawer";
 import { useJournalNavigation } from "../JournalNavigationContext";
 import { defaultNavigationItems } from "../desktop/Navbar";
+import JournalSearchForm from "../JournalSearchForm";
 import sharedStyles from "../desktop/navbar.module.css";
 import styles from "./mobile-navbar.module.css";
 import type { NavbarProps } from "../desktop/types";
@@ -27,30 +23,45 @@ export default function MobileNavbar({
   submitHref,
   advanceSearchLabel = "Advance Search",
   advanceSearchHref,
-  searchPlaceholder = "Search here...",
+  searchPlaceholder = "Search by journal name, subject, or keyword...",
   onSearch,
+  supportsJournalFilters = true,
 }: NavbarProps) {
   const pathname = usePathname();
   const journalNavigation = useJournalNavigation();
+  const navbarRef = useRef<HTMLElement | null>(null);
+  const searchPanelRef = useRef<HTMLDivElement | null>(null);
+  const searchToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
   const journalHomeHref = pathname?.match(/^\/journals\/[^/]+/)?.[0] ?? "/journals";
 
-  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
-    if (!onSearch) return;
-    event.preventDefault();
-    onSearch(query);
-  }
+  useEffect(() => {
+    if (!searchOpen) return undefined;
+
+    function closeSearchOnOutsideClick(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node
+        && !searchPanelRef.current?.contains(target)
+        && !searchToggleRef.current?.contains(target)
+      ) {
+        setSearchOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", closeSearchOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeSearchOnOutsideClick);
+  }, [searchOpen]);
 
   function navigateTo(href?: string) {
     if (href) window.location.assign(href);
   }
 
   return (
-    <header className={`${sharedStyles.navbar} ${styles.mobileNavbar}`}>
+    <header className={`${sharedStyles.navbar} ${styles.mobileNavbar}`} ref={navbarRef}>
       <div className={`${sharedStyles.mainRow} ${styles.mobileMainRow}`}>
         <div className={`${sharedStyles.mainInner} ${styles.mobileMainInner}`}>
           <div className={`${sharedStyles.brandAndNav} ${isJournalDetailRoute ? sharedStyles.journalDetailBrandAndNav : ""}`}>
@@ -74,6 +85,7 @@ export default function MobileNavbar({
                 aria-label="Search"
                 className={sharedStyles.mobileSearchButton}
                 onClick={() => setSearchOpen((open) => !open)}
+                ref={searchToggleRef}
                 type="button"
               >
                 <Image src={MobileSearchIcon} width={24} height={24} alt="" aria-hidden="true" />
@@ -115,43 +127,18 @@ export default function MobileNavbar({
         aria-hidden={!searchOpen}
         className={`${sharedStyles.searchPanel} ${searchOpen ? sharedStyles.searchPanelOpen : ""}`}
         inert={!searchOpen}
+        ref={searchPanelRef}
       >
         <div className={sharedStyles.searchPanelInner}>
-          <Form action="/search" className={sharedStyles.searchForm} method="get" onSubmit={handleSearchSubmit}>
-            <InputField
-              aria-label={searchPlaceholder}
-              className={sharedStyles.searchInput}
-              controlClassName={sharedStyles.searchInputControl}
-              inputSize="sm"
-              name="q"
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={searchPlaceholder}
-              value={query}
+          <Suspense fallback={null}>
+            <JournalSearchForm
+              advanceSearchLabel={advanceSearchLabel}
+              onClose={() => setSearchOpen(false)}
+              onSearch={onSearch}
+              searchPlaceholder={searchPlaceholder}
+              supportsJournalFilters={supportsJournalFilters}
             />
-            <IconButton
-              aria-label="Submit search"
-              className={sharedStyles.searchSubmit}
-              size="md"
-              type="submit"
-            />
-            <SecondaryButton
-              className={sharedStyles.advanceButton}
-              leftIcon={<Image src={AdvancedSearchIcon} width={20} height={20} alt="" />}
-              onClick={() => navigateTo(advanceSearchHref)}
-              rightIcon={null}
-              size="md"
-            >
-              {advanceSearchLabel}
-            </SecondaryButton>
-            <button
-              aria-label="Close search"
-              className={sharedStyles.closeSearch}
-              onClick={() => setSearchOpen(false)}
-              type="button"
-            >
-              <Image src={CloseIcon} width={13} height={13} alt="" aria-hidden="true" />
-            </button>
-          </Form>
+          </Suspense>
         </div>
       </div>
     </header>

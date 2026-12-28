@@ -26,14 +26,30 @@ function ArrowUpIcon() {
 
 export default function BackToTopButton() {
   const [visible, setVisible] = useState(false);
+  const [returningToTop, setReturningToTop] = useState(false);
 
   useEffect(() => {
-    const updateVisibility = () => setVisible(window.scrollY > 300);
+    const updateVisibility = () => {
+      const footer = document.querySelector("footer");
+      const button = document.querySelector('[aria-label="Back to top"]');
+      const footerTop = footer?.getBoundingClientRect().top;
+      const buttonBottom = button?.getBoundingClientRect().bottom ?? window.innerHeight;
+      const footerDoesNotOverlap = footerTop === undefined || footerTop >= buttonBottom;
+      if (returningToTop && window.scrollY === 0) setReturningToTop(false);
+      setVisible((window.scrollY > 300 || returningToTop) && footerDoesNotOverlap);
+    };
+    const finishScroll = () => setReturningToTop(false);
 
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", updateVisibility);
-  }, []);
+    window.addEventListener("resize", updateVisibility);
+    window.addEventListener("scrollend", finishScroll);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+      window.removeEventListener("scrollend", finishScroll);
+    };
+  }, [returningToTop]);
 
   return (
     <IconButton
@@ -45,6 +61,7 @@ export default function BackToTopButton() {
       disabled={!visible}
       onClick={() => {
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setReturningToTop(true);
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       }}
     />
