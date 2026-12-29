@@ -37,7 +37,7 @@ export default function AuthorInformationForm() {
           <InputField
             autoComplete="name"
             inputSize="md"
-            label="Full Name *"
+            label="Name"
             name="fullName"
             placeholder="Enter your full name"
             required
@@ -45,18 +45,18 @@ export default function AuthorInformationForm() {
           <InputField
             autoComplete="email"
             inputSize="md"
-            label="Email Address *"
+            label="Email"
             name="email"
-            placeholder="Enter your e-mail address"
+            placeholder="Enter your email"
             required
             type="email"
           />
           <InputField
             autoComplete="tel"
             inputSize="md"
-            label="Phone Number *"
+            label="Phone Number"
             name="phone"
-            placeholder="111-222-3333"
+            placeholder="Enter your phone number"
             required
             type="tel"
           />
@@ -64,7 +64,7 @@ export default function AuthorInformationForm() {
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             className={styles.authorUploadField}
             controlClassName={styles.authorUploadControl}
-            label="Upload Article *"
+            label="Upload Article"
             name="article"
             required
             type="file"
@@ -78,7 +78,7 @@ export default function AuthorInformationForm() {
           style={{ backgroundColor: "#0466C8", borderColor: "#0466C8", color: "#fff" }}
           type="submit"
         >
-          Submit Now
+          Submit
         </PrimaryButton>
         {message && <p aria-live="polite" className={styles.formMessage}>{message}</p>}
       </Form>

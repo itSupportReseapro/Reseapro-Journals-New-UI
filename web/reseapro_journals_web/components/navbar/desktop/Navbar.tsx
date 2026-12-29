@@ -7,10 +7,14 @@ import { Fragment, Suspense, useEffect, useRef, useState } from "react";
 import { SecondaryButton } from "@/assets/buttons";
 import { VerticalDivider } from "@/assets/dividers";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
+import MobileSearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
+import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
+import { useJournalNavigation } from "../JournalNavigationContext";
 import JournalSearchForm from "../JournalSearchForm";
+import MobileMenuDrawer from "./MobileMenuDrawer";
 import NavEntry from "./NavEntry";
 import SubmitManuscriptButton from "./SubmitManuscriptButton";
 import styles from "./navbar.module.css";
@@ -35,16 +39,26 @@ export default function Navbar({
   submitLabel = "Submit Manuscript",
   submitHref,
   advanceSearchLabel = "Advance Search",
+  advanceSearchHref,
   searchPlaceholder = "Search by journal name, subject, or keyword...",
   onSearch,
   supportsJournalFilters = true,
 }: NavbarProps) {
   const pathname = usePathname();
+  const journalNavigation = useJournalNavigation();
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
+  const journalHomeHref = pathname?.match(/^\/journals\/[^/]+/)?.[0] ?? "/journals";
+  const currentJournalPageLabel = journalNavigation?.items.find((item) => item.href === pathname)?.label
+    ?? journalNavigation?.items
+      .flatMap((item) => item.children ?? [])
+      .find((item) => item.href === pathname)?.label
+    ?? "Journal Home";
   const navbarRef = useRef<HTMLElement | null>(null);
   const searchPanelRef = useRef<HTMLDivElement | null>(null);
   const searchToggleRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
   const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
 
@@ -74,13 +88,17 @@ export default function Navbar({
     if (href) window.location.assign(href);
   }
 
-  if (isJournalDetailRoute) return null;
-
   return (
-    <header className={`${styles.navbar} ${styles.desktopNavbar}`} ref={navbarRef}>
+    <header
+      className={`${styles.navbar} ${styles.desktopNavbar} ${isJournalDetailRoute ? styles.journalDetailNavbar : ""}`}
+      ref={navbarRef}
+    >
       <div className={styles.mainRow}>
         <div className={styles.mainInner}>
-          <div className={styles.brandAndNav}>
+          <div className={`${styles.brandAndNav} ${isJournalDetailRoute ? styles.journalDetailBrandAndNav : ""}`}>
+            <Link className={styles.journalHomeLabel} href={journalHomeHref}>
+              {currentJournalPageLabel}
+            </Link>
             <Link className={styles.logo} href="/" aria-label="Reseapro Journals home">
               <Image className={styles.logoImage} src={ReseaproLogo} width={190} height={36} alt="" priority />
             </Link>
@@ -118,6 +136,33 @@ export default function Navbar({
               </div>
             </nav>
           </div>
+          <div className={styles.mobileActions}>
+            {isJournalDetailRoute ? null : (
+              <button
+                aria-label="Search"
+                className={styles.mobileSearchButton}
+                onClick={() => setSearchOpen((open) => !open)}
+                ref={searchToggleRef}
+                type="button"
+              >
+                <Image src={MobileSearchIcon} width={24} height={24} alt="" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              aria-controls="mobile-navigation-dialog"
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              className={styles.mobileMenuButton}
+              onClick={() => {
+                setSearchOpen(false);
+                setMobileMenuOpen((open) => !open);
+              }}
+              ref={mobileMenuTriggerRef}
+              type="button"
+            >
+              <Image src={SideMenuIcon} width={24} height={24} alt="" aria-hidden="true" />
+            </button>
+          </div>
           <div className={styles.actions}>
             <SecondaryButton
               className={styles.loginButton}
@@ -131,6 +176,21 @@ export default function Navbar({
           </div>
         </div>
       </div>
+      <MobileMenuDrawer
+        advanceSearchHref={advanceSearchHref}
+        advanceSearchLabel={advanceSearchLabel}
+        isOpen={mobileMenuOpen}
+        loginHref={loginHref}
+        loginLabel={loginLabel}
+        navigationItems={isJournalDetailRoute
+          ? journalNavigation?.pathname === pathname ? journalNavigation.items : null
+          : navigationItems}
+        journalMenu={isJournalDetailRoute}
+        onNavigate={navigateTo}
+        onOpenChange={setMobileMenuOpen}
+        submitHref={submitHref}
+        submitLabel={submitLabel}
+      />
       <div
         aria-hidden={!searchOpen}
         className={`${styles.searchPanel} ${searchOpen ? styles.searchPanelOpen : ""}`}

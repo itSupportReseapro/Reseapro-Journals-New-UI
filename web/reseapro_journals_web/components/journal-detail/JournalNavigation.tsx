@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import ChevronIcon from "@/assets/icons/navbar-icon/dropdown-arrow.svg";
 import JournalHomeIcon from "@/assets/icons/journal-icon/home.svg";
 import SubmitManuscriptButton from "@/components/navbar/desktop/SubmitManuscriptButton";
 import { useSetJournalNavigation } from "@/components/navbar/JournalNavigationContext";
@@ -53,6 +54,20 @@ const staticAuthorInstructionChildren: JournalNavigationItem[] = [
 
 const emptyItems: JournalNavigationItem[] = [];
 
+function uniqueChildren(children: NonNullable<JournalNavigationItem["children"]>) {
+  const seenIds = new Set<string>();
+  const seenLabels = new Set<string>();
+
+  return children.filter((child) => {
+    const id = child.id.trim().toLowerCase();
+    const label = child.label.trim().toLowerCase();
+    if (seenIds.has(id) || seenLabels.has(label)) return false;
+    seenIds.add(id);
+    seenLabels.add(label);
+    return true;
+  });
+}
+
 export default function JournalNavigation({
   items = emptyItems,
   journalId,
@@ -77,11 +92,12 @@ export default function JournalNavigation({
             (staticChild) => !(backendChildren?.length ? backendChildren : item.children ?? []).some((child) => child.id === staticChild.id),
           )]
         : backendChildren?.length ? backendChildren : item.children;
+      const distinctChildren = children ? uniqueChildren(children) : undefined;
       const hydratedItem = {
         ...item,
         label: backendItems.get(item.id)?.label || item.label,
-        hasDropdown: Boolean(children?.length),
-        children: children?.length ? children : undefined,
+        hasDropdown: Boolean(distinctChildren?.length),
+        children: distinctChildren?.length ? distinctChildren : undefined,
       };
 
       if (!journalId) return hydratedItem;
@@ -165,7 +181,15 @@ export default function JournalNavigation({
               <summary
                 className={`${styles.journalNavLink} ${isActive ? styles.activeJournalNavLink : ""}`}
               >
-                {item.label}<span aria-hidden="true" className={styles.navCaret} />
+                {item.label}
+                <Image
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.navCaret}
+                  height={8}
+                  src={ChevronIcon}
+                  width={13}
+                />
               </summary>
               <div className={styles.journalNavMenu}>
                 {item.children.map((child) => {

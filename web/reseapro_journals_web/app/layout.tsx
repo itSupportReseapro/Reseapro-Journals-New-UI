@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
-import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
 import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
 import BackToTopButton from "@/components/back-to-top/BackToTopButton";
 import { isJournalApiConfigured } from "@/lib/journals/public-api";
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <JournalNavigationProvider>
           <Navbar supportsJournalFilters={supportsJournalFilters} />
-          <MobileNavbar supportsJournalFilters={supportsJournalFilters} />
           {children}
         </JournalNavigationProvider>
         <BackToTopButton />

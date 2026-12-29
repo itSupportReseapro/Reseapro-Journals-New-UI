@@ -46,7 +46,7 @@
 }
 
 .contentBreadcrumbs + .overviewGrid {
-  margin-top: var(--spacing-8);
+  margin-top: 16px;
 }
 
 .breadcrumbsWithSection {
@@ -188,6 +188,7 @@
 
 .journalNavTopBar {
   margin-top: -24px;
+  box-shadow: none;
 }
 
 @media (max-width: 1092px) {
@@ -196,9 +197,15 @@
   }
 }
 
+@media (min-width: 1093px) {
+  .journalNavTopBar ~ .container {
+    margin-top: 20px;
+  }
+}
+
 .journalNavTopBar .journalNavInner {
-  width: min(1140px, calc(100% - 48px));
-  min-height: 59px;
+  width: min(var(--layout-container-width), calc(100% - 48px));
+  min-height: 80px;
   gap: 24px;
 }
 
@@ -221,7 +228,7 @@
 }
 
 .journalNavTopBar .journalNavLink {
-  min-height: 59px;
+  min-height: 80px;
   color: #4d4d4d;
   font-family: var(--font-family-body);
   font-size: 14px;
@@ -235,17 +242,24 @@
 }
 
 .journalNavTopBar .journalNavDropdown {
-  height: 59px;
+  height: 80px;
 }
 
 .journalNavTopBar .journalNavDropdown > summary {
-  height: 59px;
+  height: 22px;
+  min-height: 22px;
+  color: var(--nav-color);
+  font-family: var(--nav-font-family);
+  font-size: var(--nav-font-size);
+  font-style: normal;
+  font-weight: var(--nav-font-weight);
+  line-height: 22px;
 }
 
 .journalNavInner {
   display: flex;
   width: min(var(--layout-container-width), calc(100% - 48px));
-  min-height: 56px;
+  min-height: 80px;
   align-items: center;
   gap: var(--spacing-26);
   overflow: visible;
@@ -264,7 +278,7 @@
 .journalNavLink {
   position: relative;
   display: inline-flex;
-  min-height: 56px;
+  min-height: 80px;
   flex: 0 0 auto;
   align-items: center;
   gap: var(--spacing-8);
@@ -276,16 +290,29 @@
 .journalNavDropdown {
   position: relative;
   display: flex;
-  height: 56px;
+  height: 80px;
   flex: 0 0 auto;
   align-items: center;
 }
 
 .journalNavDropdown > summary {
-  display: flex;
-  height: 56px;
+  display: inline-flex;
+  height: 22px;
+  min-height: 22px;
   align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: 0;
+  border: 0;
+  color: var(--nav-color);
+  background: transparent;
+  font-family: var(--nav-font-family);
+  font-size: var(--nav-font-size);
+  font-style: normal;
+  font-weight: var(--nav-font-weight);
+  line-height: 22px;
   list-style: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -293,21 +320,42 @@
   display: none;
 }
 
+.journalNavDropdown > summary:focus-visible {
+  outline: 2px solid var(--color-rgb-4-102-200-45);
+  outline-offset: 3px;
+}
+
 .journalNavMenu {
   position: absolute;
-  top: 64px;
+  top: calc(100% + 8px);
   left: 0;
   z-index: 5;
-  display: grid;
+  display: flex;
   width: max-content;
   min-width: 132px;
-  max-width: min(calc(100vw - 32px), 480px);
-  gap: 2px;
-  padding: var(--spacing-8);
-  border: 1px solid var(--color-dedede);
-  border-radius: var(--radius-sm);
+  max-width: calc(100vw - 24px);
+  flex-direction: column;
+  padding: var(--spacing-6);
+  border: 1px solid var(--color-e2e7ed);
+  border-radius: var(--radius-6);
   background: var(--ffffff);
-  box-shadow: 0 5px 14px var(--color-rgb-27-41-58-12);
+  box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 0s linear 160ms;
+}
+
+.journalNavDropdown[open] .journalNavMenu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .journalNavMenu > a {
@@ -337,34 +385,36 @@
   }
 }
 
-.navCaret {
-  width: 7px;
-  height: 7px;
-  margin-top: -4px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: rotate(45deg);
+@media (min-width: 1093px) and (max-width: 1199px) {
+  .journalNavTopBar .journalNavInner {
+    gap: var(--spacing-12);
+    overflow: visible;
+  }
 }
 
-.journalNavDropdown > summary .navCaret {
+.navCaret {
+  width: 13px;
+  height: 8px;
+  flex: 0 0 13px;
   transition: transform 200ms ease;
 }
 
 .journalNavDropdown[open] > summary .navCaret {
-  transform: rotate(225deg);
+  transform: rotate(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .journalNavMenu,
   .journalNavDropdown > summary .navCaret {
-    transition-duration: 0.01ms;
+    transition: none;
   }
 }
 
 .overviewGrid {
   display: grid;
-  grid-template-columns: minmax(0, 768px) 332px;
+  grid-template-columns: minmax(0, 1fr) 295px;
   align-items: start;
-  gap: 40px;
+  gap: 36px;
   margin-top: var(--spacing-32);
 }
 
@@ -430,12 +480,19 @@
   content: "";
 }
 
-.aboutJournalImage {
+.aboutJournalVisual {
   display: block;
   float: left;
-  width: 120px;
-  height: 171px;
-  margin: 0 14px 8px 0;
+  position: relative;
+  width: 106px;
+  height: 151px;
+  margin: 0 18px 8px 0;
+}
+
+.aboutJournalImage {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -443,9 +500,58 @@
   object-fit: contain;
 }
 
+.aboutOpenAccess {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  isolation: isolate;
+  opacity: 1;
+}
+
+.aboutOpenAccess::before {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(100% at 0 100%);
+  background: var(--ffffff);
+  content: "";
+  filter: drop-shadow(0 4px 20px rgb(0 0 0 / 8%));
+  z-index: -1;
+}
+
+.aboutOpenAccessIcon {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.aboutIssn {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  max-width: 100%;
+  padding: 2px 4px;
+  background: var(--ffffff);
+  color: var(--color-555);
+  font-size: 8px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.aboutIssnFallback {
+  margin: 0 0 var(--spacing-8);
+  color: var(--color-555);
+  font-size: var(--font-size-13);
+}
+
 .aboutSection .aboutIntroFlow .sectionTitle {
-  width: calc(100% - 134px);
-  margin: 0 0 8px 134px;
+  width: calc(100% - 124px);
+  margin: 0 0 8px 124px;
   padding-bottom: 8px;
   color: var(--0466c8);
   font: 700 20px/120% var(--font-family-heading);
@@ -662,7 +768,7 @@
 .aboutJournalCopy {
   margin-bottom: var(--spacing-8);
   font-family: var(--font-family-body);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: var(--font-weight-regular);
   line-height: 1.4;
   letter-spacing: 0;
@@ -756,12 +862,12 @@
 
 .authorCard.authorCard {
   display: flex;
-  width: 332px;
+  width: 295px;
   max-width: 100%;
-  height: 484px;
+  min-height: 430px;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  gap: 14px;
+  padding: 18px;
   border: 1.5px solid #e1e1e1;
   border-radius: 8px;
   background: #ffffff;
@@ -769,15 +875,13 @@
 }
 
 .authorTitle {
-  width: 292px;
-  height: 24px;
-  opacity: 1;
+  width: 100%;
   color: #0466c8;
   font-family: "cardo", "cardo Fallback";
-  font-size: 20px;
+  font-size: 18px;
   font-style: normal;
   font-weight: 700;
-  line-height: 120%;
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
@@ -792,10 +896,10 @@
   width: 100%;
   color: #4d4d4d;
   font-family: var(--font-family-body);
-  font-size: 14px;
+  font-size: 13px;
   font-style: normal;
   font-weight: 400;
-  line-height: 140%;
+  line-height: 1.4;
   letter-spacing: 0;
 }
 
@@ -819,9 +923,8 @@
 
 .authorFields {
   display: flex;
-  width: 292px;
+  width: 100%;
   max-width: 100%;
-  height: 292px;
   flex-direction: column;
   gap: 0;
 }
@@ -833,10 +936,10 @@
 .authorFields > div > label {
   display: block;
   width: 100%;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--color-505050);
   font-family: var(--font-family-body);
-  font-size: 14px;
+  font-size: 13px;
   font-style: normal;
   font-weight: 400;
   line-height: 140%;
@@ -845,10 +948,10 @@
 }
 
 .authorFields > div > div {
-  width: 292px;
+  width: 100%;
   max-width: 100%;
-  height: 40px;
-  min-height: 40px;
+  height: 36px;
+  min-height: 36px;
   padding: 8px 12px;
   gap: 4px;
   border-radius: 4px;
@@ -858,8 +961,8 @@
 
 .authorUploadControl.authorUploadControl {
   position: relative;
-  height: 40px;
-  min-height: 40px;
+  height: 36px;
+  min-height: 36px;
   padding: 0 12px;
   border-color: #dbdbdb;
   border-radius: 4px;
@@ -897,10 +1000,10 @@
 }
 
 .authorSubmit {
-  width: 292px;
+  width: 100%;
   max-width: 100%;
-  height: 40px;
-  min-height: 40px;
+  height: 36px;
+  min-height: 36px;
   gap: 8px;
   padding: 8px 16px;
   border-width: 1px;
@@ -917,6 +1020,14 @@
 
 .dataSection {
   margin-top: 32px;
+}
+
+#journal-indexing {
+  height: 134px;
+}
+
+#journal-glance {
+  height: 169px;
 }
 
 .dataSection .sectionTitle {
@@ -964,6 +1075,16 @@
   border-radius: var(--radius-md);
 }
 
+#journal-indexing .indexingCard {
+  height: 94px;
+  padding: var(--spacing-12);
+}
+
+#journal-glance .glanceCard {
+  height: 129px;
+  padding: 15px;
+}
+
 .indexingGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(287px, 100%), 287px));
@@ -974,10 +1095,11 @@
 
 .indexingItem {
   display: grid;
-  width: 287px;
+  width: 256px;
   max-width: 80vw;
-  flex: 0 0 287px;
-  min-height: 68px;
+  height: 62px;
+  min-height: 62px;
+  flex: 0 0 256px;
   place-items: center;
   padding: var(--spacing-10) var(--spacing-16);
   border: 1px solid var(--color-dedede);
@@ -992,16 +1114,11 @@
   .indexingGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  .indexingItem {
-    width: 100%;
-    max-width: 100%;
-    flex-basis: auto;
-  }
 }
 
-a.indexingItem:hover {
+.indexingItem:hover {
   border-color: var(--color-9fc7ed);
+  background: #c3e0fe;
   box-shadow: 0 4px 12px var(--color-rgb-18-42-69-8);
 }
 
@@ -1036,6 +1153,17 @@ a.indexingItem:hover {
   padding: 12px;
   border-color: #dbdbdb;
   border-radius: var(--radius-sm);
+}
+
+@media (min-width: 1200px) {
+  #journal-glance .metricsGrid {
+    grid-template-columns: repeat(6, minmax(0, 171.33px));
+    justify-content: space-between;
+  }
+
+  #journal-glance .metricCard.metricCard {
+    width: 171.33px;
+  }
 }
 
 .metricIconWrap {
@@ -1602,6 +1730,20 @@ a.indexingItem:hover {
   }
 }
 
+@media (max-width: 1199px) {
+  #journal-glance {
+    height: auto;
+  }
+
+  #journal-glance .glanceCard {
+    height: auto;
+  }
+
+  #journal-glance .metricCard.metricCard {
+    width: 100%;
+  }
+}
+
 @media (min-width: 480px) and (max-width: 1023px) {
   .aboutCopy :global(p) {
     max-width: 100%;
@@ -1943,19 +2085,6 @@ a.indexingItem:hover {
     padding: var(--spacing-14);
   }
 
-  .indexingItem {
-    width: 100%;
-    max-width: 100%;
-    flex-basis: auto;
-  }
-}
-
-@media (min-width: 480px) and (max-width: 1100px) {
-  .indexingItem {
-    width: 100%;
-    max-width: 100%;
-    flex-basis: auto;
-  }
 }
 
 @media (max-width: 479px) {
@@ -2018,7 +2147,7 @@ a.indexingItem:hover {
     order: initial;
   }
 
-  .aboutJournalImage {
+  .aboutJournalVisual {
     float: right;
     width: 100px;
     height: 142px;
