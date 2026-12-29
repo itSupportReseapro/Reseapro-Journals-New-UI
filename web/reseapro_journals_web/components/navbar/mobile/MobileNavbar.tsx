@@ -18,7 +18,7 @@ import type { NavbarProps } from "../desktop/types";
 export default function MobileNavbar({
   navigationItems = defaultNavigationItems,
   loginLabel = "Login / Register",
-  loginHref,
+  loginHref = "/login",
   submitLabel = "Submit Manuscript",
   submitHref,
   advanceSearchLabel = "Advance Search",
@@ -26,6 +26,8 @@ export default function MobileNavbar({
   searchPlaceholder = "Search by journal name, subject, or keyword...",
   onSearch,
   supportsJournalFilters = true,
+  isAuthenticated = false,
+  onLogout,
 }: NavbarProps) {
   const pathname = usePathname();
   const journalNavigation = useJournalNavigation();
@@ -120,6 +122,8 @@ export default function MobileNavbar({
         journalMenu={isJournalDetailRoute}
         onNavigate={navigateTo}
         onOpenChange={setMobileMenuOpen}
+        isAuthenticated={isAuthenticated}
+        onLogout={onLogout}
         submitHref={submitHref}
         submitLabel={submitLabel}
       />

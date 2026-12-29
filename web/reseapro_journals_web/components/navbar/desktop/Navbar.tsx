@@ -7,6 +7,7 @@ import { Fragment, Suspense, useEffect, useRef, useState } from "react";
 import { SecondaryButton } from "@/assets/buttons";
 import { VerticalDivider } from "@/assets/dividers";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
+import UserIcon from "@/assets/icons/button-icon/user.svg";
 import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
@@ -31,13 +32,15 @@ export const defaultNavigationItems: NonNullable<NavbarProps["navigationItems"]>
 export default function Navbar({
   navigationItems = defaultNavigationItems,
   loginLabel = "Login / Register",
-  loginHref,
+  loginHref = "/login",
   submitLabel = "Submit Manuscript",
   submitHref,
   advanceSearchLabel = "Advance Search",
   searchPlaceholder = "Search by journal name, subject, or keyword...",
   onSearch,
   supportsJournalFilters = true,
+  isAuthenticated = false,
+  onLogout,
 }: NavbarProps) {
   const pathname = usePathname();
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
@@ -45,6 +48,7 @@ export default function Navbar({
   const searchPanelRef = useRef<HTMLDivElement | null>(null);
   const searchToggleRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
   const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
 
@@ -55,6 +59,7 @@ export default function Navbar({
       if (!navbarRef.current?.contains(target)) {
         setOpenDropdown((current) => ({ ...current, id: null }));
         setSearchOpen(false);
+        setProfileMenuOpen(false);
         return;
       }
       if (!searchPanelRef.current?.contains(target) && !searchToggleRef.current?.contains(target)) {
@@ -119,14 +124,44 @@ export default function Navbar({
             </nav>
           </div>
           <div className={styles.actions}>
-            <SecondaryButton
-              className={styles.loginButton}
-              leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />}
-              onClick={() => navigateTo(loginHref)}
-              size="md"
-            >
-              {loginLabel}
-            </SecondaryButton>
+            {isAuthenticated ? (
+              <div className={styles.profileMenu}>
+                <button
+                  aria-expanded={profileMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label="Open account menu"
+                  className={styles.profileButton}
+                  onClick={() => setProfileMenuOpen((open) => !open)}
+                  type="button"
+                >
+                  <Image src={UserIcon} width={20} height={20} alt="" aria-hidden="true" />
+                </button>
+                {profileMenuOpen && (
+                  <div className={styles.profileDropdown} role="menu">
+                    <button
+                      className={styles.profileLogoutButton}
+                      onClick={() => {
+                        setProfileMenuOpen(false);
+                        void onLogout?.();
+                      }}
+                      role="menuitem"
+                      type="button"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <SecondaryButton
+                className={styles.loginButton}
+                leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />}
+                onClick={() => navigateTo(loginHref)}
+                size="md"
+              >
+                {loginLabel}
+              </SecondaryButton>
+            )}
             <SubmitManuscriptButton onClick={() => navigateTo(submitHref)} label={submitLabel} />
           </div>
         </div>

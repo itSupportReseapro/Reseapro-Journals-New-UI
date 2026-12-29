@@ -24,6 +24,8 @@ type MobileMenuDrawerProps = {
   advanceSearchLabel: string;
   advanceSearchHref?: string;
   onNavigate: (href?: string) => void;
+  isAuthenticated?: boolean;
+  onLogout?: () => void | Promise<void>;
 };
 
 export default function MobileMenuDrawer({
@@ -36,6 +38,8 @@ export default function MobileMenuDrawer({
   submitLabel,
   submitHref,
   onNavigate,
+  isAuthenticated = false,
+  onLogout,
 }: MobileMenuDrawerProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -163,14 +167,28 @@ export default function MobileMenuDrawer({
             }) : <p role="status">Journal navigation is unavailable.</p>}
           </nav>
           <div className={styles.mobileMenuActions}>
-          <SecondaryButton
-            className={styles.loginButton}
-            leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />}
-            onClick={() => onNavigate(loginHref)}
-            size="md"
-          >
-            {loginLabel}
-          </SecondaryButton>
+          {isAuthenticated ? (
+            <SecondaryButton
+              className={styles.loginButton}
+              leftIcon={null}
+              onClick={() => {
+                closeMenu();
+                void onLogout?.();
+              }}
+              size="md"
+            >
+              Logout
+            </SecondaryButton>
+          ) : (
+            <SecondaryButton
+              className={styles.loginButton}
+              leftIcon={<Image src={LoginIcon} width={20} height={20} alt="" />}
+              onClick={() => onNavigate(loginHref)}
+              size="md"
+            >
+              {loginLabel}
+            </SecondaryButton>
+          )}
           <PrimaryButton
             className={styles.submitButton}
             leftIcon={null}

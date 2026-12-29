@@ -66,6 +66,7 @@ export default function InputField({
   inputSize = "md",
   className = "",
   controlClassName = "",
+  endAdornment,
   disabled = false,
   readOnly = false,
   "aria-describedby": ariaDescribedBy,
@@ -100,6 +101,7 @@ export default function InputField({
           readOnly={readOnly}
           className={styles.input}
         />
+        {endAdornment}
         {status === "error" && (
           <Image className={styles.statusIcon} src={ErrorIcon} alt="" aria-hidden="true" />
         )}

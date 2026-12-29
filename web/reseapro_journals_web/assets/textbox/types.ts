@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 
 export type InputFieldStatus = "default" | "error" | "success" | "loading";
 export type InputFieldPreviewState = "hover" | "focused";
@@ -14,4 +14,5 @@ export type InputFieldProps = Omit<
   previewState?: InputFieldPreviewState;
   inputSize?: "sm" | "md" | "lg";
   controlClassName?: string;
+  endAdornment?: ReactNode;
 };

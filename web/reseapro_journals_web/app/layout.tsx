@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Navbar } from "@/components/navbar/desktop";
-import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
-import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
-import BackToTopButton from "@/components/back-to-top/BackToTopButton";
+import AppShell from "@/components/app-shell/AppShell";
 import { isJournalApiConfigured } from "@/lib/journals/public-api";
 import "./globals.css";
 
@@ -37,12 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${hind.variable} ${cardo.variable}`}>
       <body>
-        <JournalNavigationProvider>
-          <Navbar supportsJournalFilters={supportsJournalFilters} />
-          <MobileNavbar supportsJournalFilters={supportsJournalFilters} />
-          {children}
-        </JournalNavigationProvider>
-        <BackToTopButton />
+        <AppShell supportsJournalFilters={supportsJournalFilters}>{children}</AppShell>
       </body>
     </html>
   );

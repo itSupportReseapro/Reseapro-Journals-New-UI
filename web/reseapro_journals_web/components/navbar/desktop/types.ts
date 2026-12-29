@@ -17,4 +17,6 @@ export type NavbarProps = {
   searchPlaceholder?: string;
   onSearch?: (query: string) => void;
   supportsJournalFilters?: boolean;
+  isAuthenticated?: boolean;
+  onLogout?: () => void | Promise<void>;
 };

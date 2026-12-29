@@ -53,6 +53,19 @@
   font: var(--font-weight-regular) var(--font-size-13)/var(--line-height-1-4) var(--font-family-body);
 }
 
+.input:autofill,
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-454545);
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  background-color: transparent !important;
+  background-clip: content-box !important;
+  transition: background-color 99999s ease-out;
+}
+
 .input::placeholder {
   color: var(--color-b6b6b6);
   opacity: 1;

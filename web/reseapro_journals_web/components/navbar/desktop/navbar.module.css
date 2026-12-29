@@ -217,6 +217,65 @@
   margin-left: auto;
 }
 
+.profileMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profileButton {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.profileButton:hover,
+.profileButton:focus-visible,
+.profileButton[aria-expanded="true"] {
+  background: var(--color-f2f8ff);
+  outline: none;
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 132px;
+  padding: var(--spacing-6);
+  border: 1px solid var(--color-e2e7ed);
+  border-radius: var(--radius-6);
+  background: var(--ffffff);
+  box-shadow: 0 8px 24px var(--color-rgb-20-40-60-12);
+}
+
+.profileLogoutButton {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--spacing-10);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-454545);
+  font: var(--font-weight-medium) var(--nav-font-size)/20px var(--nav-font-family);
+  text-align: left;
+  cursor: pointer;
+}
+
+.profileLogoutButton:hover,
+.profileLogoutButton:focus-visible {
+  background: var(--color-f2f8ff);
+  color: var(--0466c8);
+  outline: none;
+}
+
 .mobileActions,
 .mobileMenuLayer {
   display: none;

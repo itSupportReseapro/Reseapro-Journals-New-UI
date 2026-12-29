@@ -14,6 +14,9 @@ import {
 import { Card } from "@/assets/cards";
 import { Form } from "@/assets/forms";
 import { InputField } from "@/assets/textbox";
+import { DesignCheckbox, DesignRadio } from "@/assets/inputs/choice/ChoiceBox";
+import DesignSelect from "@/assets/inputs/select/DesignSelect";
+import PhoneInput, { type Country } from "@/components/auth/PhoneInput";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import AdvancedSearchIcon from "@/assets/icons/button-icon/advanced-search.svg";
 import ArrowRightIcon from "@/assets/icons/button-icon/arrow-right.svg";
@@ -21,6 +24,12 @@ import ArrowUpRightIcon from "@/assets/icons/button-icon/arrow-up-right.svg";
 import SearchIcon from "@/assets/icons/button-icon/search.svg";
 import UserIcon from "@/assets/icons/button-icon/user.svg";
 import styles from "./buttons-preview.module.css";
+
+const previewCountries: Country[] = [
+  { iso2: "in", name: "India", dialCode: "+91" },
+  { iso2: "us", name: "United States", dialCode: "+1" },
+  { iso2: "gb", name: "United Kingdom", dialCode: "+44" },
+];
 
 const iconAssets = [
   { name: "Advanced search", icon: AdvancedSearchIcon },
@@ -345,6 +354,82 @@ export default function ButtonsPage() {
               status="loading"
               statusMessage="Field is checking or fetching data"
             />
+          </article>
+        </div>
+      </section>
+      <section className={styles.inputSection} aria-labelledby="phone-input-title">
+        <div className={styles.inputSectionHeading}>
+          <p className={styles.eyebrow}>Reusable phone field</p>
+          <h2 id="phone-input-title">Phone Input States</h2>
+        </div>
+        <div className={styles.inputGrid}>
+          <article className={styles.inputSample}>
+            <h3>Default</h3>
+            <PhoneInput id="preview-phone-default" value="" country={previewCountries[0]} countries={previewCountries} onChange={undefined} />
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Hover</h3>
+            <PhoneInput id="preview-phone-hover" value="" country={previewCountries[0]} countries={previewCountries} previewState="hover" onChange={undefined} />
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Focused</h3>
+            <PhoneInput id="preview-phone-focused" value="" country={previewCountries[0]} countries={previewCountries} previewState="focused" onChange={undefined} />
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Error</h3>
+            <PhoneInput id="preview-phone-error" value="123" country={previewCountries[0]} countries={previewCountries} status="error" statusMessage="Enter a valid phone number." onChange={undefined} />
+          </article>
+        </div>
+      </section>
+      <section className={styles.inputSection} aria-labelledby="dropdown-title">
+        <div className={styles.inputSectionHeading}>
+          <p className={styles.eyebrow}>Reusable select field</p>
+          <h2 id="dropdown-title">Dropdown States</h2>
+        </div>
+        <div className={styles.inputGrid}>
+          <article className={styles.inputSample}>
+            <h3>Default</h3>
+            <DesignSelect id="preview-select-default" label="Salutation" value=""><option value="">Select</option><option value="mr">Mr</option><option value="ms">Ms</option></DesignSelect>
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Hover</h3>
+            <DesignSelect id="preview-select-hover" label="Salutation" value="" previewState="hover"><option value="">Select</option><option value="mr">Mr</option><option value="ms">Ms</option></DesignSelect>
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Focused</h3>
+            <DesignSelect id="preview-select-focused" label="Salutation" value="" previewState="focused"><option value="">Select</option><option value="mr">Mr</option><option value="ms">Ms</option></DesignSelect>
+          </article>
+          <article className={styles.inputSample}>
+            <h3>Error</h3>
+            <DesignSelect id="preview-select-error" label="Salutation" value="" status="error" statusMessage="Select a salutation."><option value="">Select</option><option value="mr">Mr</option><option value="ms">Ms</option></DesignSelect>
+          </article>
+        </div>
+      </section>
+      <section className={styles.inputSection} aria-labelledby="choice-title">
+        <div className={styles.inputSectionHeading}>
+          <p className={styles.eyebrow}>Reusable choice controls</p>
+          <h2 id="choice-title">Checkbox &amp; Radio Button States</h2>
+        </div>
+        <div className={styles.choiceGrid}>
+          <article className={styles.choiceSample}>
+            <h3>Checkbox</h3>
+            <div className={styles.choiceStateGrid}>
+              <DesignCheckbox label="Default checkbox" />
+              <DesignCheckbox label="Checked checkbox" defaultChecked />
+              <DesignCheckbox label="Hover checkbox" previewState="hover" />
+              <DesignCheckbox label="Focused checkbox" previewState="focused" />
+              <DesignCheckbox label="Disabled checkbox" disabled />
+            </div>
+          </article>
+          <article className={styles.choiceSample}>
+            <h3>Radio button</h3>
+            <div className={styles.choiceStateGrid}>
+              <DesignRadio name="preview-radio" label="Default radio" />
+              <DesignRadio name="preview-radio-selected" label="Selected radio" defaultChecked />
+              <DesignRadio name="preview-radio-hover" label="Hover radio" previewState="hover" />
+              <DesignRadio name="preview-radio-focused" label="Focused radio" previewState="focused" />
+              <DesignRadio name="preview-radio-disabled" label="Disabled radio" disabled />
+            </div>
           </article>
         </div>
       </section>
