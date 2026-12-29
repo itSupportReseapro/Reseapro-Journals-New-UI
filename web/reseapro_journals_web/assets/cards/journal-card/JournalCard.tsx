@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Card } from "@/assets/cards";
 import IssueIcon from "@/assets/icons/journal-icon/issue-gray.svg";
+import MobileOpenAccessIcon from "@/assets/icons/journal-icon/open-access-mobile.svg";
 import OpenAccessIcon from "@/assets/icons/journal-icon/Open-Accses.svg";
 import ArrowUpRightIcon from "@/assets/icons/button-icon/arrow-1.svg";
 import VolumeIcon from "@/assets/icons/journal-icon/volume-gray.svg";
@@ -55,13 +56,22 @@ export default function JournalCard({
         <div className={styles.tags}>
           {subject.trim() ? <span className={styles.subjectTag}>{subject}</span> : null}
           {access.toLowerCase().includes("open") ? (
-            <Image
-              alt="Open Access"
-              className={styles.accessIcon}
-              height={25}
-              src={OpenAccessIcon}
-              width={65}
-            />
+            <>
+              <Image
+                alt="Open Access"
+                className={styles.accessIcon}
+                height={25}
+                src={OpenAccessIcon}
+                width={65}
+              />
+              <Image
+                alt="Open Access"
+                className={styles.mobileAccessIcon}
+                height={24}
+                src={MobileOpenAccessIcon}
+                width={24}
+              />
+            </>
           ) : (
             <span className={styles.accessTag}>{access}</span>
           )}

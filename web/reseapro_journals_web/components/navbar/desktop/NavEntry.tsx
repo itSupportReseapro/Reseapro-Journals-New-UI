@@ -13,13 +13,28 @@ export default function NavEntry({
   groupName,
   onDropdownToggle,
   onLinkClick,
+  activePathname,
+  activeHash,
 }: {
   item: NavbarItem;
   isOpen?: boolean;
   groupName?: string;
   onDropdownToggle?: (isOpen: boolean) => void;
   onLinkClick?: () => void;
+  activePathname?: string | null;
+  activeHash?: string;
 }) {
+  function isCurrentHref(href: string) {
+    if (!activePathname || href === "#") return false;
+    if (href.startsWith("#")) return activeHash === href;
+
+    const [hrefPath, hrefFragment] = href.split("#", 2);
+    if (hrefFragment && activeHash !== `#${hrefFragment}`) return false;
+
+    const path = hrefPath.split("?")[0];
+    return activePathname === path || activePathname.startsWith(`${path}/`);
+  }
+
   const label = (
     <>
       <span>{item.label}</span>
@@ -43,7 +58,7 @@ export default function NavEntry({
           {item.children?.map((child, index) => (
             <DropdownMenuItem
               href={child.href ?? "#"}
-              isActive={false}
+              isActive={isCurrentHref(child.href ?? "#")}
               key={child.id ?? `${child.label}-${index}`}
               label={child.label}
               onClick={onLinkClick}
@@ -55,8 +70,14 @@ export default function NavEntry({
   }
 
   if (item.href) {
+    const isActive = isCurrentHref(item.href);
     return (
-      <Link className={styles.navEntry} href={item.href} onClick={onLinkClick}>
+      <Link
+        aria-current={isActive ? "page" : undefined}
+        className={`${styles.navEntry} ${isActive ? styles.mobileActive : ""}`}
+        href={item.href}
+        onClick={onLinkClick}
+      >
         {label}
       </Link>
     );

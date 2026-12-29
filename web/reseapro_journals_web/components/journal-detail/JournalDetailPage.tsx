@@ -22,7 +22,9 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
           </div>
           <div className={styles.overviewGrid}>
             <JournalAbout
+              access={journal.access}
               coverImage={journal.coverImage}
+              issn={journal.issn}
               logoImage={journal.logoImage}
               paragraphs={journal.about}
               title={journal.title}

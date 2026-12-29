@@ -10,6 +10,10 @@
   font-family: var(--font-family-body);
 }
 
+.journalDetailNavbar {
+  display: none;
+}
+
 .mainRow {
   border-bottom: 1px solid var(--color-e5e5e5);
 }
@@ -17,6 +21,7 @@
 .mainInner {
   display: flex;
   width: min(var(--layout-container-width), calc(100% - 40px));
+  height: 80px;
   min-height: 80px;
   align-items: center;
   margin-inline: auto;
@@ -301,7 +306,7 @@
 }
 
 .actions .loginButton:hover:not(:disabled) {
-  background: var(--color-f2f8ff);
+  background: var(--color-e1f0ff);
 }
 
 .submitButton {
@@ -460,12 +465,19 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--spacing-12);
   overflow: hidden;
+  opacity: 0;
   padding: 0;
-  transition: padding 260ms ease;
+  transform: translateY(-4px);
+  transition:
+    padding 260ms ease,
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .advancedFiltersPanelOpen .advancedFilters {
+  opacity: 1;
   padding-bottom: var(--spacing-16);
+  transform: translateY(0);
 }
 
 .advancedFilters label {
@@ -651,10 +663,28 @@
   }
 }
 
-@media (max-width: 900px) {
-  .desktopNavbar { display: none; }
+@media (max-width: 1092px) {
+  .desktopNavbar {
+    position: sticky;
+    top: 0;
+    right: auto;
+    left: auto;
+    height: 80px;
+    min-height: 80px;
+    border-bottom: 1px solid var(--dbdbdb);
+    background: var(--ffffff);
+  }
+  .desktopNavbar.journalDetailNavbar { display: block; }
   .searchPanelOpen { padding-top: 0; }
-  .mainInner { width: 100%; min-height: 60px; padding: 12px 20px; }
+  .mainRow { border-bottom: 0; }
+  .mainInner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    min-height: 80px;
+    padding: 16px 20px;
+  }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
   .journalDetailBrandAndNav { flex: 1 1 auto; width: auto; }
   .journalDetailBrandAndNav .logo,
@@ -683,6 +713,7 @@
     visibility: hidden;
     transition: opacity 240ms ease, visibility 240ms;
   }
+
   .mobileMenuLayerOpen {
     opacity: 1;
     visibility: visible;
@@ -739,7 +770,7 @@
   .mobileMenuClose:focus-visible,
   .mobileMenuBackdrop:focus-visible { outline: 2px solid var(--color-0875d1); outline-offset: -2px; }
   .mobileMenuContent { display: flex; width: 260px; flex-direction: column; gap: 32px; }
-  .mobileNavigation { display: grid; gap: 4px; }
+  .mobileNavigation { display: grid; gap: 8px; padding-block: 8px; }
   .mobileNavigation .navEntry {
     justify-content: space-between;
     padding: 12px 16px;
@@ -776,19 +807,19 @@
     box-shadow: none;
   }
   .mobileNavigation .dropdownTitle {
+    display: none;
     position: relative;
     padding-left: 6px;
+    color: var(--color-4d4d4d);
+    font-weight: var(--font-weight-medium);
   }
   .mobileNavigation .dropdownTitle::before {
-    position: absolute;
-    top: 50%;
-    left: -2px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--0466c8);
-    content: "";
-    transform: translateY(-50%);
+    display: none;
+  }
+  .mobileNavigation .mobileActive {
+    color: var(--0466c8);
+    background: var(--color-f2f8ff);
+    font-weight: var(--font-weight-semibold);
   }
   .mobileNavigation .dropdownMenu > a {
     position: relative;
@@ -803,9 +834,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--0466c8);
+    background: var(--dbdbdb);
     content: "";
     transform: translateY(-50%);
+  }
+  .mobileNavigation .dropdownMenu > a[aria-current="page"]::before {
+    background: var(--0466c8);
   }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .mobileNavigation .dropdown { interpolate-size: allow-keywords; }
@@ -830,7 +864,7 @@
 }
 
 @media (min-width: 561px) and (max-width: 900px) {
-  .mainInner { flex-wrap: nowrap; justify-content: space-between; width: 100%; height: 67px; min-height: 67px; padding: 12px 20px; }
+  .mainInner { flex-wrap: nowrap; justify-content: space-between; width: 100%; height: 80px; min-height: 80px; padding: 12px 20px; }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; gap: 0; }
   .logo, .logoImage { width: 142px; height: 27px; margin: 0; }
   .logo { flex-basis: 142px; }

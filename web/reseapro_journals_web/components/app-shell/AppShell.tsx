@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar/desktop";
-import MobileNavbar from "@/components/navbar/mobile/MobileNavbar";
 import { JournalNavigationProvider } from "@/components/navbar/JournalNavigationContext";
 import BackToTopButton from "@/components/back-to-top/BackToTopButton";
 import SiteFooter from "@/components/site-footer/SiteFooter";
@@ -55,5 +54,5 @@ export default function AppShell({ children, supportsJournalFilters }: { childre
     window.location.assign("/");
   }
 
-  return <JournalNavigationProvider><Navbar supportsJournalFilters={supportsJournalFilters} isAuthenticated={isAuthenticated} onLogout={logout} /><MobileNavbar supportsJournalFilters={supportsJournalFilters} isAuthenticated={isAuthenticated} onLogout={logout} />{children}{isAuthRoute ? <SiteFooter /> : null}<BackToTopButton /></JournalNavigationProvider>;
+  return <JournalNavigationProvider><Navbar supportsJournalFilters={supportsJournalFilters} isAuthenticated={isAuthenticated} onLogout={logout} />{children}{isAuthRoute ? <SiteFooter /> : null}<BackToTopButton /></JournalNavigationProvider>;
 }

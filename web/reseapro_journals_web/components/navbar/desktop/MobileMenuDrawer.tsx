@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PrimaryButton, SecondaryButton } from "@/assets/buttons";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
@@ -44,6 +45,18 @@ export default function MobileMenuDrawer({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+  const [activeHash, setActiveHash] = useState("");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    function updateActiveHash() {
+      setActiveHash(window.location.hash);
+    }
+
+    updateActiveHash();
+    window.addEventListener("hashchange", updateActiveHash);
+    return () => window.removeEventListener("hashchange", updateActiveHash);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -52,7 +65,7 @@ export default function MobileMenuDrawer({
     const previousActiveElement = document.activeElement;
     document.documentElement.style.overflowY = "hidden";
     closeButtonRef.current?.focus();
-    const mobileViewport = window.matchMedia("(max-width: 900px)");
+    const mobileViewport = window.matchMedia("(max-width: 1092px)");
 
     function handleViewportChange() {
       if (!mobileViewport.matches) onOpenChange(false);
@@ -158,6 +171,8 @@ export default function MobileMenuDrawer({
                   groupName="mobile-navbar-dropdown"
                   item={item}
                   key={item.id ?? `${item.label}-${index}`}
+                  activeHash={activeHash}
+                  activePathname={pathname}
                   onDropdownToggle={(isDropdownOpen) => {
                     setOpenDropdownId(isDropdownOpen ? dropdownId : null);
                   }}
