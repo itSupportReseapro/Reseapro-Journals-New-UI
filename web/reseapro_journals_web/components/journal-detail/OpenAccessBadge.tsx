@@ -8,9 +8,9 @@ export default function OpenAccessBadge() {
       <Image
         alt="Open Access"
         className={styles.aboutOpenAccessIcon}
-        height={12}
+        height={16.14}
         src={OpenAccessIcon}
-        width={12}
+        width={16.14}
       />
     </span>
   );
