@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DropdownMenuItem from "@/assets/links/DropdownMenuItem";
+import selectStyles from "@/assets/inputs/select/design-select.module.css";
 import ChevronIcon from "@/assets/icons/navbar-icon/dropdown-arrow.svg";
 import styles from "./navbar.module.css";
 import type { NavbarItem } from "./types";
@@ -53,7 +54,7 @@ export default function NavEntry({
         open={isOpen}
       >
         <summary className={styles.navEntry}>{label}</summary>
-        <div className={styles.dropdownMenu}>
+        <div className={`${styles.dropdownMenu} ${selectStyles.menu} ${selectStyles.menuContent}`}>
           <p className={styles.dropdownTitle}>{item.label}</p>
           {item.children?.map((child, index) => (
             <DropdownMenuItem
@@ -61,6 +62,7 @@ export default function NavEntry({
               isActive={isCurrentHref(child.href ?? "#")}
               key={child.id ?? `${child.label}-${index}`}
               label={child.label}
+              className={`${selectStyles.option} ${isCurrentHref(child.href ?? "#") ? selectStyles.selected : ""}`}
               onClick={onLinkClick}
             />
           ))}
@@ -74,7 +76,7 @@ export default function NavEntry({
     return (
       <Link
         aria-current={isActive ? "page" : undefined}
-        className={`${styles.navEntry} ${isActive ? styles.mobileActive : ""}`}
+        className={`${styles.navEntry} ${isActive ? styles.activeNavEntry : ""}`}
         href={item.href}
         onClick={onLinkClick}
       >

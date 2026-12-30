@@ -9,7 +9,7 @@ export default function JournalHighlightPage({ journal, highlight }: { journal: 
   return (
     <>
       <main className={styles.page}>
-        <JournalNavigation activeId="journal-highlights" items={journal.navigation} journalId={journal.id} topBar />
+        <JournalNavigation activeId="journal-highlights" items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
         <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.sectionFormGrid}>

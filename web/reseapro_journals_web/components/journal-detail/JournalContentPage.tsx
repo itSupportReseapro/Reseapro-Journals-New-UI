@@ -39,7 +39,7 @@ export default function JournalContentPage({
   return (
     <>
       <main className={styles.page}>
-        <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} topBar />
+        <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
         <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={`${styles.sectionFormGrid} ${hideForm ? styles.contentOnlyGrid : ""}`}>

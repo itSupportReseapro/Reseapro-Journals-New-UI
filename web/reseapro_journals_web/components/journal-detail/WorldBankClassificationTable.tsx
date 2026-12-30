@@ -6,7 +6,6 @@ import { PrimaryButton } from "@/assets/buttons";
 import { InputField, SelectField } from "@/assets/textbox";
 import SearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import DownloadIcon from "@/assets/icons/button-icon/download.svg";
-import DropdownIcon from "@/assets/icons/textbox-icon/dropdown.svg";
 import { Table, type TableColumn } from "@/assets/table";
 import styles from "./world-bank-classification-table.module.css";
 
@@ -84,7 +83,6 @@ export default function WorldBankClassificationTable({
               value=""
               placeholder="All"
             />
-            <Image alt="" aria-hidden="true" className={styles.dropdownIcon} height={20} src={DropdownIcon} width={20} />
           </div>
           <PrimaryButton
             className={styles.downloadButton}

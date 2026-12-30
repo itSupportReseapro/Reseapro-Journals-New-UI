@@ -10,7 +10,7 @@ export default function EditorialBoardPage({ journal }: { journal: Journal }) {
   const profiles = journal.editorialBoard?.length ? journal.editorialBoard : [{ ...fallbackEditorialProfile, id: "editorial-board-1" }];
   return <>
     <main className={styles.page}>
-      <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} topBar />
+      <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
       <JournalHero journal={journal} />
       <div className={styles.container}><div className={styles.sectionFormGrid}>
         <section className={styles.aboutSection} id="editorial-board">

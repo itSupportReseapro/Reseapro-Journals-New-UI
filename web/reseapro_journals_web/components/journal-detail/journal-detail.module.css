@@ -212,19 +212,26 @@
 .journalNavTopBar .journalHomeLink {
   justify-content: center;
   margin-right: -12px;
+  border: 0;
+  outline: none;
 }
 
 .journalNavTopBar .journalHomeIcon {
   display: block;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid var(--4d4d4d);
+  border-radius: 50%;
+  object-fit: cover;
 }
-
-@media (min-width: 901px) {
-  .journalNavTopBar .journalHomeIcon {
-    transform: translateY(-2px);
-  }
+.journalNavTopBar .journalHomeIconFallback {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  background: var(--ffffff);
 }
 
 .journalNavTopBar .journalNavLink {
@@ -242,7 +249,7 @@
 }
 
 .journalNavTopBar .journalNavDropdown {
-  height: 80px;
+  height: 35px;
 }
 
 .journalNavTopBar .journalNavDropdown > summary {
@@ -332,10 +339,8 @@
   z-index: 5;
   display: flex;
   width: max-content;
-  min-width: 132px;
   max-width: calc(100vw - 24px);
   flex-direction: column;
-  padding: var(--spacing-6);
   border: 1px solid var(--color-e2e7ed);
   border-radius: var(--radius-6);
   background: var(--ffffff);
@@ -359,7 +364,7 @@
 }
 
 .journalNavMenu > a {
-  width: auto;
+  width: 100%;
   min-width: 0;
 }
 
@@ -1831,7 +1836,7 @@
     position: static;
     width: 100%;
     min-width: 0;
-    padding: 0 0 var(--spacing-8) 8px;
+    padding: 0 0 var(--spacing-8);
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -1839,6 +1844,7 @@
 
   .journalNavMenu > a {
     position: relative;
+    width: 100%;
     padding-left: 26px;
   }
 

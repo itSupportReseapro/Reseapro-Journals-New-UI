@@ -7,6 +7,7 @@ type DropdownMenuItemProps = {
   isActive: boolean;
   label: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
+  className?: string;
 };
 
 export default function DropdownMenuItem({
@@ -14,11 +15,12 @@ export default function DropdownMenuItem({
   isActive,
   label,
   onClick,
+  className,
 }: DropdownMenuItemProps) {
   return (
     <Link
       aria-current={isActive ? "page" : undefined}
-      className={`${styles.item} ${isActive ? styles.active : ""}`}
+      className={className ?? `${styles.item} ${isActive ? styles.active : ""}`}
       href={href}
       onClick={onClick}
     >

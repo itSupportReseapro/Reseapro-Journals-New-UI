@@ -27,8 +27,30 @@
   margin-inline: auto;
 }
 
-.journalHomeLabel {
-  display: none;
+.journalLogoLink {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  text-decoration: none;
+  outline: none;
+}
+
+.journalLogoImage,
+.journalLogoFallback {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--4d4d4d);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.journalLogoFallback {
+  background: var(--ffffff);
 }
 
 .brandAndNav {
@@ -111,6 +133,23 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.navEntry img {
+  transition: filter 160ms ease, transform 200ms ease;
+}
+
+.navEntry:hover,
+.navEntry:active,
+.dropdown[open] > .navEntry {
+  color: var(--0466c8);
+}
+
+.navEntry:hover img,
+.navEntry:active img,
+.dropdown[open] > .navEntry img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(1656%) hue-rotate(194deg) brightness(91%) contrast(92%);
 }
 
 .searchSlot {
@@ -126,6 +165,17 @@
 
 .searchToggle img {
   transform: translateY(-1px);
+  transition: filter 160ms ease;
+}
+
+.searchToggle:hover,
+.searchToggle:active {
+  color: var(--0466c8);
+}
+
+.searchToggle:hover img,
+.searchToggle:active img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(1656%) hue-rotate(194deg) brightness(91%) contrast(92%);
 }
 
 .searchActive {
@@ -146,6 +196,21 @@
 .navEntry:focus-visible {
   outline: 2px solid var(--color-rgb-4-102-200-45);
   outline-offset: 3px;
+}
+
+.activeNavEntry {
+  position: relative;
+  color: var(--0466c8);
+}
+
+.activeNavEntry::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--0466c8);
+  content: "";
 }
 
 .dropdown summary {
@@ -171,10 +236,8 @@
   z-index: 5;
   display: flex;
   width: max-content;
-  min-width: 132px;
   max-width: calc(100vw - 24px);
   flex-direction: column;
-  padding: var(--spacing-6);
   border: 1px solid var(--color-e2e7ed);
   border-radius: var(--radius-6);
   background: var(--ffffff);
@@ -303,9 +366,29 @@
   line-height: 20px;
   color: var(--0466c8);
   background: var(--ffffff);
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.actions .loginButton,
+.actions .submitButton {
+  height: 36px;
+  min-height: 36px;
+  align-items: center;
+  line-height: 20px;
+}
+
+.actions .loginButton :global(.icon),
+.actions .submitButton :global(.trailingIcon),
+.actions .submitButton :global(.icon) {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  line-height: 20px;
 }
 
 .actions .loginButton:hover:not(:disabled) {
+  border-color: transparent;
   background: var(--color-e1f0ff);
 }
 
@@ -363,6 +446,12 @@
 .searchPanelInner {
   min-height: 0;
   overflow: hidden;
+}
+
+.searchPanelOpen .searchPanelInner,
+.advancedFiltersPanelOpen,
+.advancedFiltersPanelOpen .advancedFilters {
+  overflow: visible;
 }
 
 .searchForm {
@@ -480,24 +569,17 @@
   transform: translateY(0);
 }
 
+.advancedFiltersPanelOpen,
+.advancedFiltersPanelOpen .advancedFilters {
+  overflow: visible;
+}
+
 .advancedFilters label {
   display: grid;
   min-width: 0;
   gap: var(--spacing-4);
   color: var(--color-4d4d4d);
   font-size: var(--font-size-b3);
-}
-
-.advancedFilters select {
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding: 0 var(--spacing-8);
-  border: 1px solid var(--dbdbdb);
-  border-radius: var(--radius-sm);
-  color: var(--color-4d4d4d);
-  background: var(--ffffff);
-  font: inherit;
 }
 
 @media (max-width: 900px) {
@@ -689,7 +771,6 @@
   .journalDetailBrandAndNav { flex: 1 1 auto; width: auto; }
   .journalDetailBrandAndNav .logo,
   .journalDetailBrandAndNav .navigation { display: none; }
-  .journalDetailBrandAndNav .journalHomeLabel,
   .mobileMenuHeader .mobileMenuTitle {
     display: block;
     color: var(--4d4d4d);
@@ -801,7 +882,7 @@
   .mobileNavigation .dropdownMenu {
     position: static;
     min-width: 0;
-    padding: 0 0 4px 12px;
+    padding: 0 0 4px;
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -823,8 +904,7 @@
   }
   .mobileNavigation .dropdownMenu > a {
     position: relative;
-    width: calc(100% + 8px);
-    margin-left: -8px;
+    width: 100%;
     padding-left: 14px;
   }
   .mobileNavigation .dropdownMenu > a::before {

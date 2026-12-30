@@ -6,6 +6,7 @@ import type { NavbarItem } from "./desktop/types";
 type JournalNavigation = {
   pathname: string;
   items: NavbarItem[];
+  logoImage?: string;
 };
 
 const JournalNavigationContext = createContext<JournalNavigation | null>(null);

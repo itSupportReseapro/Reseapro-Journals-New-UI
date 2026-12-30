@@ -8,6 +8,8 @@ import styles from "./auth.module.css";
 
 export type Country = { iso2: string; name: string; dialCode: string; flag?: string };
 
+const FALLBACK_COUNTRY: Country = { iso2: "in", name: "India", dialCode: "+91" };
+
 type PhoneInputProps = {
   id?: string;
   label?: string;
@@ -61,7 +63,7 @@ export default function PhoneInput({ id = "phone", label = "Phone Number", value
     return countries.filter((item) => !needle || `${item.name} ${item.iso2} ${item.dialCode}`.toLowerCase().includes(needle));
   }, [countries, query]);
 
-  const selected = country ?? countries.find((item) => item.iso2 === "in") ?? countries[0];
+  const selected = country ?? countries.find((item) => item.iso2 === "in") ?? countries[0] ?? FALLBACK_COUNTRY;
   const statusClass = status === "error" ? styles.statusError : status === "success" ? styles.statusSuccess : status === "loading" ? styles.statusLoading : "";
   const previewClass = previewState ? styles[previewState] : "";
   const message = statusMessage ?? error;
@@ -93,7 +95,7 @@ export default function PhoneInput({ id = "phone", label = "Phone Number", value
           <input className={styles.countrySearch} autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search countries" aria-label="Search countries" />
           <div className={styles.countryList}>
             {filteredCountries.map((item) => (
-              <button key={item.iso2} className={styles.countryOption} type="button" onClick={() => { onChange?.(value, item); setOpen(false); setQuery(""); }}>
+              <button key={item.iso2} className={`${styles.countryOption} ${item.iso2 === selected?.iso2 ? styles.countryOptionSelected : ""}`} type="button" onClick={() => { onChange?.(value, item); setOpen(false); setQuery(""); }}>
                 {item.flag ? <img src={item.flag} alt="" width="18" height="13" /> : <span className={styles.flagPlaceholder} />}
                 <span>{item.name}</span><small>{item.dialCode}</small>
               </button>

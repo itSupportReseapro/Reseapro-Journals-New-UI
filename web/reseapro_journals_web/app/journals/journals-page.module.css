@@ -1,7 +1,7 @@
 .page {
   flex: 1 0 auto;
   min-height: 0;
-  padding: calc(80px + var(--spacing-16)) var(--spacing-24) var(--spacing-40);
+  padding: calc(80px + var(--spacing-24)) var(--spacing-24) var(--spacing-40);
   background: var(--page-background);
   color: var(--4d4d4d);
   font-family: var(--font-family-body);
@@ -12,29 +12,21 @@
   margin-inline: auto;
 }
 
-.resultsSummary {
-  margin-bottom: var(--spacing-12);
-  color: var(--color-0669ca);
-  font-size: var(--font-size-b1);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-1-25);
-}
-
 .alphabet {
   display: grid;
-  grid-template-columns: repeat(27, 24px);
+  grid-template-columns: repeat(27, 34px);
   align-items: center;
   justify-content: space-between;
-  margin: 6px 0 36px;
+  margin: 0 0 var(--spacing-20);
 }
 
 .alphabet .letterButton {
-  width: 24px;
-  min-width: 24px;
-  height: 24px;
-  min-height: 24px;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
   padding: 0;
-  border: 1px solid var(--dbdbdb);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--letter-color);
   background: var(--ffffff);
@@ -43,9 +35,10 @@
   font-style: normal;
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-1);
+  text-align: center;
   letter-spacing: var(--letter-spacing-none);
   cursor: pointer;
-  transition: transform 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
 }
 
 .alphabet .letterButton:focus-visible {
@@ -54,7 +47,7 @@
 }
 
 .alphabet .letterButton:not(:disabled):hover {
-  transform: translateY(-1px);
+  border-color: var(--dbdbdb);
 }
 
 .alphabet .letterButton:not(:disabled):hover:not(.activeLetter) {
@@ -64,24 +57,24 @@
 }
 
 .alphabet .letterButton:not(:disabled):active {
-  transform: scale(0.96);
+  border-color: var(--dbdbdb);
 }
 
 .alphabet .activeLetter {
-  border-color: var(--e1f0fe);
+  border-color: transparent;
   color: var(--0466c8);
   background: var(--e1f0fe);
   font-weight: var(--font-weight-medium);
 }
 
 .alphabet .activeLetter:not(:disabled):hover {
-  border-color: var(--e1f0fe);
+  border-color: var(--dbdbdb);
   color: var(--0466c8);
   background: var(--e1f0fe);
 }
 
 .alphabet .letterButton:disabled {
-  border-color: var(--neutral-50);
+  border-color: transparent;
   color: var(--neutral-200);
   background: var(--ffffff);
   cursor: not-allowed;
@@ -104,7 +97,7 @@
 
 .letterHeading {
   display: inline-block;
-  margin: var(--spacing-6) 0 var(--spacing-6);
+  margin: 0 0 var(--spacing-6);
   padding-bottom: 0;
   color: var(--color-0669ca);
   font-size: var(--font-size-b1);
@@ -165,16 +158,12 @@
 
 @media (max-width: 1092px) {
   .page {
-    padding-top: calc(80px + var(--spacing-16));
+    padding-top: var(--spacing-24);
   }
 
   .journalGrid {
     grid-template-columns: minmax(0, 1fr);
     justify-content: stretch;
-  }
-
-  .page {
-    padding-top: calc(60px + var(--spacing-16));
   }
 }
 
@@ -188,16 +177,12 @@
 }
 
 @media (max-width: 1092px) {
-  .page {
-    padding-top: var(--spacing-16);
-  }
-
   .alphabet {
     display: grid;
     grid-template-columns: repeat(auto-fit, 28px);
     justify-content: space-between;
-    gap: var(--spacing-8);
-    margin: 0 0 var(--spacing-24);
+    gap: var(--spacing-12);
+    margin: 0 0 var(--spacing-16);
     padding: 0;
     border: 0;
   }
@@ -207,6 +192,10 @@
     min-width: 28px;
     height: 28px;
     min-height: 28px;
+  }
+
+  .journalGrid {
+    margin-top: var(--spacing-16);
   }
 }
 
@@ -218,7 +207,7 @@
 
 @media (max-width: 767px) {
   .page {
-    padding: 16px 0 32px;
+    padding: var(--spacing-24) 0 var(--spacing-32);
   }
 
   .container {
@@ -240,7 +229,7 @@
     grid-template-columns: minmax(0, 1fr);
     justify-content: stretch;
     row-gap: var(--spacing-16);
-    margin-top: var(--spacing-20);
+    margin-top: var(--spacing-16);
   }
 
   .letterHeading {

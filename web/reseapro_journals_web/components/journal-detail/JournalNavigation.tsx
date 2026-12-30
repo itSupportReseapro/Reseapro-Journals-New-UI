@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import ChevronIcon from "@/assets/icons/navbar-icon/dropdown-arrow.svg";
-import JournalHomeIcon from "@/assets/icons/journal-icon/home.svg";
 import SubmitManuscriptButton from "@/components/navbar/desktop/SubmitManuscriptButton";
 import { useSetJournalNavigation } from "@/components/navbar/JournalNavigationContext";
 import DropdownMenuItem from "@/assets/links/DropdownMenuItem";
+import selectStyles from "@/assets/inputs/select/design-select.module.css";
 import type { JournalNavigationItem } from "@/lib/journals/types";
 import styles from "./journal-detail.module.css";
 
@@ -73,11 +73,13 @@ export default function JournalNavigation({
   journalId,
   activeId = "journal-home",
   topBar = false,
+  logoImage,
 }: {
   items?: JournalNavigationItem[];
   journalId?: string;
   activeId?: string;
   topBar?: boolean;
+  logoImage?: string;
 }) {
   const pathname = usePathname();
   const setJournalNavigation = useSetJournalNavigation();
@@ -135,10 +137,10 @@ export default function JournalNavigation({
     if (!pathname || !journalId) return;
     const journalPath = `/journals/${encodeURIComponent(journalId)}`;
     if (pathname !== journalPath && !pathname.startsWith(`${journalPath}/`)) return;
-    const navigation = { pathname, items: navigationItems };
+    const navigation = { pathname, items: navigationItems, logoImage };
     setJournalNavigation(navigation);
     return () => setJournalNavigation((current) => current === navigation ? null : current);
-  }, [journalId, navigationItems, pathname, setJournalNavigation]);
+  }, [journalId, logoImage, navigationItems, pathname, setJournalNavigation]);
   const currentRouteActiveId = (() => {
     if (!journalId || !pathname) return activeId;
     const base = `/journals/${encodeURIComponent(journalId)}`;
@@ -191,7 +193,7 @@ export default function JournalNavigation({
                   width={13}
                 />
               </summary>
-              <div className={styles.journalNavMenu}>
+              <div className={`${styles.journalNavMenu} ${selectStyles.menu} ${selectStyles.menuContent}`}>
                 {item.children.map((child) => {
                   const isChildActive = Boolean(child.href && pathname === child.href);
 
@@ -201,6 +203,7 @@ export default function JournalNavigation({
                     isActive={isChildActive}
                     key={child.id}
                     label={child.label}
+                    className={`${selectStyles.option} ${isChildActive ? selectStyles.selected : ""}`}
                     />
                   );
                 })}
@@ -215,14 +218,18 @@ export default function JournalNavigation({
               key={item.id}
             >
               {item.id === "journal-home" ? (
-                <Image
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.journalHomeIcon}
-                  height={16}
-                  src={JournalHomeIcon}
-                  width={16}
-                />
+                logoImage ? (
+                  <Image
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.journalHomeIcon}
+                    height={36}
+                    src={logoImage}
+                    width={36}
+                  />
+                ) : (
+                  <span aria-hidden="true" className={styles.journalHomeIconFallback} />
+                )
               ) : item.label}
               {item.hasDropdown ? <span aria-hidden="true" className={styles.navCaret} /> : null}
             </Link>

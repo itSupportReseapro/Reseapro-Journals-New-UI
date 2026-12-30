@@ -27,8 +27,7 @@ export const defaultNavigationItems: NonNullable<NavbarProps["navigationItems"]>
   {
     id: "journals",
     label: "Journals",
-    hasDropdown: true,
-    children: [{ id: "all-journals", label: "All Journals", href: "/journals" }],
+    href: "/journals",
   },
   { id: "blogs", label: "Blogs" },
 ];
@@ -51,14 +50,10 @@ export default function Navbar({
   const journalNavigation = useJournalNavigation();
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
   const journalHomeHref = pathname?.match(/^\/journals\/[^/]+/)?.[0] ?? "/journals";
-  const currentJournalPageLabel = journalNavigation?.items.find((item) => item.href === pathname)?.label
-    ?? journalNavigation?.items
-      .flatMap((item) => item.children ?? [])
-      .find((item) => item.href === pathname)?.label
-    ?? "Journal Home";
   const navbarRef = useRef<HTMLElement | null>(null);
   const searchPanelRef = useRef<HTMLDivElement | null>(null);
-  const searchToggleRef = useRef<HTMLButtonElement | null>(null);
+  const desktopSearchToggleRef = useRef<HTMLButtonElement | null>(null);
+  const mobileSearchToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -76,7 +71,11 @@ export default function Navbar({
         setProfileMenuOpen(false);
         return;
       }
-      if (!searchPanelRef.current?.contains(target) && !searchToggleRef.current?.contains(target)) {
+      if (
+        !searchPanelRef.current?.contains(target)
+        && !desktopSearchToggleRef.current?.contains(target)
+        && !mobileSearchToggleRef.current?.contains(target)
+      ) {
         setSearchOpen(false);
       }
     }
@@ -101,9 +100,21 @@ export default function Navbar({
       <div className={styles.mainRow}>
         <div className={styles.mainInner}>
           <div className={`${styles.brandAndNav} ${isJournalDetailRoute ? styles.journalDetailBrandAndNav : ""}`}>
-            <Link className={styles.journalHomeLabel} href={journalHomeHref}>
-              {currentJournalPageLabel}
-            </Link>
+            {isJournalDetailRoute ? (
+              <Link className={styles.journalLogoLink} href={journalHomeHref} aria-label="Journal home">
+                {journalNavigation?.logoImage ? (
+                  <Image
+                    className={styles.journalLogoImage}
+                    src={journalNavigation.logoImage}
+                    width={36}
+                    height={36}
+                    alt=""
+                  />
+                ) : (
+                  <span className={styles.journalLogoFallback} aria-hidden="true" />
+                )}
+              </Link>
+            ) : null}
             <Link className={styles.logo} href="/" aria-label="Reseapro Journals home">
               <Image className={styles.logoImage} src={ReseaproLogo} width={190} height={36} alt="" priority />
             </Link>
@@ -115,6 +126,7 @@ export default function Navbar({
                     <Fragment key={dropdownId}>
                       <span className={styles.navItemSlot}>
                         <NavEntry
+                          activePathname={pathname}
                           isOpen={openDropdownId === dropdownId}
                           groupName="desktop-navbar-dropdown"
                           item={item}
@@ -131,7 +143,7 @@ export default function Navbar({
                     aria-expanded={searchOpen}
                     className={`${styles.searchToggle} ${searchOpen ? styles.searchActive : ""}`}
                     onClick={() => setSearchOpen((open) => !open)}
-                    ref={searchToggleRef}
+                    ref={desktopSearchToggleRef}
                     type="button"
                   >
                     <span>Search</span>
@@ -147,7 +159,7 @@ export default function Navbar({
                 aria-label="Search"
                 className={styles.mobileSearchButton}
                 onClick={() => setSearchOpen((open) => !open)}
-                ref={searchToggleRef}
+                ref={mobileSearchToggleRef}
                 type="button"
               >
                 <Image src={MobileSearchIcon} width={24} height={24} alt="" aria-hidden="true" />

@@ -18,19 +18,13 @@
   width: 280px;
 }
 
-.filterField :global(select) {
-  width: 100%;
-  padding-right: 40px;
-  appearance: none;
-}
-
-.filterField :global(select:disabled) {
+.filterField :global(button[aria-haspopup="listbox"]:disabled) {
   color: var(--color-454545);
   background: var(--ffffff);
   opacity: 1;
 }
 
-.filterField :global(label > span) {
+.filterField :global(label) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -38,14 +32,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
-}
-
-.dropdownIcon {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  pointer-events: none;
-  transform: translateY(-50%);
 }
 
 .searchField {

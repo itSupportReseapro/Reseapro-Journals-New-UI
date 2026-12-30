@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { IconButton, SecondaryButton } from "@/assets/buttons";
 import { Form } from "@/assets/forms";
 import { InputField } from "@/assets/textbox";
+import DesignSelect from "@/assets/inputs/select/DesignSelect";
 import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
 import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
@@ -89,57 +90,46 @@ export default function JournalSearchForm({
         inert={!advancedOpen}
       >
         <div className={styles.advancedFilters}>
-          <label>
-            <span>Access type</span>
-            <select
-              disabled={!advancedOpen}
-              name="access_type"
-              defaultValue={filters.access_type}
-            >
-              <option value="">Any access type</option>
-              <option value="open_access">Open Access</option>
-              <option value="closed_access">Closed Access</option>
-              <option value="hybrid">Hybrid</option>
-            </select>
-          </label>
+          <DesignSelect
+            defaultValue={filters.access_type}
+            disabled={!advancedOpen}
+            label="Access type"
+            name="access_type"
+            options={[
+              { value: "", label: "Any access type" },
+              { value: "open_access", label: "Open Access" },
+              { value: "closed_access", label: "Closed Access" },
+              { value: "hybrid", label: "Hybrid" },
+            ]}
+          />
           {supportsJournalFilters ? (
             <>
-              <label>
-                <span>Accepts submissions</span>
-                <select
-                  disabled={!advancedOpen}
-                  name="accepts_submissions"
-                  defaultValue={filters.accepts_submissions}
-                >
-                  <option value="">Any</option>
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              </label>
-              <label>
-                <span>Sort by</span>
-                <select
-                  disabled={!advancedOpen}
-                  name="sort"
-                  defaultValue={filters.sort}
-                >
-                  <option value="name">Journal name</option>
-                  <option value="short_name">Short name</option>
-                  <option value="journal_code">Journal code</option>
-                  <option value="established_year">Established year</option>
-                </select>
-              </label>
-              <label>
-                <span>Order</span>
-                <select
-                  disabled={!advancedOpen}
-                  name="order"
-                  defaultValue={filters.order}
-                >
-                  <option value="asc">Ascending</option>
-                  <option value="desc">Descending</option>
-                </select>
-              </label>
+              <DesignSelect
+                defaultValue={filters.accepts_submissions}
+                disabled={!advancedOpen}
+                label="Accepts submissions"
+                name="accepts_submissions"
+                options={[{ value: "", label: "Any" }, { value: "true", label: "Yes" }, { value: "false", label: "No" }]}
+              />
+              <DesignSelect
+                defaultValue={filters.sort}
+                disabled={!advancedOpen}
+                label="Sort by"
+                name="sort"
+                options={[
+                  { value: "name", label: "Journal name" },
+                  { value: "short_name", label: "Short name" },
+                  { value: "journal_code", label: "Journal code" },
+                  { value: "established_year", label: "Established year" },
+                ]}
+              />
+              <DesignSelect
+                defaultValue={filters.order}
+                disabled={!advancedOpen}
+                label="Order"
+                name="order"
+                options={[{ value: "asc", label: "Ascending" }, { value: "desc", label: "Descending" }]}
+              />
             </>
           ) : null}
         </div>

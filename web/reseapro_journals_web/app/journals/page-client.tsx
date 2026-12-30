@@ -65,7 +65,6 @@ export default function AllJournalsPage({
     <>
       <main className={styles.page}>
         <div className={styles.container}>
-          <p className={styles.resultsSummary}>Showing {page.pagination.total} Journals</p>
           <nav className={styles.alphabet} aria-label="Filter journals by first letter">
             {alphabet.map((letter) => (
               <IconButton

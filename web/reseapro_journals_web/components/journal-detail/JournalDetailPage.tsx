@@ -14,7 +14,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
   return (
     <>
       <main className={styles.page}>
-        <JournalNavigation items={journal.navigation} journalId={journal.id} topBar />
+        <JournalNavigation items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
         <JournalHero journal={journal} />
         <div className={styles.container}>
           <div className={styles.contentBreadcrumbs}>
