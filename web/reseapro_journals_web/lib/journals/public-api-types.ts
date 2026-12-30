@@ -126,6 +126,31 @@ export type PublicPublicationTimelineRecord = {
   acceptance_to_publication_days?: number | string;
 };
 
+export type PublicArchivedArticle = {
+  public_id: string;
+  title: string;
+  authors?: string[] | null;
+  article_type?: string | null;
+  volume?: string | number | null;
+  issue?: string | number | null;
+  article_number?: string | number | null;
+  page_start?: string | number | null;
+  page_end?: string | number | null;
+  doi?: string | null;
+  published_at?: string | null;
+};
+
+export type PublicArticle = PublicArchivedArticle & {
+  content_html: string;
+  stage?: "archive" | "articles-in-press" | string | null;
+};
+
+export type PublicArticleResponse = PublicApiSuccess<PublicArticle>;
+
+export type PublicArchiveResponse = PublicApiSuccess<PublicArchivedArticle[]> & {
+  pagination: { total: number; limit: number; offset: number };
+};
+
 export type PublicPublicationTimelineResponse = PublicApiSuccess<PublicPublicationTimelineRecord[]>;
 
 export type JournalListQuery = {

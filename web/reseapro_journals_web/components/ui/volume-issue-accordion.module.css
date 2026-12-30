@@ -1,0 +1,224 @@
+.volumeLayout {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.volumeRail {
+  display: grid;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.volumeButton {
+  display: flex;
+  min-height: 62px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 0;
+  color: #4d4d4d;
+  background: #fff;
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.volumeButton small {
+  color: #a8a8a8;
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.volumeButtonActive {
+  color: #0466c8;
+}
+
+.volumeButton:focus-visible,
+.issueToggle:focus-visible,
+.articleTitle:focus-visible,
+.viewButton:focus-visible {
+  outline: 2px solid rgb(4 102 200 / 45%);
+  outline-offset: 2px;
+}
+
+.issueList {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.issuePanel {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.issueToggle {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 0;
+  color: #0466c8;
+  background: #fff;
+  font-family: var(--font-family-heading);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.issueToggleLabel {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.bookIcon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: currentcolor;
+}
+
+.chevronIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: #4d4d4d;
+  transition: transform 160ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.issueContent {
+  padding: 0 14px;
+}
+
+.articleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0 14px;
+  border-top: 1px solid #dedede;
+}
+
+.articleCopy {
+  min-width: 0;
+}
+
+.articleType {
+  margin: 0 0 5px;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.articleTitle {
+  display: block;
+  color: #0466c8;
+  font-family: var(--font-family-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.18;
+  text-decoration: none;
+}
+
+.articleTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.authors,
+.doi {
+  margin: 6px 0 0;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.doi a {
+  color: #0466c8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.viewButton {
+  display: inline-flex;
+  min-width: 80px;
+  min-height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 3px;
+  color: #0466c8;
+  background: #dbeafa;
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.viewButton:hover {
+  background: #cce5ff;
+}
+
+.arrowIcon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevronIcon {
+    transition: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .volumeLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .volumeRail {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .volumeButton {
+    min-width: 96px;
+  }
+
+  .articleRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .viewButton {
+    min-width: 72px;
+  }
+}

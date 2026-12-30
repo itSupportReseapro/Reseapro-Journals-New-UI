@@ -20,6 +20,7 @@ export default function JournalContentPage({
   underTitleHref,
   contentHeading,
   titleVariant,
+  variant,
   hideForm = false,
   orderedLists = false,
 }: {
@@ -33,12 +34,13 @@ export default function JournalContentPage({
   underTitleHref?: string;
   contentHeading?: string;
   titleVariant?: "worldBank";
+  variant?: "archive";
   hideForm?: boolean;
   orderedLists?: boolean;
 }) {
   return (
     <>
-      <main className={styles.page}>
+      <main className={`${styles.page} ${variant === "archive" ? styles.archivePage : ""}`}>
         <JournalNavigation activeId={activeId} items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
         <JournalHero journal={journal} />
         <div className={styles.container}>

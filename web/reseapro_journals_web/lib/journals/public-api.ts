@@ -1,6 +1,8 @@
 import type {
   JournalListQuery,
   PublicApiErrorEnvelope,
+  PublicArticleResponse,
+  PublicArchiveResponse,
   PublicJournalDetailResponse,
   PublicJournalListingResponse,
   PublicPublicationTimelineResponse,
@@ -149,6 +151,25 @@ export async function fetchPublicJournal(slug: string) {
 export async function fetchPublicPublicationTimeline(slug: string) {
   return requestPublicJson<PublicPublicationTimelineResponse>(
     `/journals/${encodeURIComponent(slug)}/publication-timeline`,
+  );
+}
+
+export async function fetchPublicArchive(
+  slug: string,
+  query: { limit?: number; offset?: number } = {},
+) {
+  const params = new URLSearchParams();
+  if (query.limit !== undefined) params.set("limit", String(query.limit));
+  if (query.offset !== undefined) params.set("offset", String(query.offset));
+  const queryString = params.size ? `?${params.toString()}` : "";
+  return requestPublicJson<PublicArchiveResponse>(
+    `/journals/${encodeURIComponent(slug)}/archive${queryString}`,
+  );
+}
+
+export async function fetchPublicArticle(slug: string, publicId: string) {
+  return requestPublicJson<PublicArticleResponse>(
+    `/journals/${encodeURIComponent(slug)}/articles/${encodeURIComponent(publicId)}`,
   );
 }
 

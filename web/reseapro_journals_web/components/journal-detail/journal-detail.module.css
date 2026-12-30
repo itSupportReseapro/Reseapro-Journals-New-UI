@@ -11,6 +11,30 @@
   margin-inline: auto;
 }
 
+.archivePage .container {
+  width: min(916px, 100%);
+}
+
+.archivePage .sectionFormGrid {
+  grid-template-columns: minmax(0, 1fr) 267px;
+  gap: 32px;
+}
+
+.archivePage .aboutSection {
+  width: 100%;
+}
+
+.archivePage .sectionFormGrid > .authorCard {
+  width: 267px;
+}
+
+.archivePage .aboutSection .sectionTitle {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
 .editorialBoardPage .sectionFormGrid {
   grid-template-columns: minmax(0, 1fr);
 }
