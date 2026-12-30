@@ -8,6 +8,7 @@ import { SecondaryButton } from "@/assets/buttons";
 import { VerticalDivider } from "@/assets/dividers";
 import LoginIcon from "@/assets/icons/navbar-icon/login-icon.svg";
 import UserIcon from "@/assets/icons/button-icon/user.svg";
+import selectStyles from "@/assets/inputs/select/design-select.module.css";
 import MobileSearchIcon from "@/assets/icons/journal-icon/search_icon.svg";
 import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
@@ -22,8 +23,8 @@ import styles from "./navbar.module.css";
 import type { NavbarProps } from "./types";
 
 export const defaultNavigationItems: NonNullable<NavbarProps["navigationItems"]> = [
-  { id: "about", label: "About", hasDropdown: true },
-  { id: "services", label: "Services", hasDropdown: true },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   {
     id: "journals",
     label: "Journals",
@@ -51,6 +52,7 @@ export default function Navbar({
   const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
   const journalHomeHref = pathname?.match(/^\/journals\/[^/]+/)?.[0] ?? "/journals";
   const navbarRef = useRef<HTMLElement | null>(null);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const searchPanelRef = useRef<HTMLDivElement | null>(null);
   const desktopSearchToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileSearchToggleRef = useRef<HTMLButtonElement | null>(null);
@@ -70,6 +72,9 @@ export default function Navbar({
         setSearchOpen(false);
         setProfileMenuOpen(false);
         return;
+      }
+      if (!profileMenuRef.current?.contains(target)) {
+        setProfileMenuOpen(false);
       }
       if (
         !searchPanelRef.current?.contains(target)
@@ -182,7 +187,7 @@ export default function Navbar({
           </div>
           <div className={styles.actions}>
             {isAuthenticated ? (
-              <div className={styles.profileMenu}>
+              <div className={styles.profileMenu} ref={profileMenuRef}>
                 <button
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="menu"
@@ -194,9 +199,9 @@ export default function Navbar({
                   <Image src={UserIcon} width={20} height={20} alt="" aria-hidden="true" />
                 </button>
                 {profileMenuOpen && (
-                  <div className={styles.profileDropdown} role="menu">
+                  <div className={`${styles.profileDropdown} ${selectStyles.menu} ${selectStyles.menuContent}`} role="menu">
                     <button
-                      className={styles.profileLogoutButton}
+                      className={selectStyles.option}
                       onClick={() => {
                         setProfileMenuOpen(false);
                         void onLogout?.();
