@@ -23,7 +23,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
           <div className={styles.overviewGrid}>
             <JournalAbout
               access={journal.access}
-              coverImage={journal.coverImage}
+              coverImage={journal.id === "ai-robotics" ? "/images/ai-robotics-cover.png" : journal.coverImage}
               issn={journal.issn}
               logoImage={journal.logoImage}
               paragraphs={journal.about}

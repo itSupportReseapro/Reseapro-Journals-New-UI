@@ -1,5 +1,4 @@
-import Image from "next/image";
-import OpenAccessBadge from "./OpenAccessBadge";
+import AboutJournalVisual from "./AboutJournalVisual";
 import styles from "./journal-detail.module.css";
 import type { JournalContentBlock } from "@/lib/journals/types";
 
@@ -50,29 +49,18 @@ export default function JournalAbout({
 }) {
   const journalImage = coverImage || logoImage;
   const displayIssn = issn?.trim();
-  const hasOpenAccess = access.toLowerCase().includes("open");
 
   return (
     <div className={styles.aboutContent}>
       <section className={styles.aboutSection} id="about-journal">
         <div className={styles.aboutIntroFlow}>
-          {journalImage ? (
-            <div className={styles.aboutJournalVisual}>
-              <Image
-                alt={`${journalImage === coverImage ? "Cover" : "Logo"} of ${title}`}
-                className={`${styles.aboutJournalImage} ${coverImage ? "" : styles.aboutJournalImageLogo}`}
-                height={151}
-                sizes="106px"
-                src={journalImage}
-                unoptimized
-                width={106}
-              />
-              {hasOpenAccess ? (
-                <OpenAccessBadge />
-              ) : null}
-              {displayIssn ? <span className={styles.aboutIssn}>ISSN: {displayIssn}</span> : null}
-            </div>
-          ) : null}
+          <AboutJournalVisual
+            access={access}
+            coverImage={coverImage}
+            issn={issn}
+            logoImage={logoImage}
+            title={title}
+          />
           <h2 className={styles.sectionTitle}>{title}</h2>
           {!journalImage && displayIssn ? <p className={styles.aboutIssnFallback}>ISSN: {displayIssn}</p> : null}
           <ContentBlocks blocks={paragraphs} className={styles.aboutJournalCopy} />
