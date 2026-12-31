@@ -17,7 +17,7 @@
 }
 
 .mainRow {
-  border-bottom: 1px solid var(--color-e5e5e5);
+  border-bottom: 0;
 }
 
 .mainInner {
@@ -753,7 +753,7 @@
     left: auto;
     height: 80px;
     min-height: 80px;
-    border-bottom: 1px solid var(--dbdbdb);
+    border-bottom: 0;
     background: var(--ffffff);
   }
   .desktopNavbar.journalDetailNavbar { display: block; }

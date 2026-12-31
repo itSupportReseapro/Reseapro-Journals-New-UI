@@ -9,11 +9,10 @@ import ArrowDropIcon from "@/assets/icons/button-icon/arrow-drop-icon.svg";
 import SearchIcon from "@/assets/icons/journal-icon/search.svg";
 import InputField from "@/assets/textbox/InputField";
 import type { EditorialProfile, Journal } from "@/lib/journals/types";
+import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalPageLayout from "./JournalPageLayout";
 import styles from "./journal-detail.module.css";
-
-export const fallbackEditorialProfile: EditorialProfile = { id: "editorial-in-chief-1", name: "Dr. R.K. Mathukia", designation: "Retd. Professor & Head, Department of Agronomy, College of Agriculture, Junagadh Agricultural University, Junagadh, Gujarat", email: "rkmathukia@gmail.com", biography: "Dr. R. K. Mathukia is a retired Professor and Head of Agronomy with 33 years of professional experience spanning teaching, research, extension, and academic administration. He holds a Ph.D. in Agronomy from Junagadh Agricultural University (JAU), along with M.Sc. degrees in Agriculture. His academic and research contributions include 162 journal publications, 47 books/book chapters, 129 research reports, and participation in 24 externally funded research projects. He has guided 22 M.Sc. and 11 Ph.D. students and contributed extensively to agricultural extension through popular articles, training, and the Sardar Patel Award for Extension. He has also served in several academic and administrative positions at JAU and contributed as an editorial board member and reviewer for numerous journals." };
 
 export function EditorialProfileCard({ profile }: { profile: EditorialProfile }) {
   const [expanded, setExpanded] = useState(true);
@@ -28,7 +27,7 @@ export function EditorialProfileCard({ profile }: { profile: EditorialProfile })
 
 export default function EditorialInChiefPage({ journal }: { journal: Journal }) {
   const [searchTerm, setSearchTerm] = useState("");
-  const profiles = journal.editorialInChief?.length ? journal.editorialInChief : [fallbackEditorialProfile];
+  const profiles = journal.editorialInChief ?? [];
   const filteredProfiles = profiles.filter((profile) =>
     `${profile.name} ${profile.designation} ${profile.email ?? ""} ${profile.biography ?? ""}`
       .toLowerCase()
@@ -54,10 +53,11 @@ export default function EditorialInChiefPage({ journal }: { journal: Journal }) 
               <Image alt="" aria-hidden="true" className={styles.editorialSearchIcon} height={12} src={SearchIcon} width={12} />
             </div>
           </div>
-          <div className={styles.editorProfileList}>{filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />)}</div>
+          <div className={styles.editorProfileList}>{filteredProfiles.length ? filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />) : <p className={styles.mutedCopy}>Editorial in Chief information is not available yet.</p>}</div>
         </section>
       </JournalPageLayout>
       <SiteFooter />
+      <AthenaDebugPanel slug={journal.id} label="Editorial in Chief source data" focusKey="editorial_in_chief" />
     </>
   );
 }

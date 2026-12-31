@@ -1,9 +1,7 @@
 import { cache } from "react";
 import sanitizeHtml from "sanitize-html";
-import { sampleJournals } from "./sample-data";
 import {
   fetchPublicJournal,
-  fetchPublicPublicationTimeline,
   fetchAllPublicJournals,
   fetchPublicJournals,
   isJournalApiConfigured,
@@ -115,50 +113,20 @@ function toSummary(record: PublicJournalListRecord): JournalSummary {
   };
 }
 
-function sampleSummary(journal: Journal): JournalSummary {
-  return {
-    id: journal.id,
-    title: journal.title,
-    coverTheme: journal.coverTheme,
-    coverImage: journal.coverImage,
-    logoImage: journal.logoImage,
-    subject: journal.subject,
-    access: journal.access,
-    volume: journal.volume,
-    issue: journal.issue,
-    publicationFrequency: journal.publicationFrequency,
-    status: journal.status,
-    keywords: journal.keywords,
-  };
-}
-
-function getSampleListing(query: JournalListQuery): JournalPage<JournalSummary> {
-  const normalizedQuery = query.q?.trim().toLowerCase();
-  const filtered = sampleJournals.filter((journal) => {
-    if (normalizedQuery) {
-      const searchable = [journal.title, journal.subject, journal.access, ...journal.keywords].join(" ").toLowerCase();
-      if (!searchable.includes(normalizedQuery)) return false;
-    }
-    if (query.access_type === "open_access" && !journal.access.toLowerCase().includes("open")) return false;
-    if (query.access_type === "closed_access" && journal.access.toLowerCase().includes("open")) return false;
-    if (query.subject_id || query.publication_frequency_id || query.indexing_service_id || query.accepts_submissions) {
-      return false;
-    }
-    return true;
-  });
+function getEmptyListing(query: JournalListQuery): JournalPage<JournalSummary> {
   const limit = Math.max(1, Math.min(100, query.limit ?? 20));
   const offset = Math.max(0, query.offset ?? 0);
   return {
-    data: filtered.map(sampleSummary),
-    pagination: { total: filtered.length, limit, offset },
-    source: "sample",
+    data: [],
+    pagination: { total: 0, limit, offset },
+    source: "api",
   };
 }
 
 export const getJournalListing = cache(async function getJournalListing(
   query: JournalListQuery = {},
 ): Promise<JournalPage<JournalSummary>> {
-  if (!isJournalApiConfigured()) return getSampleListing(query);
+  if (!isJournalApiConfigured()) return getEmptyListing(query);
   const response = await fetchAllPublicJournals(query);
   return {
     data: response.data.map(toSummary),
@@ -243,7 +211,7 @@ function routeId(value: string) {
 export const getJournalBySlug = cache(async function getJournalBySlug(slug: string): Promise<Journal | null> {
   if (slug.length < 1 || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   if (!isJournalApiConfigured()) {
-    return sampleJournals.find((journal) => journal.id === slug) ?? null;
+    return null;
   }
 
   let response: PublicJournalDetailResponse;
@@ -289,12 +257,9 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     };
   }
   const detail = response.data;
-  let publicationTimeline: NonNullable<Journal["publicationTimeline"]> = [];
-  try {
-    const timelineResponse = await fetchPublicPublicationTimeline(slug);
-    const timeline = timelineResponse.data[0];
-    if (timeline) {
-      publicationTimeline = [
+  const timeline = detail.publication_timeline?.[0];
+  const publicationTimeline: NonNullable<Journal["publicationTimeline"]> = timeline
+    ? [
         ["first_decision_days", "Time to make first decision"],
         ["review_days", "Review time"],
         ["submission_to_final_decision_days", "Submission to Final Decision"],
@@ -304,11 +269,8 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
         return days === undefined || days === null || days === ""
           ? []
           : [{ id: key, label, days }];
-      });
-    }
-  } catch {
-    // Keep journal detail usable when the optional timeline endpoint is unavailable.
-  }
+      })
+    : [];
   const record = detail.journal;
   const subjects = detail.subjects ?? [];
   const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];

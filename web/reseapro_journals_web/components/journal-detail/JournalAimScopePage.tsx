@@ -1,4 +1,5 @@
 import type { Journal } from "@/lib/journals/types";
+import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalPageLayout from "./JournalPageLayout";
 import JournalRichContent from "./JournalRichContent";
@@ -18,6 +19,11 @@ export default function JournalAimScopePage({ journal }: { journal: Journal }) {
         </section>
       </JournalPageLayout>
       <SiteFooter />
+      <AthenaDebugPanel
+        slug={journal.id}
+        label="Aim & Scope source data"
+        focusKey="aim_and_scope"
+      />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Journal } from "@/lib/journals/types";
+import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalAbout from "./JournalAbout";
 import JournalGlanceSection from "./JournalGlanceSection";
@@ -33,6 +34,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
         />
       </JournalPageLayout>
       <SiteFooter />
+      <AthenaDebugPanel slug={journal.id} />
     </>
   );
 }

@@ -28,29 +28,6 @@ function subjectFromListRecord(record: { subject?: string | null; subjects?: Arr
     || record.subjects?.[0]?.name;
 }
 
-function filterSamplePage(
-  initialPage: JournalPage<JournalSummary>,
-  query: JournalListQuery,
-): JournalPage<JournalSummary> {
-  const normalized = query.q?.trim().toLowerCase();
-  const filtered = initialPage.data.filter((journal) => {
-    if (normalized) {
-      const text = [journal.title, journal.subject, journal.access, ...journal.keywords].join(" ").toLowerCase();
-      if (!text.includes(normalized)) return false;
-    }
-    if (query.access_type === "open_access" && !journal.access.toLowerCase().includes("open")) return false;
-    if (query.access_type === "closed_access" && journal.access.toLowerCase().includes("open")) return false;
-    return true;
-  });
-  const limit = query.limit ?? 12;
-  const offset = query.offset ?? 0;
-  return {
-    data: filtered.slice(offset, offset + limit),
-    pagination: { total: filtered.length, limit, offset },
-    source: "sample",
-  };
-}
-
 function parseRetryDelay(value?: string) {
   if (!value) return 0;
   const seconds = Number(value);
@@ -72,9 +49,7 @@ export function useJournals(
   );
   const initialKey = useRef(key);
   const isFirstEffect = useRef(true);
-  const [page, setPage] = useState(() =>
-    initialPage.source === "sample" ? filterSamplePage(initialPage, stableQuery) : initialPage,
-  );
+  const [page, setPage] = useState(initialPage);
   const [error, setError] = useState<string | undefined>(initialError);
   const [loading, setLoading] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -149,12 +124,8 @@ export function useJournals(
   }, [initialPage, key, retryCount, stableQuery]);
 
   const apiConfigured = isJournalApiConfigured();
-  const visiblePage = !apiConfigured
-    ? filterSamplePage(initialPage, stableQuery)
-    : page;
-
   return {
-    ...visiblePage,
+    ...page,
     loading: apiConfigured && loading,
     error: apiConfigured ? error : undefined,
     retry,

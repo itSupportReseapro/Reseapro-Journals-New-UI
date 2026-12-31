@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Journal } from "@/lib/journals/types";
 import AuthorInformationForm from "./AuthorInformationForm";
-import JournalBreadcrumbs from "./JournalBreadcrumbs";
 import JournalHero from "./JournalHero";
 import JournalNavigation from "./JournalNavigation";
 import styles from "./journal-detail.module.css";
@@ -30,9 +29,6 @@ export default function JournalPageLayout({
       <JournalNavigation items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
       <JournalHero journal={journal} />
       <div className={styles.container}>
-        <div className={styles.journalPageBreadcrumbs}>
-          <JournalBreadcrumbs journalId={journal.id} section={section} title={journal.title} />
-        </div>
         <div className={`${styles.journalContentLayout} ${showSidebar ? "" : styles.journalContentLayoutFullWidth}`}>
           <div className={styles.journalMainColumn}>{children}</div>
           {showSidebar ? (

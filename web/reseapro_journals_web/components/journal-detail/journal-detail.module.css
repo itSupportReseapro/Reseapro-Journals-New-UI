@@ -1,6 +1,6 @@
 .page {
   flex: 1 0 auto;
-  padding: var(--spacing-24) var(--spacing-24) var(--spacing-60);
+  padding: 8px var(--spacing-24) var(--spacing-60);
   background: var(--page-background);
   color: var(--4d4d4d);
   font-family: var(--font-family-body);
@@ -35,16 +35,12 @@
   line-height: 1.2;
 }
 
-.journalPageBreadcrumbs {
-  margin-bottom: 0;
-}
-
 .journalContentLayout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 295px;
   align-items: start;
   gap: 36px;
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 .journalContentLayoutFullWidth {
@@ -2133,9 +2129,7 @@
 }
 
 @media (max-width: 479px) {
-  .page {
-    padding: var(--spacing-18) var(--spacing-16) 44px;
-  }
+  .page { padding: 8px var(--spacing-16) 44px; }
 
   .heroBand {
     margin-inline: -16px;
@@ -2260,10 +2254,7 @@
 }
 
 @media (max-width: 479px) {
-  .page {
-    padding-top: 0;
-    padding-bottom: 36px;
-  }
+  .page { padding-top: 8px; padding-bottom: 36px; }
 
   .journalNavTopBar {
     margin-top: 0;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Journal } from "@/lib/journals/types";
+import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalPageLayout from "./JournalPageLayout";
 import JournalRichContent from "./JournalRichContent";
@@ -53,6 +54,12 @@ export default function JournalContentPage({
         </section>
       </JournalPageLayout>
       <SiteFooter />
+      <AthenaDebugPanel
+        slug={journal.id}
+        endpoint={variant === "archive" ? "archive" : "detail"}
+        label={variant === "archive" ? "archive data" : `${title} source data`}
+        focusKey={variant === "archive" ? undefined : activeId === "aim-and-scope" ? "aim_and_scope" : activeId === "publication-policies" ? "policies" : activeId === "author-instruction" ? "author_instructions" : undefined}
+      />
     </>
   );
 }
