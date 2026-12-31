@@ -1,30 +1,21 @@
 import type { Journal, JournalHighlightPage as JournalHighlight } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
-import AuthorInformationForm from "./AuthorInformationForm";
-import JournalHero from "./JournalHero";
-import JournalNavigation from "./JournalNavigation";
+import JournalPageLayout from "./JournalPageLayout";
 import styles from "./journal-detail.module.css";
 
 export default function JournalHighlightPage({ journal, highlight }: { journal: Journal; highlight: JournalHighlight }) {
   return (
     <>
-      <main className={styles.page}>
-        <JournalNavigation activeId="journal-highlights" items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
-        <JournalHero journal={journal} />
-        <div className={styles.container}>
-          <div className={styles.sectionFormGrid}>
-            <section className={styles.aboutSection}>
-              <h1 className={styles.sectionTitle}>{highlight.title}</h1>
-              {highlight.description ? (
-                <p className={styles.aboutCopy}>{highlight.description}</p>
-              ) : (
-                <p className={styles.mutedCopy}>More information is not available yet.</p>
-              )}
-            </section>
-            <AuthorInformationForm />
-          </div>
-        </div>
-      </main>
+      <JournalPageLayout journal={journal} section={highlight.title}>
+        <section className={styles.aboutSection}>
+          <h1 className={styles.sectionTitle}>{highlight.title}</h1>
+          {highlight.description ? (
+            <p className={styles.aboutCopy}>{highlight.description}</p>
+          ) : (
+            <p className={styles.mutedCopy}>More information is not available yet.</p>
+          )}
+        </section>
+      </JournalPageLayout>
       <SiteFooter />
     </>
   );

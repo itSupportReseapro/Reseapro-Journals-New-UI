@@ -46,6 +46,9 @@ export default function NavEntry({
   );
 
   if (item.hasDropdown || item.children?.length) {
+    const isActive = Boolean(item.href && isCurrentHref(item.href))
+      || Boolean(item.children?.some((child) => isCurrentHref(child.href ?? "#")));
+
     return (
       <details
         className={styles.dropdown}
@@ -53,9 +56,13 @@ export default function NavEntry({
         onToggle={(event) => onDropdownToggle?.(event.currentTarget.open)}
         open={isOpen}
       >
-        <summary className={styles.navEntry}>{label}</summary>
+        <summary
+          aria-current={isActive ? "page" : undefined}
+          className={`${styles.navEntry} ${isActive ? styles.activeNavEntry : ""}`}
+        >
+          {label}
+        </summary>
         <div className={`${styles.dropdownMenu} ${selectStyles.menu} ${selectStyles.menuContent}`}>
-          <p className={styles.dropdownTitle}>{item.label}</p>
           {item.children?.map((child, index) => (
             <DropdownMenuItem
               href={child.href ?? "#"}

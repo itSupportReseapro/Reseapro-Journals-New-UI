@@ -14,7 +14,9 @@ import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
+import ReseaproLogoMark from "@/assets/branding/navbar/logo-mark.svg";
 import { useJournalNavigation } from "../JournalNavigationContext";
+import { buildJournalNavigationItems } from "../journal-navigation-config";
 import JournalSearchForm from "../JournalSearchForm";
 import MobileMenuDrawer from "./MobileMenuDrawer";
 import NavEntry from "./NavEntry";
@@ -33,6 +35,8 @@ export const defaultNavigationItems: NonNullable<NavbarProps["navigationItems"]>
   { id: "blogs", label: "Blogs" },
 ];
 
+const scrollDirectionThreshold = 8;
+
 export default function Navbar({
   navigationItems = defaultNavigationItems,
   loginLabel = "Login / Register",
@@ -49,7 +53,16 @@ export default function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const journalNavigation = useJournalNavigation();
-  const isJournalDetailRoute = Boolean(pathname && /^\/journals\/[^/]+(?:\/.*)?\/?$/.test(pathname));
+  const journalIdMatch = pathname?.match(/^\/journals\/([^/]+)/);
+  const journalId = journalIdMatch ? decodeURIComponent(journalIdMatch[1]) : undefined;
+  const isJournalDetailRoute = Boolean(journalId);
+  const activeJournalNavigation = journalNavigation?.pathname === pathname ? journalNavigation : null;
+  const effectiveNavigationItems = journalId
+    ? activeJournalNavigation?.items ?? buildJournalNavigationItems(journalId)
+    : navigationItems;
+  const visibleNavigationItems = isJournalDetailRoute
+    ? effectiveNavigationItems.filter((item) => item.id !== "journal-home")
+    : effectiveNavigationItems;
   const journalHomeHref = pathname?.match(/^\/journals\/[^/]+/)?.[0] ?? "/journals";
   const navbarRef = useRef<HTMLElement | null>(null);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
@@ -60,8 +73,13 @@ export default function Navbar({
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [navbarHidden, setNavbarHidden] = useState(false);
+  const [failedJournalLogoSource, setFailedJournalLogoSource] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
   const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
+  const lastScrollYRef = useRef(0);
+  const journalLogoSource = activeJournalNavigation?.logoImage;
+  const journalLogoFailed = Boolean(journalLogoSource && failedJournalLogoSource === journalLogoSource);
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent | TouchEvent) {
@@ -93,13 +111,39 @@ export default function Navbar({
     };
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      setNavbarHidden(false);
+      lastScrollYRef.current = window.scrollY;
+      return;
+    }
+
+    lastScrollYRef.current = window.scrollY;
+
+    function handleScroll() {
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - lastScrollYRef.current;
+
+      if (currentScrollY <= scrollDirectionThreshold) {
+        setNavbarHidden(false);
+      } else if (Math.abs(scrollDelta) >= scrollDirectionThreshold) {
+        setNavbarHidden(scrollDelta > 0);
+      }
+
+      lastScrollYRef.current = currentScrollY;
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen, pathname]);
+
   function navigateTo(href?: string) {
     if (href) window.location.assign(href);
   }
 
   return (
     <header
-      className={`${styles.navbar} ${styles.desktopNavbar} ${isJournalDetailRoute ? styles.journalDetailNavbar : ""}`}
+      className={`${styles.navbar} ${styles.desktopNavbar} ${isJournalDetailRoute ? styles.journalDetailNavbar : ""} ${navbarHidden ? styles.navbarHidden : ""}`}
       ref={navbarRef}
     >
       <div className={styles.mainRow}>
@@ -107,25 +151,30 @@ export default function Navbar({
           <div className={`${styles.brandAndNav} ${isJournalDetailRoute ? styles.journalDetailBrandAndNav : ""}`}>
             {isJournalDetailRoute ? (
               <Link className={styles.journalLogoLink} href={journalHomeHref} aria-label="Journal home">
-                {journalNavigation?.logoImage ? (
+                {journalLogoSource && !journalLogoFailed ? (
                   <Image
                     className={styles.journalLogoImage}
-                    src={journalNavigation.logoImage}
+                    src={journalLogoSource}
                     width={36}
                     height={36}
                     alt=""
+                    onError={() => setFailedJournalLogoSource(journalLogoSource)}
                   />
                 ) : (
-                  <span className={styles.journalLogoFallback} aria-hidden="true" />
+                  <span className={styles.journalLogoFallback} aria-hidden="true">
+                    <Image src={ReseaproLogoMark} width={18} height={26} alt="" />
+                  </span>
                 )}
               </Link>
             ) : null}
-            <Link className={styles.logo} href="/" aria-label="Reseapro Journals home">
-              <Image className={styles.logoImage} src={ReseaproLogo} width={190} height={36} alt="" priority />
-            </Link>
+            {isJournalDetailRoute ? null : (
+              <Link className={styles.logo} href="/" aria-label="Reseapro Journals home">
+                <Image className={styles.logoImage} src={ReseaproLogo} width={190} height={36} alt="" priority />
+              </Link>
+            )}
             <nav className={styles.navigation} aria-label="Main navigation">
               <div className={styles.navItems}>
-                {navigationItems.map((item, index) => {
+                {visibleNavigationItems.map((item, index) => {
                   const dropdownId = item.id ?? `${item.label}-${index}`;
                   return (
                     <Fragment key={dropdownId}>
@@ -139,22 +188,24 @@ export default function Navbar({
                           onLinkClick={() => setOpenDropdown({ pathname, id: null })}
                         />
                       </span>
-                      <VerticalDivider className={styles.navDivider} />
+                      {isJournalDetailRoute ? null : <VerticalDivider className={styles.navDivider} />}
                     </Fragment>
                   );
                 })}
-                <span className={styles.searchSlot}>
-                  <button
-                    aria-expanded={searchOpen}
-                    className={`${styles.searchToggle} ${searchOpen ? styles.searchActive : ""}`}
-                    onClick={() => setSearchOpen((open) => !open)}
-                    ref={desktopSearchToggleRef}
-                    type="button"
-                  >
-                    <span>Search</span>
-                    <Image src={searchOpen ? ActiveSearchIcon : InactiveSearchIcon} width={16} height={16} alt="" aria-hidden="true" />
-                  </button>
-                </span>
+                {isJournalDetailRoute ? null : (
+                  <span className={styles.searchSlot}>
+                    <button
+                      aria-expanded={searchOpen}
+                      className={`${styles.searchToggle} ${searchOpen ? styles.searchActive : ""}`}
+                      onClick={() => setSearchOpen((open) => !open)}
+                      ref={desktopSearchToggleRef}
+                      type="button"
+                    >
+                      <span>Search</span>
+                      <Image src={searchOpen ? ActiveSearchIcon : InactiveSearchIcon} width={16} height={16} alt="" aria-hidden="true" />
+                    </button>
+                  </span>
+                )}
               </div>
             </nav>
           </div>
@@ -186,7 +237,7 @@ export default function Navbar({
             </button>
           </div>
           <div className={styles.actions}>
-            {isAuthenticated ? (
+            {isJournalDetailRoute ? null : isAuthenticated ? (
               <div className={styles.profileMenu} ref={profileMenuRef}>
                 <button
                   aria-expanded={profileMenuOpen}
@@ -234,9 +285,7 @@ export default function Navbar({
         isOpen={mobileMenuOpen}
         loginHref={loginHref}
         loginLabel={loginLabel}
-        navigationItems={isJournalDetailRoute
-          ? journalNavigation?.pathname === pathname ? journalNavigation.items : null
-          : navigationItems}
+        navigationItems={effectiveNavigationItems}
         journalMenu={isJournalDetailRoute}
         onNavigate={navigateTo}
         onOpenChange={setMobileMenuOpen}

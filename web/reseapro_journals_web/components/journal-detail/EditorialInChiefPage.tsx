@@ -10,8 +10,7 @@ import SearchIcon from "@/assets/icons/journal-icon/search.svg";
 import InputField from "@/assets/textbox/InputField";
 import type { EditorialProfile, Journal } from "@/lib/journals/types";
 import SiteFooter from "@/components/site-footer/SiteFooter";
-import JournalHero from "./JournalHero";
-import JournalNavigation from "./JournalNavigation";
+import JournalPageLayout from "./JournalPageLayout";
 import styles from "./journal-detail.module.css";
 
 export const fallbackEditorialProfile: EditorialProfile = { id: "editorial-in-chief-1", name: "Dr. R.K. Mathukia", designation: "Retd. Professor & Head, Department of Agronomy, College of Agriculture, Junagadh Agricultural University, Junagadh, Gujarat", email: "rkmathukia@gmail.com", biography: "Dr. R. K. Mathukia is a retired Professor and Head of Agronomy with 33 years of professional experience spanning teaching, research, extension, and academic administration. He holds a Ph.D. in Agronomy from Junagadh Agricultural University (JAU), along with M.Sc. degrees in Agriculture. His academic and research contributions include 162 journal publications, 47 books/book chapters, 129 research reports, and participation in 24 externally funded research projects. He has guided 22 M.Sc. and 11 Ph.D. students and contributed extensively to agricultural extension through popular articles, training, and the Sardar Patel Award for Extension. He has also served in several academic and administrative positions at JAU and contributed as an editorial board member and reviewer for numerous journals." };
@@ -38,32 +37,26 @@ export default function EditorialInChiefPage({ journal }: { journal: Journal }) 
 
   return (
     <>
-      <main className={`${styles.page} ${styles.editorialBoardPage}`}>
-      <JournalNavigation activeId="editorial-panel" items={journal.navigation} journalId={journal.id} logoImage={journal.logoImage} topBar />
-      <JournalHero journal={journal} />
-        <div className={styles.container}>
-          <div className={styles.sectionFormGrid}>
-            <section className={styles.aboutSection} id="editorial-in-chief">
-              <div className={styles.editorialSectionHeader}>
-                <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>Editor-in-Chief</h1>
-                <div className={styles.editorialSearchWrap}>
-                  <InputField
-                    aria-label="Search editorial board"
-                    className={styles.editorialSearch}
-                    controlClassName={styles.editorialSearchControl}
-                    onChange={(event) => setSearchTerm(event.target.value)}
-                    placeholder="Search here..."
-                    type="search"
-                    value={searchTerm}
-                  />
-                  <Image alt="" aria-hidden="true" className={styles.editorialSearchIcon} height={12} src={SearchIcon} width={12} />
-                </div>
-              </div>
-              <div className={styles.editorProfileList}>{filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />)}</div>
-            </section>
+      <JournalPageLayout journal={journal} section="Editorial in Chief">
+        <section className={styles.aboutSection} id="editorial-in-chief">
+          <div className={styles.editorialSectionHeader}>
+            <h1 className={`${styles.sectionTitle} ${styles.editorialTitle}`}>Editor-in-Chief</h1>
+            <div className={styles.editorialSearchWrap}>
+              <InputField
+                aria-label="Search editorial board"
+                className={styles.editorialSearch}
+                controlClassName={styles.editorialSearchControl}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search here..."
+                type="search"
+                value={searchTerm}
+              />
+              <Image alt="" aria-hidden="true" className={styles.editorialSearchIcon} height={12} src={SearchIcon} width={12} />
+            </div>
           </div>
-        </div>
-      </main>
+          <div className={styles.editorProfileList}>{filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />)}</div>
+        </section>
+      </JournalPageLayout>
       <SiteFooter />
     </>
   );

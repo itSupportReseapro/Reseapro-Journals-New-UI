@@ -1,5 +1,5 @@
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
   right: 0;
   left: 0;
@@ -8,10 +8,12 @@
   background: var(--ffffff);
   color: var(--color-444);
   font-family: var(--font-family-body);
+  transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
 }
 
-.journalDetailNavbar {
-  display: none;
+.navbarHidden {
+  transform: translateY(-100%);
 }
 
 .mainRow {
@@ -44,13 +46,21 @@
   display: block;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--4d4d4d);
+  border: 0;
   border-radius: 50%;
   object-fit: cover;
 }
 
 .journalLogoFallback {
+  display: grid;
   background: var(--ffffff);
+  place-items: center;
+}
+
+.journalLogoFallback img {
+  width: 18px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .brandAndNav {
@@ -59,6 +69,12 @@
   align-items: center;
   gap: var(--spacing-40);
   min-width: 0;
+}
+
+.journalDetailBrandAndNav {
+  flex: 1 1 auto;
+  width: auto;
+  gap: var(--spacing-24);
 }
 
 .logo {
@@ -92,6 +108,12 @@
   justify-content: flex-start;
   gap: 16px;
   min-width: 0;
+}
+
+.journalDetailBrandAndNav .navItems {
+  width: auto;
+  flex: 1 1 auto;
+  gap: var(--spacing-24);
 }
 
 .navItemSlot {
@@ -211,6 +233,10 @@
   height: 1px;
   background: var(--0466c8);
   content: "";
+}
+
+.activeNavEntry img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(1656%) hue-rotate(194deg) brightness(91%) contrast(92%);
 }
 
 .dropdown summary {
@@ -829,8 +855,6 @@
   }
   .brandAndNav { display: block; flex: 0 0 auto; width: auto; }
   .journalDetailBrandAndNav { flex: 1 1 auto; width: auto; }
-  .journalDetailBrandAndNav .logo,
-  .journalDetailBrandAndNav .navigation { display: none; }
   .mobileMenuHeader .mobileMenuTitle {
     display: block;
     color: var(--4d4d4d);
@@ -1013,6 +1037,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .navbar,
   .searchPanel,
   .searchForm,
   .advancedFiltersPanel,
