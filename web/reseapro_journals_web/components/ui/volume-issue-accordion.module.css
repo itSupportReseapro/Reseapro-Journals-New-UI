@@ -45,7 +45,7 @@
 .volumeButton:focus-visible,
 .issueToggle:focus-visible,
 .articleTitle:focus-visible,
-.viewButton:focus-visible {
+.viewLink:focus-visible {
   outline: 2px solid rgb(4 102 200 / 45%);
   outline-offset: 2px;
 }
@@ -57,6 +57,8 @@
 }
 
 .issuePanel {
+  width: 100%;
+  max-width: 608px;
   overflow: hidden;
   border-radius: 4px;
   background: #fff;
@@ -65,7 +67,9 @@
 .issueToggle {
   display: flex;
   width: 100%;
-  min-height: 46px;
+  max-width: 608px;
+  min-height: 56px;
+  height: 56px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -96,27 +100,25 @@
 }
 
 .chevronIcon {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-  color: #4d4d4d;
+  width: 13px;
+  height: 8px;
+  flex: 0 0 13px;
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(1656%) hue-rotate(194deg) brightness(91%) contrast(92%);
   transition: transform 160ms ease;
 }
 
 .chevronOpen {
+  filter: brightness(0);
   transform: rotate(180deg);
 }
 
 .issueContent {
   padding: 0 14px;
+  font-size: 10px;
 }
 
 .articleRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 13px 0 14px;
+  padding: 10px 0 14px;
   border-top: 1px solid #dedede;
 }
 
@@ -125,20 +127,28 @@
 }
 
 .articleType {
-  margin: 0 0 5px;
-  color: #4d4d4d;
+  display: inline-flex;
+  width: 85px;
+  height: 22px;
+  align-items: center;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: #0466c8;
+  background: #e3f1ff;
   font-family: var(--font-family-body);
-  font-size: 11px;
-  line-height: 1.25;
+  font-size: 10px;
+  line-height: 14px;
 }
 
 .articleTitle {
   display: block;
-  color: #0466c8;
+  margin-top: 14px;
+  color: #0059b3;
   font-family: var(--font-family-heading);
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -147,13 +157,20 @@
   text-underline-offset: 3px;
 }
 
-.authors,
-.doi {
-  margin: 6px 0 0;
+.authors {
+  margin: 10px 0 0;
   color: #4d4d4d;
   font-family: var(--font-family-body);
-  font-size: 11px;
-  line-height: 1.25;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.doi {
+  margin: 10px 0 0;
+  color: #4d4d4d;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .doi a {
@@ -162,33 +179,36 @@
   text-underline-offset: 2px;
 }
 
-.viewButton {
-  display: inline-flex;
-  min-width: 80px;
-  min-height: 34px;
-  flex: 0 0 auto;
+.articleFooter {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border-radius: 3px;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.articleFooter .doi {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.viewLink {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+  align-items: center;
+  gap: 4px;
   color: #0466c8;
-  background: #dbeafa;
   font-family: var(--font-family-body);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 16px;
   line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.viewButton:hover {
-  background: #cce5ff;
-}
-
-.arrowIcon {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
+.viewLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,13 +232,18 @@
     min-width: 96px;
   }
 
-  .articleRow {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
+  .articleTitle {
+    font-size: 22px;
   }
 
-  .viewButton {
-    min-width: 72px;
+  .articleFooter {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .authors,
+  .doi,
+  .viewLink {
+    font-size: 14px;
   }
 }
