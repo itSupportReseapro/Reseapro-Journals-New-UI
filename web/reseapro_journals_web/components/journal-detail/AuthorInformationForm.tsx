@@ -6,11 +6,14 @@ import { Form } from "@/assets/forms";
 import PrimaryButton from "@/assets/buttons/primary-button";
 import Card from "@/assets/cards/Card";
 import InputField from "@/assets/textbox/InputField";
+import PhoneInput, { type Country } from "@/components/auth/PhoneInput";
 import ArrowIcon from "@/assets/icons/button-icon/arrow-up-right-white.svg";
 import styles from "./journal-detail.module.css";
 
 export default function AuthorInformationForm() {
   const [message, setMessage] = useState("");
+  const [phone, setPhone] = useState("");
+  const [phoneCountry, setPhoneCountry] = useState<Country | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,14 +54,16 @@ export default function AuthorInformationForm() {
             required
             type="email"
           />
-          <InputField
-            autoComplete="tel"
-            inputSize="md"
+          <PhoneInput
+            country={phoneCountry}
+            id="journal-phone"
             label="Phone Number"
-            name="phone"
-            placeholder="Enter your phone number"
-            required
-            type="tel"
+            onChange={(value, country) => {
+              setPhone(value);
+              setPhoneCountry(country);
+            }}
+            showRequiredIndicator={false}
+            value={phone}
           />
           <InputField
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"

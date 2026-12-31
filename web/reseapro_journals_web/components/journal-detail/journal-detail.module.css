@@ -1,6 +1,6 @@
 .page {
   flex: 1 0 auto;
-  padding: 8px var(--spacing-24) var(--spacing-60);
+  padding: 20px var(--spacing-24) var(--spacing-60);
   background: var(--page-background);
   color: var(--4d4d4d);
   font-family: var(--font-family-body);
@@ -29,17 +29,16 @@
 }
 
 .archivePage .aboutSection .sectionTitle {
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-16);
   padding-bottom: 8px;
-  font-size: 20px;
-  line-height: 1.2;
+  font: 700 20px/24px var(--font-family-heading);
 }
 
 .journalContentLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 295px;
+  grid-template-columns: minmax(0, 1fr) 332px;
   align-items: start;
-  gap: 36px;
+  gap: 40px;
   margin-top: 0;
 }
 
@@ -536,22 +535,16 @@
 }
 
 .aboutSection .sectionTitle.worldBankTitle {
-  margin: 0;
-  padding: 0;
-  border: 0;
+  margin: 0 0 var(--spacing-16);
+  padding-bottom: 8px;
+  border-bottom: 1px solid #b8b8b8;
   color: var(--heading-color);
   font: 700 20px/120% var(--font-family-heading);
   letter-spacing: 0%;
 }
 
 .aboutSection .sectionTitle.worldBankTitle::after {
-  bottom: -5px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  border-radius: 0;
-  background: var(--b8b8b8);
-  content: "";
+  display: none;
 }
 
 .sectionFormGrid > .authorCard {
@@ -724,11 +717,11 @@
 
 .sectionTitle {
   position: relative;
-  margin-bottom: var(--spacing-16);
-  padding-bottom: var(--spacing-16);
-  border-bottom: 1px solid var(--color-ddd);
-  color: var(--color-0669ca);
-  font: var(--font-weight-medium) 20px/var(--line-height-1-2) var(--font-family-heading);
+  margin: 0 0 var(--spacing-16);
+  padding-bottom: 8px;
+  border-bottom: 1px solid #b8b8b8;
+  color: #0466c8;
+  font: 700 20px/24px var(--font-family-heading);
 }
 
 .aboutSection .sectionTitle {
@@ -1020,12 +1013,12 @@
 
 .authorCard.authorCard {
   display: flex;
-  width: 295px;
+  width: 332px;
   max-width: 100%;
-  min-height: 430px;
+  min-height: 484px;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
+  gap: 20px;
+  padding: 20px;
   border: 1.5px solid #e1e1e1;
   border-radius: 8px;
   background: #ffffff;
@@ -1074,7 +1067,7 @@
   max-width: 100%;
   height: auto;
   flex-direction: column;
-  gap: 8px;
+  gap: 20px;
   margin-top: 0;
   opacity: 1;
 }
@@ -1084,11 +1077,11 @@
   width: 100%;
   max-width: 100%;
   flex-direction: column;
-  gap: 0;
+  gap: 12px;
 }
 
 .authorFields > div + div {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .authorFields > div > label {
@@ -1100,12 +1093,12 @@
   font-size: 13px;
   font-style: normal;
   font-weight: 400;
-  line-height: 140%;
+  line-height: 24px;
   letter-spacing: 0;
   text-align: left;
 }
 
-.authorFields > div > div {
+.authorFields > div > div:not([class*="phoneField"]):not([class*="countryDropdown"]) {
   width: 100%;
   max-width: 100%;
   height: 36px;
@@ -1658,7 +1651,7 @@
 }
 
 .editorialTitle {
-  margin-top: var(--journal-section-title-margin-top);
+  margin: 0 0 var(--spacing-16);
 }
 
 .editorialSectionHeader {
@@ -1722,24 +1715,6 @@
   width: 12px;
   height: 12px;
   pointer-events: none;
-}
-
-@media (min-width: 1024px) {
-  .aboutSection .editorialTitle {
-    display: flex;
-    flex: 1 1 auto;
-    width: auto;
-    height: auto;
-    min-height: 36px;
-    padding-bottom: 0;
-    color: #0466c8;
-    font-family: var(--font-family-heading);
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 120%;
-    letter-spacing: 0;
-    opacity: 1;
-  }
 }
 
 .editorProfileContent {
@@ -2129,7 +2104,7 @@
 }
 
 @media (max-width: 479px) {
-  .page { padding: 8px var(--spacing-16) 44px; }
+  .page { padding: 20px var(--spacing-16) 44px; }
 
   .heroBand {
     margin-inline: -16px;
@@ -2254,7 +2229,7 @@
 }
 
 @media (max-width: 479px) {
-  .page { padding-top: 8px; padding-bottom: 36px; }
+  .page { padding-top: 20px; padding-bottom: 36px; }
 
   .journalNavTopBar {
     margin-top: 0;

@@ -9,6 +9,14 @@ import styles from "./auth.module.css";
 export type Country = { iso2: string; name: string; dialCode: string; flag?: string };
 
 const FALLBACK_COUNTRY: Country = { iso2: "in", name: "India", dialCode: "+91" };
+const FALLBACK_COUNTRIES: Country[] = [
+  FALLBACK_COUNTRY,
+  { iso2: "us", name: "United States", dialCode: "+1" },
+  { iso2: "gb", name: "United Kingdom", dialCode: "+44" },
+  { iso2: "ae", name: "United Arab Emirates", dialCode: "+971" },
+  { iso2: "ca", name: "Canada", dialCode: "+1" },
+  { iso2: "au", name: "Australia", dialCode: "+61" },
+];
 
 type PhoneInputProps = {
   id?: string;
@@ -21,9 +29,10 @@ type PhoneInputProps = {
   previewState?: "hover" | "focused";
   status?: "default" | "error" | "success" | "loading";
   statusMessage?: string;
+  showRequiredIndicator?: boolean;
 };
 
-export default function PhoneInput({ id = "phone", label = "Phone Number", value, country, onChange, error, countries: countryOptions, previewState, status = error ? "error" : "default", statusMessage }: PhoneInputProps) {
+export default function PhoneInput({ id = "phone", label = "Phone Number", value, country, onChange, error, countries: countryOptions, previewState, status = error ? "error" : "default", statusMessage, showRequiredIndicator = true }: PhoneInputProps) {
   const [countries, setCountries] = useState<Country[]>(countryOptions ?? []);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -39,14 +48,15 @@ export default function PhoneInput({ id = "phone", label = "Phone Number", value
       .then((response) => response.json())
       .then((payload) => {
         const list = Array.isArray(payload?.data) ? payload.data : [];
-        setCountries(list.map((item: { code?: string; name?: string; phone_code?: string; flag_url?: string }) => ({
+        const mappedCountries = list.map((item: { code?: string; name?: string; phone_code?: string; flag_url?: string }) => ({
           iso2: item.code?.toLowerCase() ?? "",
           name: item.name ?? "",
           dialCode: item.phone_code ?? "",
           flag: item.flag_url,
-        })).filter((item: Country) => item.iso2 && item.dialCode));
+        })).filter((item: Country) => item.iso2 && item.dialCode);
+        setCountries(mappedCountries.length ? mappedCountries : FALLBACK_COUNTRIES);
       })
-      .catch(() => undefined);
+      .catch(() => setCountries(FALLBACK_COUNTRIES));
     return () => controller.abort();
   }, [countryOptions]);
 
@@ -70,9 +80,15 @@ export default function PhoneInput({ id = "phone", label = "Phone Number", value
 
   return (
     <div className={styles.field} ref={wrapperRef}>
-      <label htmlFor={id}>{label} <span>*</span></label>
+      <label htmlFor={id}>{label}{showRequiredIndicator ? <span> *</span> : null}</label>
       <div className={`${styles.phoneField} ${open ? styles.fieldFocused : ""} ${statusClass} ${previewClass}`}>
-        <button className={styles.countryButton} type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open}>
+        <button
+          aria-expanded={open}
+          aria-label={`Select country, currently ${selected?.name ?? selected?.dialCode ?? "unknown country"}`}
+          className={styles.countryButton}
+          type="button"
+          onClick={() => setOpen((current) => !current)}
+        >
           {selected?.flag ? <img src={selected.flag} alt="" width="18" height="13" /> : <span className={styles.flagPlaceholder} />}
           <span>{selected?.dialCode ?? "+--"}</span>
           <Image className={styles.chevron} src={DropdownIcon} alt="" aria-hidden="true" width={18} height={18} />
