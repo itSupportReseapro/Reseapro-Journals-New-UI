@@ -21,6 +21,8 @@ type DesignSelectProps = {
   statusMessage?: string;
   disabled?: boolean;
   "aria-label"?: string;
+  triggerIcon?: ReactNode | ((value: string) => ReactNode);
+  iconOnly?: boolean;
   className?: string;
   controlClassName?: string;
   menuWidth?: "trigger" | "content";
@@ -40,7 +42,7 @@ const messageClasses = {
   disabled: "",
 } as const;
 
-export default function DesignSelect({ id, label, name, value, defaultValue = "", onChange, children, options: providedOptions, previewState, status = "default", statusMessage, disabled = false, "aria-label": ariaLabel, className = "", controlClassName = "", menuWidth = "trigger" }: DesignSelectProps) {
+export default function DesignSelect({ id, label, name, value, defaultValue = "", onChange, children, options: providedOptions, previewState, status = "default", statusMessage, disabled = false, "aria-label": ariaLabel, triggerIcon, iconOnly = false, className = "", controlClassName = "", menuWidth = "trigger" }: DesignSelectProps) {
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -55,6 +57,7 @@ export default function DesignSelect({ id, label, name, value, defaultValue = ""
   const options = providedOptions ?? childOptions;
   const selectedValue = value ?? internalValue;
   const selected = options.find((option) => option.value === selectedValue) ?? options[0];
+  const triggerIconContent = typeof triggerIcon === "function" ? triggerIcon(selectedValue) : triggerIcon;
 
   useEffect(() => {
     function close(event: MouseEvent) {
@@ -73,8 +76,9 @@ export default function DesignSelect({ id, label, name, value, defaultValue = ""
   return <div className={`${styles.field} ${previewState ? styles[previewState] : ""} ${className}`.trim()} ref={wrapperRef}>
     {label ? <label htmlFor={id}>{label}</label> : null}
     <div className={styles.wrapper}>
-      <button id={id} type="button" className={`${styles.trigger} ${statusClasses[status]} ${controlClassName}`.trim()} aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={open} aria-invalid={status === "error" || undefined} disabled={disabled} onClick={() => setOpen((current) => !current)}>
-        <span className={!selectedValue ? styles.placeholder : ""}>{selected?.label ?? "Select"}</span>
+      <button id={id} type="button" className={`${styles.trigger} ${statusClasses[status]} ${controlClassName}`.trim()} aria-label={ariaLabel ?? label} aria-haspopup="listbox" aria-expanded={open} aria-invalid={status === "error" || undefined} disabled={disabled} onClick={() => setOpen((current) => !current)}>
+        {triggerIconContent ? <span className={styles.triggerIcon}>{triggerIconContent}</span> : null}
+        <span className={`${!selectedValue ? styles.placeholder : ""} ${iconOnly ? styles.visuallyHidden : ""}`.trim()}>{selected?.label ?? "Select"}</span>
         <Image className={styles.arrow} src={DropdownIcon} alt="" aria-hidden="true" width={20} height={20} />
       </button>
       {name ? <input type="hidden" name={name} value={selectedValue} disabled={disabled} /> : null}

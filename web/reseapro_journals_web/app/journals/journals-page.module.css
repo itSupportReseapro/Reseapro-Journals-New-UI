@@ -12,75 +12,6 @@
   margin-inline: auto;
 }
 
-.alphabet {
-  display: grid;
-  grid-template-columns: repeat(27, 34px);
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 var(--spacing-20);
-}
-
-.alphabet .letterButton {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  min-height: 34px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  color: var(--letter-color);
-  background: var(--ffffff);
-  font-family: var(--letter-font-family);
-  font-size: var(--font-size-b3);
-  font-style: normal;
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-1);
-  text-align: center;
-  letter-spacing: var(--letter-spacing-none);
-  cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
-}
-
-.alphabet .letterButton:focus-visible {
-  outline: 2px solid var(--color-rgb-4-102-200-50);
-  outline-offset: 2px;
-}
-
-.alphabet .letterButton:not(:disabled):hover {
-  border-color: var(--dbdbdb);
-}
-
-.alphabet .letterButton:not(:disabled):hover:not(.activeLetter) {
-  border-color: var(--dbdbdb);
-  color: var(--letter-color);
-  background: var(--ffffff);
-}
-
-.alphabet .letterButton:not(:disabled):active {
-  border-color: var(--dbdbdb);
-}
-
-.alphabet .activeLetter {
-  border-color: transparent;
-  color: var(--0466c8);
-  background: var(--e1f0fe);
-  font-weight: var(--font-weight-medium);
-}
-
-.alphabet .activeLetter:not(:disabled):hover {
-  border-color: var(--dbdbdb);
-  color: var(--0466c8);
-  background: var(--e1f0fe);
-}
-
-.alphabet .letterButton:disabled {
-  border-color: transparent;
-  color: var(--neutral-200);
-  background: var(--ffffff);
-  cursor: not-allowed;
-  opacity: 1;
-}
-
 .journalGrid {
   display: grid;
   width: min(var(--layout-container-width), 100%);
@@ -104,12 +35,6 @@
   font-weight: var(--font-weight-semibold);
   line-height: 20px;
   border-bottom: 1px solid var(--color-0669ca);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .alphabet .letterButton {
-    transition: none;
-  }
 }
 
 .journalGroupCards {
@@ -167,33 +92,7 @@
   }
 }
 
-@media (min-width: 481px) and (max-width: 600px) {
-  .alphabet {
-    position: relative;
-    left: 50%;
-    width: calc(100vw - 40px);
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 1092px) {
-  .alphabet {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, 28px);
-    justify-content: space-between;
-    gap: var(--spacing-12);
-    margin: 0 0 var(--spacing-16);
-    padding: 0;
-    border: 0;
-  }
-
-  .alphabet .letterButton {
-    width: 28px;
-    min-width: 28px;
-    height: 28px;
-    min-height: 28px;
-  }
-
   .journalGrid {
     margin-top: var(--spacing-16);
   }
@@ -218,11 +117,6 @@
   .filterError {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .alphabet {
-    column-gap: 8px;
-    row-gap: 8px;
   }
 
   .journalGrid {

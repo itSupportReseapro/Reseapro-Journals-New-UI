@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo } from "react";
 import { JournalCard } from "@/assets/cards";
-import { IconButton } from "@/assets/buttons";
+import { useJournalAlphabetFilter } from "@/components/navbar/JournalAlphabetFilterContext";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import { useJournals } from "@/hooks/journals/useJournals";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import type { JournalPage, JournalSummary } from "@/lib/journals/types";
 import styles from "./journals-page.module.css";
-
-const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
 function getJournalLetter(title: string) {
   return title.trim().replace(/^journal\s+of\s+/i, "").charAt(0).toUpperCase();
@@ -27,7 +25,7 @@ export default function AllJournalsPage({
   initialRetryAfter?: string;
 }) {
   const query = initialQuery.q ?? "";
-  const [activeLetter, setActiveLetter] = useState("All");
+  const { activeLetter, setAvailableLetters } = useJournalAlphabetFilter();
   const filters = initialQuery;
   const journalQuery: JournalListQuery = {
     ...initialQuery,
@@ -40,11 +38,15 @@ export default function AllJournalsPage({
   };
   const page = useJournals(journalQuery, initialPage, initialError, initialRetryAfter);
 
-  const availableLetters = new Set(
+  const availableLetterKey = Array.from(new Set(
     page.data
       .map((journal) => getJournalLetter(journal.title))
       .filter((letter) => /^[A-Z]$/.test(letter)),
-  );
+  )).sort().join("");
+  const availableLetters = useMemo(() => new Set(availableLetterKey), [availableLetterKey]);
+  useEffect(() => {
+    setAvailableLetters(page.loading ? null : availableLetters);
+  }, [availableLetters, page.loading, setAvailableLetters]);
   const selectedLetter = activeLetter === "All" || availableLetters.has(activeLetter)
     ? activeLetter
     : "All";
@@ -65,24 +67,6 @@ export default function AllJournalsPage({
     <>
       <main className={styles.page}>
         <div className={styles.container}>
-          <nav className={styles.alphabet} aria-label="Filter journals by first letter">
-            {alphabet.map((letter) => (
-              <IconButton
-                aria-pressed={selectedLetter === letter}
-                className={`${styles.letterButton} ${selectedLetter === letter ? styles.activeLetter : ""}`}
-                disabled={letter !== "All" && !page.loading && !availableLetters.has(letter)}
-                key={letter}
-                label={letter === "All" ? "Show all journals" : `Filter journals starting with ${letter}`}
-                onClick={() => {
-                  setActiveLetter(letter);
-                }}
-                type="button"
-                icon={null}
-                text={letter}
-              />
-            ))}
-          </nav>
-
           {page.error ? (
             <p className={styles.emptyState} role="alert">We couldn&apos;t load the journal list. Please try again.</p>
           ) : null}

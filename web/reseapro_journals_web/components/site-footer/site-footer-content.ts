@@ -10,9 +10,9 @@ import type { SiteFooterContent } from "./types";
 
 export const defaultSiteFooterContent: SiteFooterContent = {
   brandDescription:
-    "Reseapro Journals supports global researchers by publishing peer-reviewed\nopen-access journals with rigorous and impartial peer-review research, DOI\nassignment, and wide research sharing across academic disciplines.",
+    "Reseapro Journals supports global researchers by publishing peer-reviewed open-\naccess journals with rigorous and impartial peer-review research, DOI assignment, and\nwide research sharing across academic disciplines.",
   newsletterTitle: "Get the latest information",
-  newsletterPlaceholder: "Enter your email",
+  newsletterPlaceholder: "Enter your email address",
   newsletterButtonLabel: "Subscribe Now",
   columns: [
     {
@@ -22,7 +22,7 @@ export const defaultSiteFooterContent: SiteFooterContent = {
           links: [
             { label: "Peer Review Policy" },
             { label: "Registration" },
-            { label: "Contact Reseapro Journal" },
+            { label: "Contact Reseapro Journals" },
           ],
         },
       ],
@@ -32,9 +32,9 @@ export const defaultSiteFooterContent: SiteFooterContent = {
         {
           title: "Roles and Responsibility",
           links: [
-            { label: "For Authors" },
-            { label: "For Reviewers" },
-            { label: "For Editors" },
+            { label: "For Author" },
+            { label: "For Reviewer" },
+            { label: "For Editor" },
           ],
         },
       ],
@@ -74,6 +74,6 @@ Bhubaneswar - 751024, Odisha, India`,
   copyright: "Copyright © 2026 - www.reseaprojournals.com. All rights reserved.",
   legalLinks: [
     { label: "Privacy Policy" },
-    { label: "Terms and Conditions" },
+    { label: "Terms & Conditions" },
   ],
 };

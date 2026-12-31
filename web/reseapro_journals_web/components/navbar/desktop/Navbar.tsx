@@ -303,8 +303,6 @@ export default function Navbar({
         <div className={styles.searchPanelInner}>
           <Suspense fallback={null}>
             <JournalSearchForm
-              advanceSearchLabel={advanceSearchLabel}
-              onClose={() => setSearchOpen(false)}
               onSearch={onSearch}
               searchPlaceholder={searchPlaceholder}
               supportsJournalFilters={supportsJournalFilters}
