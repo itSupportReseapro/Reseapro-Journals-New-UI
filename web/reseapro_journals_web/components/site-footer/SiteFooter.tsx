@@ -79,6 +79,8 @@ export default function SiteFooter({
           </div>
         </div>
 
+        <div aria-hidden="true" className={`${styles.divider} ${styles.dividerAfterTop}`} />
+
         <div className={styles.columns}>
           {content.columns.map((column, columnIndex) => (
             <div className={styles.column} key={`${columnIndex}-${column.sections[0]?.title ?? "footer-column"}`}>
@@ -121,6 +123,8 @@ export default function SiteFooter({
             </div>
           ))}
         </div>
+
+        <div aria-hidden="true" className={`${styles.divider} ${styles.dividerAfterColumns}`} />
 
         <div className={styles.bottom}>
           <span>{content.copyright}</span>

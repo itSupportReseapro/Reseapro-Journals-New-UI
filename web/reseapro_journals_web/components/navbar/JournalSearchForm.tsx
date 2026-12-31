@@ -1,17 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
-import { IconButton, SecondaryButton } from "@/assets/buttons";
+import { usePathname, useSearchParams } from "next/navigation";
+import { type FormEvent } from "react";
+import { IconButton } from "@/assets/buttons";
 import { Form } from "@/assets/forms";
 import { InputField } from "@/assets/textbox";
 import DesignSelect from "@/assets/inputs/select/DesignSelect";
-import AdvancedSearchIcon from "@/assets/icons/navbar-icon/advance-search.svg";
-import CloseIcon from "@/assets/icons/navbar-icon/cross-icon.svg";
+import FilterAccessIcon from "@/assets/icons/navbar-icon/filter-access.svg";
+import FilterOrderIcon from "@/assets/icons/navbar-icon/filter-order.svg";
+import FilterSortIcon from "@/assets/icons/navbar-icon/filter-sort.svg";
+import FilterSubmissionsIcon from "@/assets/icons/navbar-icon/filter-submissions.svg";
+import { useJournalAlphabetFilter } from "./JournalAlphabetFilterContext";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
 import styles from "./desktop/navbar.module.css";
 import type { NavbarProps } from "./desktop/types";
+
+const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
 type SearchFilters = {
   access_type: JournalListQuery["access_type"] | "";
@@ -26,26 +31,29 @@ function getOption<T extends string>(value: string | null, options: readonly T[]
 
 export default function JournalSearchForm({
   searchPlaceholder,
-  advanceSearchLabel,
   onSearch,
-  onClose,
   supportsJournalFilters,
-}: Pick<NavbarProps, "searchPlaceholder" | "advanceSearchLabel" | "onSearch"> & {
-  onClose: () => void;
+}: Pick<NavbarProps, "searchPlaceholder" | "onSearch"> & {
   supportsJournalFilters: boolean;
 }) {
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const filtersId = useId();
-  const [manualAdvancedOpen, setManualAdvancedOpen] = useState<boolean | null>(null);
+  const {
+    activeLetter,
+    availableLetters,
+    setActiveLetter,
+  } = useJournalAlphabetFilter();
   const filters: SearchFilters = {
     access_type: getOption(searchParams.get("access_type"), ["open_access", "closed_access", "hybrid"] as const),
     accepts_submissions: getOption(searchParams.get("accepts_submissions"), ["true", "false"] as const),
     sort: getOption(searchParams.get("sort"), ["name", "short_name", "journal_code", "established_year"] as const) || "name",
     order: getOption(searchParams.get("order"), ["asc", "desc"] as const) || "asc",
   };
-  const hasAdvancedFilters = ["access_type", "accepts_submissions", "sort", "order"]
-    .some((key) => searchParams.has(key));
-  const advancedOpen = manualAdvancedOpen ?? hasAdvancedFilters;
+  const selectedLetter = activeLetter === "All"
+    || availableLetters === null
+    || availableLetters.has(activeLetter)
+    ? activeLetter
+    : "All";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (!onSearch) return;
@@ -68,69 +76,86 @@ export default function JournalSearchForm({
         placeholder={searchPlaceholder ?? "Search by journal name, subject, or keyword..."}
       />
       <IconButton aria-label="Submit search" className={styles.searchSubmit} size="md" type="submit" />
-      <SecondaryButton
-        aria-controls={filtersId}
-        aria-expanded={advancedOpen}
-        className={styles.advanceButton}
-        leftIcon={<Image src={AdvancedSearchIcon} width={20} height={20} alt="" />}
-        onClick={() => setManualAdvancedOpen((open) => !(open ?? hasAdvancedFilters))}
-        rightIcon={null}
-        size="md"
-        type="button"
-      >
-        {advanceSearchLabel ?? "Advance Search"}
-      </SecondaryButton>
-      <button aria-label="Close search" className={styles.closeSearch} onClick={onClose} type="button">
-        <Image src={CloseIcon} width={13} height={13} alt="" aria-hidden="true" />
-      </button>
-      <div
-        aria-hidden={!advancedOpen}
-        className={`${styles.advancedFiltersPanel} ${advancedOpen ? styles.advancedFiltersPanelOpen : ""}`}
-        id={filtersId}
-        inert={!advancedOpen}
-      >
-        <div className={styles.advancedFilters}>
+      <div aria-label="Journal filters" className={styles.filterIcons} role="group">
+        <DesignSelect
+          aria-label="Access type"
+          className={styles.filterIconSelect}
+          controlClassName={styles.filterIconTrigger}
+          defaultValue={filters.access_type}
+          iconOnly
+          label="Access type"
+          menuWidth="content"
+          name="access_type"
+          options={[
+            { value: "", label: "Any access type" },
+            { value: "open_access", label: "Open Access" },
+            { value: "closed_access", label: "Closed Access" },
+            { value: "hybrid", label: "Hybrid" },
+          ]}
+          triggerIcon={<Image alt="" aria-hidden="true" height={36} src={FilterAccessIcon} width={36} />}
+        />
+        {supportsJournalFilters ? (
           <DesignSelect
-            defaultValue={filters.access_type}
-            disabled={!advancedOpen}
-            label="Access type"
-            name="access_type"
-            options={[
-              { value: "", label: "Any access type" },
-              { value: "open_access", label: "Open Access" },
-              { value: "closed_access", label: "Closed Access" },
-              { value: "hybrid", label: "Hybrid" },
-            ]}
+            aria-label="Accepts submissions"
+            className={styles.filterIconSelect}
+            controlClassName={styles.filterIconTrigger}
+            defaultValue={filters.accepts_submissions}
+            iconOnly
+            label="Accepts submissions"
+            menuWidth="content"
+            name="accepts_submissions"
+            options={[{ value: "", label: "Any" }, { value: "true", label: "Yes" }, { value: "false", label: "No" }]}
+            triggerIcon={<Image alt="" aria-hidden="true" height={36} src={FilterSubmissionsIcon} width={36} />}
           />
-          {supportsJournalFilters ? (
-            <>
-              <DesignSelect
-                defaultValue={filters.accepts_submissions}
-                disabled={!advancedOpen}
-                label="Accepts submissions"
-                name="accepts_submissions"
-                options={[{ value: "", label: "Any" }, { value: "true", label: "Yes" }, { value: "false", label: "No" }]}
-              />
-              <DesignSelect
-                defaultValue={filters.sort}
-                disabled={!advancedOpen}
-                label="Sort by"
-                name="sort"
-                options={[
-                  { value: "name", label: "Journal name" },
-                  { value: "short_name", label: "Short name" },
-                  { value: "journal_code", label: "Journal code" },
-                  { value: "established_year", label: "Established year" },
-                ]}
-              />
-              <DesignSelect
-                defaultValue={filters.order}
-                disabled={!advancedOpen}
-                label="Order"
-                name="order"
-                options={[{ value: "asc", label: "Ascending" }, { value: "desc", label: "Descending" }]}
-              />
-            </>
+        ) : null}
+        <DesignSelect
+          aria-label="Sort by"
+          className={styles.filterIconSelect}
+          controlClassName={styles.filterIconTrigger}
+          defaultValue={filters.sort}
+          iconOnly
+          label="Sort by"
+          menuWidth="content"
+          name="sort"
+          options={[
+            { value: "name", label: "Journal name" },
+            { value: "short_name", label: "Short name" },
+            { value: "journal_code", label: "Journal code" },
+            { value: "established_year", label: "Established year" },
+          ]}
+          triggerIcon={<Image alt="" aria-hidden="true" height={36} src={FilterSortIcon} width={36} />}
+        />
+        <DesignSelect
+          aria-label="Order"
+          className={styles.filterIconSelect}
+          controlClassName={styles.filterIconTrigger}
+          defaultValue={filters.order}
+          iconOnly
+          label="Order"
+          menuWidth="content"
+          name="order"
+          options={[{ value: "asc", label: "Ascending" }, { value: "desc", label: "Descending" }]}
+          triggerIcon={<Image alt="" aria-hidden="true" height={36} src={FilterOrderIcon} width={36} />}
+        />
+      </div>
+      <div className={`${styles.advancedFiltersPanel} ${styles.advancedFiltersPanelOpen}`}>
+        <div className={styles.advancedFilters}>
+          {pathname === "/journals" ? (
+            <nav aria-label="Filter journals by first letter" className={styles.journalAlphabet}>
+              {alphabet.map((letter) => (
+                <IconButton
+                  aria-pressed={selectedLetter === letter}
+                  className={`${styles.journalLetter} ${selectedLetter === letter ? styles.journalLetterActive : ""}`}
+                  disabled={letter !== "All" && availableLetters !== null && !availableLetters.has(letter)}
+                  key={letter}
+                  label={letter === "All" ? "Show all journals" : `Filter journals starting with ${letter}`}
+                  onClick={() => setActiveLetter(letter)}
+                  type="button"
+                  icon={null}
+                  text={letter}
+                />
+              ))}
+            </nav>
           ) : null}
         </div>
       </div>
