@@ -14,6 +14,7 @@ import InactiveSearchIcon from "@/assets/icons/navbar-icon/search.svg";
 import ActiveSearchIcon from "@/assets/icons/navbar-icon/search-active.svg";
 import SideMenuIcon from "@/assets/icons/navbar-icon/sidemenu.svg";
 import ReseaproLogo from "@/assets/branding/navbar/RJ-LOGO.svg";
+import ReseaproLogoMark from "@/assets/branding/navbar/logo-mark.svg";
 import { useJournalNavigation } from "../JournalNavigationContext";
 import { buildJournalNavigationItems } from "../journal-navigation-config";
 import JournalSearchForm from "../JournalSearchForm";
@@ -73,9 +74,12 @@ export default function Navbar({
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [navbarHidden, setNavbarHidden] = useState(false);
+  const [failedJournalLogoSource, setFailedJournalLogoSource] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<{ pathname: string | null; id: string | null }>({ pathname: null, id: null });
   const openDropdownId = openDropdown.pathname === pathname ? openDropdown.id : null;
   const lastScrollYRef = useRef(0);
+  const journalLogoSource = activeJournalNavigation?.logoImage;
+  const journalLogoFailed = Boolean(journalLogoSource && failedJournalLogoSource === journalLogoSource);
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent | TouchEvent) {
@@ -147,16 +151,19 @@ export default function Navbar({
           <div className={`${styles.brandAndNav} ${isJournalDetailRoute ? styles.journalDetailBrandAndNav : ""}`}>
             {isJournalDetailRoute ? (
               <Link className={styles.journalLogoLink} href={journalHomeHref} aria-label="Journal home">
-                {activeJournalNavigation?.logoImage ? (
+                {journalLogoSource && !journalLogoFailed ? (
                   <Image
                     className={styles.journalLogoImage}
-                    src={activeJournalNavigation.logoImage}
+                    src={journalLogoSource}
                     width={36}
                     height={36}
                     alt=""
+                    onError={() => setFailedJournalLogoSource(journalLogoSource)}
                   />
                 ) : (
-                  <span className={styles.journalLogoFallback} aria-hidden="true" />
+                  <span className={styles.journalLogoFallback} aria-hidden="true">
+                    <Image src={ReseaproLogoMark} width={18} height={26} alt="" />
+                  </span>
                 )}
               </Link>
             ) : null}

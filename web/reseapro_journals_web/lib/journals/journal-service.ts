@@ -246,7 +246,48 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     return sampleJournals.find((journal) => journal.id === slug) ?? null;
   }
 
-  const response = await fetchPublicJournal(slug);
+  let response: PublicJournalDetailResponse;
+  try {
+    response = await fetchPublicJournal(slug);
+  } catch (error) {
+    // The listing endpoint is healthy even while the detail endpoint is returning
+    // empty 5xx responses. Keep the route usable with the verified public fields
+    // instead of turning a service outage into a misleading 404 page.
+    if (!(error instanceof JournalApiError) || error.status < 500) throw error;
+
+    const listing = await fetchPublicJournals({ slug, limit: 1, offset: 0 });
+    const record = listing.data[0];
+    if (!record) throw error;
+
+    const summary = toSummary(record);
+    return {
+      id: summary.id,
+      title: summary.title,
+      publicationFrequency: record.publication_frequency ?? undefined,
+      coverTheme: summary.coverTheme,
+      coverImage: summary.coverImage,
+      logoImage: summary.logoImage,
+      subject: summary.subject ?? "",
+      access: summary.access,
+      volume: "",
+      issue: "",
+      keywords: [],
+      issn: record.issn
+        ? [record.issn.print ? `Print: ${record.issn.print}` : undefined, record.issn.online ? `Online: ${record.issn.online}` : undefined]
+          .filter((value): value is string => Boolean(value))
+          .join(" / ") || undefined
+        : undefined,
+      navigation: [{ id: "journal-home", label: "Journal Home", href: "#journal-top" }],
+      metrics: [
+        getMetric("publication-frequency", "Publication Frequency", record.publication_frequency, "calendar"),
+        getMetric("subject", "Subject", summary.subject, "subject"),
+        getMetric("language", "Language Code", record.language_code, "language"),
+        getMetric("established-year", "Established", record.established_year, "publication"),
+      ].filter((metric): metric is JournalMetric => Boolean(metric)),
+      status: record.status,
+      latestArticles: undefined,
+    };
+  }
   const detail = response.data;
   let publicationTimeline: NonNullable<Journal["publicationTimeline"]> = [];
   try {

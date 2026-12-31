@@ -52,7 +52,15 @@
 }
 
 .journalLogoFallback {
+  display: grid;
   background: var(--ffffff);
+  place-items: center;
+}
+
+.journalLogoFallback img {
+  width: 18px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .brandAndNav {
