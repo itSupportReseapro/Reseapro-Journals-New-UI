@@ -728,6 +728,16 @@
   font: 700 20px/24px var(--font-family-heading);
 }
 
+.aboutSection > .sectionTitle {
+  margin-bottom: 0;
+}
+
+.aboutSection > .aboutCopy,
+.aboutSection > .richHtml,
+.aboutSection > .policyHtml {
+  margin-top: var(--spacing-8);
+}
+
 .timelineSection {
   margin-top: var(--spacing-48);
 }
@@ -904,16 +914,33 @@
   border-bottom: 0;
 }
 
-/* Keep journal-authored HTML readable and prevent inherited editor alignment
-   from stretching word spacing across the full page width. */
+/* Keep journal-authored HTML readable while allowing prose to be justified. */
+.aboutCopy {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .aboutCopy :global(*) {
   max-width: 100%;
-  text-align: left;
   overflow-wrap: anywhere;
 }
 
 .aboutCopy :global(p) {
   margin: 0 0 var(--spacing-8);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.aboutCopy :global(h1),
+.aboutCopy :global(h2),
+.aboutCopy :global(h3),
+.aboutCopy :global(h4),
+.aboutCopy :global(h5),
+.aboutCopy :global(h6),
+.aboutCopy :global(ul),
+.aboutCopy :global(ol),
+.aboutCopy :global(table) {
+  text-align: left;
 }
 
 .aboutJournalCopy {
@@ -1540,7 +1567,8 @@
 
 .policySection p {
   margin-top: var(--spacing-4);
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
   white-space: normal;
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -1557,14 +1585,14 @@
   min-width: 0;
   max-width: 100%;
   margin-top: var(--spacing-4);
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
   overflow-wrap: anywhere;
 }
 
 /* Apply Aim & Scope's wrapping behavior to journal-authored policy HTML. */
 .policyHtml :global(*) {
   max-width: 100%;
-  text-align: left;
   overflow-wrap: anywhere;
 }
 
@@ -1577,6 +1605,18 @@
   line-height: var(--journal-paragraph-line-height);
   text-align: justify;
   text-justify: inter-word;
+}
+
+.policyHtml :global(h1),
+.policyHtml :global(h2),
+.policyHtml :global(h3),
+.policyHtml :global(h4),
+.policyHtml :global(h5),
+.policyHtml :global(h6),
+.policyHtml :global(ul),
+.policyHtml :global(ol),
+.policyHtml :global(table) {
+  text-align: left;
 }
 
 .policyHtml :global(h1),
