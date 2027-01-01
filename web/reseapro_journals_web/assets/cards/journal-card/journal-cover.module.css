@@ -23,6 +23,12 @@
   object-fit: contain;
 }
 
+.rail {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-xs);
+}
+
 .coverImage {
   z-index: 0;
   object-fit: cover;

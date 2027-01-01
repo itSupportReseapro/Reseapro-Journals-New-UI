@@ -13,7 +13,7 @@
   height: auto;
 }
 
-.title {
+.state .title {
   /* margin: var(--spacing-20) 0 0; */
   color: var(--color-0669ca);
   font-family: var(--font-family-heading);
@@ -22,13 +22,14 @@
   line-height: 1.2;
 }
 
-.description {
+.state .description {
   width: min(360px, 100%);
   margin: var(--spacing-8) 0 0;
   color: var(--color-5c6672);
   font-family: var(--font-family-body);
   font-size: var(--font-size-b2);
   line-height: var(--line-height-1-5);
+  text-align: center;
 }
 
 .button {
@@ -46,7 +47,7 @@
     padding-inline: var(--spacing-16);
   }
 
-  .title {
+  .state .title {
     font-size: 25px;
   }
 }

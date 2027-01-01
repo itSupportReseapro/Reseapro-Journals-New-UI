@@ -6,5 +6,5 @@ export type {
   CardRadius,
   CardVariant,
 } from "./types";
-export { JournalCard, JournalCover } from "./journal-card";
-export type { JournalCardProps, JournalCoverProps, JournalCoverTheme } from "./journal-card";
+export { JournalCard, JournalCover, JournalIdentityCard } from "./journal-card";
+export type { JournalCardProps, JournalCoverProps, JournalIdentityCardProps, JournalCoverTheme } from "./journal-card";

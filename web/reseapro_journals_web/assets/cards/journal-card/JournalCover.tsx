@@ -1,56 +1,37 @@
 "use client";
 
-import { useEffect } from "react";
 import styles from "./journal-cover.module.css";
 
 export type JournalCoverProps = {
   title: string;
   coverImage?: string;
-  variant?: "card" | "hero";
+  fallbackImage?: string;
+  className?: string;
+  variant?: "card" | "hero" | "rail";
 };
 
 export default function JournalCover({
   title,
   coverImage,
+  fallbackImage,
+  className = "",
   variant = "card",
 }: JournalCoverProps) {
-  useEffect(() => {
-    console.log("[JournalCover] Image source", {
-      title,
-      variant,
-      coverImage,
-      missingImage: !coverImage,
-    });
-  }, [title, variant, coverImage]);
-
+  const imageSource = coverImage || fallbackImage;
   return (
     <div
-          aria-hidden={!coverImage}
-          aria-label={coverImage ? `${title} journal logo` : undefined}
-      className={`${styles.cover} ${styles[variant]}`}
+      className={`${styles.cover} ${styles[variant]} ${className}`.trim()}
     >
-      {coverImage && (
+      {imageSource && (
         <img
-          alt={`${title} journal logo`}
+          alt={`${title} cover`}
           className={styles.coverImage}
           sizes={variant === "hero" ? "80px" : "239px"}
-          src={coverImage}
-          onLoad={(event) => {
-            const image = event.currentTarget;
-            console.log("[JournalCover] Image loaded", {
-              title,
-              src: image.currentSrc || image.src,
-              width: image.naturalWidth,
-              height: image.naturalHeight,
-            });
-          }}
+          src={imageSource}
           onError={(event) => {
-            const image = event.currentTarget;
-            console.log("[JournalCover] Image failed to load", {
-              title,
-              coverImage,
-              src: image.currentSrc || image.src,
-            });
+            if (fallbackImage && event.currentTarget.src !== new URL(fallbackImage, window.location.href).href) {
+              event.currentTarget.src = fallbackImage;
+            }
           }}
         />
       )}

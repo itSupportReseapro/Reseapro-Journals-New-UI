@@ -812,6 +812,15 @@
   color: var(--color-555);
   font-size: var(--font-size-b1);
   line-height: var(--line-height-1-7);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.aboutCopy :global(p) {
+  width: 100%;
+  max-width: 100%;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Backend journal content may include tables pasted in the rich text editor. */

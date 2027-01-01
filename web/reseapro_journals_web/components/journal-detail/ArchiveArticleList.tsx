@@ -77,6 +77,7 @@ export default function ArchiveArticleList({ articles, journalId, pagination }: 
   if (!articles.length) {
     return (
       <EmptyState
+        className={styles.emptyArchiveState}
         title="No archived articles yet."
         description="This journal hasn’t published any archived articles yet. Explore all journals to discover more research."
         href={`/journals/${encodeURIComponent(journalId)}`}

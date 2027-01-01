@@ -11,6 +11,7 @@ import styles from "./journal-detail.module.css";
 export default function JournalContentPage({
   journal,
   title,
+  showTitle = true,
   activeId,
   content = "",
   sections,
@@ -26,6 +27,7 @@ export default function JournalContentPage({
 }: {
   journal: Journal;
   title: string;
+  showTitle?: boolean;
   activeId: string;
   content?: string;
   sections?: Array<{ title: string; content: string; items?: string[]; normalTitle?: boolean; isHtml?: boolean }>;
@@ -45,7 +47,7 @@ export default function JournalContentPage({
     <>
       <JournalPageLayout journal={journal} section={title} sidebar={hideForm ? null : undefined} variant={variant}>
         <section className={`${styles.aboutSection} ${titleVariant === "worldBank" ? styles.worldBankSection : ""}`} id={activeId}>
-          <h1 className={`${styles.sectionTitle} ${styles.editorialTitle} ${titleVariant === "worldBank" ? styles.worldBankTitle : ""}`}>{title}</h1>
+          {showTitle ? <h1 className={`${styles.sectionTitle} ${styles.editorialTitle} ${titleVariant === "worldBank" ? styles.worldBankTitle : ""}`}>{title}</h1> : null}
           {underTitleText ? underTitleHref
             ? <Link className={styles.formattingGuidelinesText} href={underTitleHref}>{underTitleText}</Link>
             : <p className={styles.formattingGuidelinesText}>{underTitleText}</p>

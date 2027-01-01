@@ -3,6 +3,7 @@
   gap: var(--spacing-24);
 }
 
+
 .issueGroup {
   display: grid;
   gap: var(--spacing-12);
@@ -127,6 +128,10 @@
   color: var(--color-777);
   font-size: var(--font-size-b1);
   line-height: var(--line-height-1-7);
+}
+
+.emptyArchiveState {
+  margin-top: -16px;
 }
 
 .pagination {

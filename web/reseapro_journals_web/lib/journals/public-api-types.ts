@@ -143,6 +143,7 @@ export type PublicArchivedArticle = {
 export type PublicArticle = PublicArchivedArticle & {
   content_html: string;
   stage?: "archive" | "articles-in-press" | string | null;
+  download_url?: string | null;
 };
 
 export type PublicArticleResponse = PublicApiSuccess<PublicArticle>;

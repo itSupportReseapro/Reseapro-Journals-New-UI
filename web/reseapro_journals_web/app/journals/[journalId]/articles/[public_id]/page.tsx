@@ -47,8 +47,9 @@ export default async function ArticlePage({ params }: ArticleProps) {
     <JournalContentPage
       journal={journal}
       title={article.title}
+      showTitle={false}
       activeId="archive"
-      contentNode={<ArticleDetail article={article} />}
+      contentNode={<ArticleDetail article={article} journal={journal} />}
     />
   );
 }
