@@ -883,6 +883,48 @@
   }
 }
 
+.journal-hero .journal-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+}
+
+.journal-hero .journal-hero-formCard.ui-card-formCard {
+  width: 100%;
+  max-width: 35rem;
+}
+
+.journal-hero .input-field {
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+.journal-hero .journal-hero-fieldRow {
+  grid-template-columns: repeat(2, minmax(0, 298px));
+}
+
+@media (max-width: 63.999rem) {
+  .journal-hero .journal-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal-hero .journal-hero-fieldRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .journal-hero .journal-hero-fieldRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.journal-hero .journal-hero-submit.button:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--primary-500);
+}
+
 .open-knowledge-section {
   padding-inline: var(--spacing-24);
   background: var(--neutral-50);
