@@ -2,6 +2,7 @@ import type {
   JournalListQuery,
   PublicApiErrorEnvelope,
   PublicArticleResponse,
+  PublicArticlesInPressResponse,
   PublicArchiveResponse,
   PublicJournalDetailResponse,
   PublicJournalListingResponse,
@@ -164,6 +165,19 @@ export async function fetchPublicArchive(
   const queryString = params.size ? `?${params.toString()}` : "";
   return requestPublicJson<PublicArchiveResponse>(
     `/journals/${encodeURIComponent(slug)}/archive${queryString}`,
+  );
+}
+
+export async function fetchPublicArticlesInPress(
+  slug: string,
+  query: { limit?: number; offset?: number } = {},
+) {
+  const params = new URLSearchParams();
+  if (query.limit !== undefined) params.set("limit", String(query.limit));
+  if (query.offset !== undefined) params.set("offset", String(query.offset));
+  const queryString = params.size ? `?${params.toString()}` : "";
+  return requestPublicJson<PublicArticlesInPressResponse>(
+    `/journals/${encodeURIComponent(slug)}/articles-in-press${queryString}`,
   );
 }
 

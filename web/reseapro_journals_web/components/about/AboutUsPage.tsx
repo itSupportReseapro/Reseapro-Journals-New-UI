@@ -85,7 +85,7 @@ function AboutActions() {
   return (
     <div className="about-page-actions">
       <LinkButton
-        arrowAnimation="right"
+        arrowAnimation
         endIcon={<Image src={ArrowUpRightWhite} width={20} height={20} alt="" />}
         href="/journals"
         size="md"
@@ -94,7 +94,7 @@ function AboutActions() {
         Find a Journal
       </LinkButton>
       <LinkButton
-        arrowAnimation="right"
+        arrowAnimation
         endIcon={<Image src={ArrowUpRightIcon} width={20} height={20} alt="" />}
         href="/#manuscript-submission"
         size="md"

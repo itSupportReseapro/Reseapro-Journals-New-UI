@@ -49,8 +49,8 @@ export type PublicJournalContent = {
 
 export type PublicJournalDetailResponse = PublicApiSuccess<{
   journal: PublicJournalListRecord;
-  subjects: Array<{ id: number; code: string; name: string; is_primary: boolean }>;
-  highlights: Array<{
+  subjects?: Array<{ id: number; code: string; name: string; is_primary: boolean }>;
+  highlights?: Array<{
     highlight_type?: string | null;
     title: string;
     highlight_value?: string | null;
@@ -69,14 +69,14 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
     indexing_url: string | null;
     indexed_at: string | null;
   }>;
-  author_instructions: Array<{
+  author_instructions?: Array<{
     instruction_key: string;
     section_title: string;
     content_html: string;
     effective_from: string | null;
     sort_order: number;
   }>;
-  policies: Array<{
+  policies?: Array<{
     title: string;
     content_html: string;
     requires_acknowledgment: boolean;
@@ -107,7 +107,7 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
     sort_order: number;
   }>;
   apc: Array<{ amount: number | string; currency: string }>;
-  publication_timeline: PublicPublicationTimelineRecord[];
+  publication_timeline?: PublicPublicationTimelineRecord[];
   history: Array<{
     event_type: string;
     title: string;
@@ -115,8 +115,8 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
     event_date: string;
     sort_order: number;
   }>;
-  about: PublicJournalContent[] | null;
-  aim_and_scope: PublicJournalContent[] | null;
+  about?: PublicJournalContent[] | null;
+  aim_and_scope?: PublicJournalContent[] | null;
 }>;
 
 export type PublicPublicationTimelineRecord = {
@@ -146,6 +146,21 @@ export type PublicArticle = PublicArchivedArticle & {
 };
 
 export type PublicArticleResponse = PublicApiSuccess<PublicArticle>;
+
+export type PublicArticleInPress = {
+  public_id: string;
+  title: string;
+  authors?: string[] | null;
+  article_type?: string | null;
+  abstract?: string | null;
+  doi?: string | null;
+  accepted_date?: string | null;
+  online_date?: string | null;
+};
+
+export type PublicArticlesInPressResponse = PublicApiSuccess<PublicArticleInPress[]> & {
+  pagination: { total: number; limit: number; offset: number };
+};
 
 export type PublicArchiveResponse = PublicApiSuccess<PublicArchivedArticle[]> & {
   pagination: { total: number; limit: number; offset: number };
