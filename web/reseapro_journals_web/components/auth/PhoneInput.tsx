@@ -18,6 +18,35 @@ const FALLBACK_COUNTRIES: Country[] = [
   { iso2: "au", name: "Australia", dialCode: "+61" },
 ];
 
+let countriesRequest: Promise<Country[]> | null = null;
+
+function loadCountries() {
+  if (!LOCATION_BASE) return Promise.resolve(FALLBACK_COUNTRIES);
+  if (countriesRequest) return countriesRequest;
+
+  countriesRequest = fetch(`${LOCATION_BASE}/api/location/countries`, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Country service returned HTTP ${response.status}.`);
+      return response.json();
+    })
+    .then((payload) => {
+      const list = Array.isArray(payload?.data) ? payload.data : [];
+      const mappedCountries = list.map((item: { code?: string; name?: string; phone_code?: string; flag_url?: string }) => ({
+        iso2: item.code?.toLowerCase() ?? "",
+        name: item.name ?? "",
+        dialCode: item.phone_code ?? "",
+        flag: item.flag_url,
+      })).filter((item: Country) => item.iso2 && item.dialCode);
+      return mappedCountries.length ? mappedCountries : FALLBACK_COUNTRIES;
+    })
+    .catch(() => {
+      countriesRequest = null;
+      return FALLBACK_COUNTRIES;
+    });
+
+  return countriesRequest;
+}
+
 type PhoneInputProps = {
   id?: string;
   label?: string;
@@ -34,30 +63,20 @@ type PhoneInputProps = {
 
 export default function PhoneInput({ id = "phone", label = "Phone Number", value, country, onChange, error, countries: countryOptions, previewState, status = error ? "error" : "default", statusMessage, showRequiredIndicator = true }: PhoneInputProps) {
   const [countries, setCountries] = useState<Country[]>(countryOptions ?? []);
+  const availableCountries = countryOptions ?? countries;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (countryOptions) {
-      setCountries(countryOptions);
-      return;
-    }
-    const controller = new AbortController();
-    fetch(`${LOCATION_BASE}/api/location/countries`, { signal: controller.signal, cache: "no-store" })
-      .then((response) => response.json())
-      .then((payload) => {
-        const list = Array.isArray(payload?.data) ? payload.data : [];
-        const mappedCountries = list.map((item: { code?: string; name?: string; phone_code?: string; flag_url?: string }) => ({
-          iso2: item.code?.toLowerCase() ?? "",
-          name: item.name ?? "",
-          dialCode: item.phone_code ?? "",
-          flag: item.flag_url,
-        })).filter((item: Country) => item.iso2 && item.dialCode);
-        setCountries(mappedCountries.length ? mappedCountries : FALLBACK_COUNTRIES);
-      })
-      .catch(() => setCountries(FALLBACK_COUNTRIES));
-    return () => controller.abort();
+    if (countryOptions) return;
+    let active = true;
+    loadCountries().then((loadedCountries) => {
+      if (active) setCountries(loadedCountries);
+    });
+    return () => {
+      active = false;
+    };
   }, [countryOptions]);
 
   useEffect(() => {
@@ -70,10 +89,10 @@ export default function PhoneInput({ id = "phone", label = "Phone Number", value
 
   const filteredCountries = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return countries.filter((item) => !needle || `${item.name} ${item.iso2} ${item.dialCode}`.toLowerCase().includes(needle));
-  }, [countries, query]);
+    return availableCountries.filter((item) => !needle || `${item.name} ${item.iso2} ${item.dialCode}`.toLowerCase().includes(needle));
+  }, [availableCountries, query]);
 
-  const selected = country ?? countries.find((item) => item.iso2 === "in") ?? countries[0] ?? FALLBACK_COUNTRY;
+  const selected = country ?? availableCountries.find((item) => item.iso2 === "in") ?? availableCountries[0] ?? FALLBACK_COUNTRY;
   const statusClass = status === "error" ? styles.statusError : status === "success" ? styles.statusSuccess : status === "loading" ? styles.statusLoading : "";
   const previewClass = previewState ? styles[previewState] : "";
   const message = statusMessage ?? error;

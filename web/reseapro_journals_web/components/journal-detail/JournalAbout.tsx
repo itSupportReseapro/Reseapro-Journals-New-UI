@@ -1,4 +1,5 @@
 import AboutJournalVisual from "./AboutJournalVisual";
+import EmptyState from "@/components/empty-state/EmptyState";
 import styles from "./journal-detail.module.css";
 import type { JournalContentBlock } from "@/lib/journals/types";
 
@@ -21,12 +22,23 @@ function ContentBlock({
 
 function ContentBlocks({
   blocks,
+  journalId,
   className = "",
 }: {
   blocks?: JournalContentBlock[];
+  journalId: string;
   className?: string;
 }) {
-  if (!blocks?.length) return <p className={styles.mutedCopy}>Journal information is not available yet.</p>;
+  if (!blocks?.length) {
+    return (
+      <EmptyState
+        title="Journal information is not available yet."
+        description="This journal hasn’t added its overview yet. Explore all journals to discover more research."
+        href={`/journals/${encodeURIComponent(journalId)}`}
+        buttonLabel="Go to journal"
+      />
+    );
+  }
   return blocks.map((block) => <ContentBlock block={block} className={className} key={block.id} />);
 }
 
@@ -36,6 +48,7 @@ export default function JournalAbout({
   coverImage,
   logoImage,
   access,
+  journalId,
   issn,
   title,
 }: {
@@ -44,6 +57,7 @@ export default function JournalAbout({
   coverImage?: string;
   logoImage?: string;
   access: string;
+  journalId: string;
   issn?: string;
   title: string;
 }) {
@@ -63,13 +77,13 @@ export default function JournalAbout({
           />
           <h2 className={styles.sectionTitle}>{title}</h2>
           {!journalImage && displayIssn ? <p className={styles.aboutIssnFallback}>ISSN: {displayIssn}</p> : null}
-          <ContentBlocks blocks={paragraphs} className={styles.aboutJournalCopy} />
+          <ContentBlocks blocks={paragraphs} className={styles.aboutJournalCopy} journalId={journalId} />
         </div>
       </section>
       {aimAndScope?.length ? (
         <section className={styles.aimScopeSection} id="aim-and-scope">
           <h2 className={styles.sectionTitle}>Aim &amp; Scope</h2>
-          <ContentBlocks blocks={aimAndScope} />
+          <ContentBlocks blocks={aimAndScope} journalId={journalId} />
         </section>
       ) : null}
     </div>

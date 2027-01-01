@@ -1,5 +1,6 @@
 import type { Journal } from "@/lib/journals/types";
 import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
+import EmptyState from "@/components/empty-state/EmptyState";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalPageLayout from "./JournalPageLayout";
 import JournalRichContent from "./JournalRichContent";
@@ -14,7 +15,12 @@ export default function JournalAimScopePage({ journal }: { journal: Journal }) {
           {journal.aimAndScope?.length ? journal.aimAndScope.map((block) => block.isHtml ? (
             <JournalRichContent className={styles.aboutCopy} html={block.content} title="Aim & Scope" key={block.id} />
           ) : <p className={styles.aboutCopy} key={block.id}>{block.content}</p>) : (
-            <p className={styles.mutedCopy}>Aim and scope information is not available yet.</p>
+            <EmptyState
+              title="Aim & Scope is not available yet."
+              description="This journal hasn’t added its aims and scope yet. Explore all journals to discover more research."
+              href={`/journals/${encodeURIComponent(journal.id)}`}
+              buttonLabel="Go to journal"
+            />
           )}
         </section>
       </JournalPageLayout>

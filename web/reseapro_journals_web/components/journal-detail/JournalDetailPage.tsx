@@ -28,6 +28,7 @@ export default function JournalDetailPage({ journal }: { journal: Journal }) {
           access={journal.access}
           coverImage={journal.id === "ai-robotics" ? "/images/ai-robotics-cover.png" : journal.coverImage}
           issn={journal.issn}
+          journalId={journal.id}
           logoImage={journal.logoImage}
           paragraphs={journal.about}
           title={journal.title}

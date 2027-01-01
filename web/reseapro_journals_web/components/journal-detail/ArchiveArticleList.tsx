@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PublicArchivedArticle } from "@/lib/journals/public-api-types";
+import EmptyState from "@/components/empty-state/EmptyState";
 import VolumeIssueAccordion, { type VolumeIssueVolume } from "@/components/ui/VolumeIssueAccordion";
 import styles from "./archive.module.css";
 
@@ -74,7 +75,14 @@ export default function ArchiveArticleList({ articles, journalId, pagination }: 
   const totalPages = Math.max(1, Math.ceil(pagination.total / pagination.limit));
 
   if (!articles.length) {
-    return <p className={styles.emptyState}>No archived articles are available for this journal yet.</p>;
+    return (
+      <EmptyState
+        title="No archived articles yet."
+        description="This journal hasn’t published any archived articles yet. Explore all journals to discover more research."
+        href={`/journals/${encodeURIComponent(journalId)}`}
+        buttonLabel="Go to journal"
+      />
+    );
   }
 
   return (

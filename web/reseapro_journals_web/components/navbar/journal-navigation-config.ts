@@ -5,27 +5,11 @@ const defaultJournalItems: NavbarItem[] = [
   { id: "journal-home", label: "Journal Home", href: "#journal-top" },
   { id: "journal-highlights", label: "Journal Highlights", href: "#journal-highlights" },
   { id: "aim-scope", label: "Aim & Scope", href: "#aim-and-scope" },
-  {
-    id: "editorial-panel",
-    label: "Editorial Panel",
-    href: "#editorial-panel",
-    hasDropdown: true,
-    children: [
-      { id: "editorial-in-chief", label: "Editorial in Chief" },
-      { id: "editorial-board", label: "Editorial Board" },
-    ],
-  },
+  { id: "editorial-panel", label: "Editorial Panel", href: "#editorial-panel" },
   { id: "author-instruction", label: "Author Instructions", href: "#author-instruction" },
   { id: "article-in-press", label: "Article in Press", href: "#article-in-press" },
   { id: "archive", label: "Archive", href: "#archive" },
   { id: "publication-policies", label: "Publication Policies", href: "#publication-policies" },
-];
-
-const staticAuthorInstructionChildren: NavbarItem[] = [
-  {
-    id: "classification-of-countries-according-to-the-world-bank",
-    label: "Classification of Countries According to the World Bank",
-  },
 ];
 
 function uniqueChildren(children: NavbarItem[]) {
@@ -48,15 +32,7 @@ export function buildJournalNavigationItems(journalId: string, items: JournalNav
   return defaultJournalItems.map((item) => {
     const backendItem = backendItems.get(item.id ?? "");
     const backendChildren = backendItem?.children;
-    const fallbackChildren = item.children ?? [];
-    const children = item.id === "author-instruction"
-      ? [
-          ...(backendChildren?.length ? backendChildren : fallbackChildren),
-          ...staticAuthorInstructionChildren.filter(
-            (staticChild) => !(backendChildren?.length ? backendChildren : fallbackChildren).some((child) => child.id === staticChild.id),
-          ),
-        ]
-      : backendChildren?.length ? backendChildren : fallbackChildren;
+    const children = backendChildren?.length ? backendChildren : [];
     const distinctChildren = uniqueChildren(children);
     const hydratedItem: NavbarItem = {
       ...item,
@@ -78,9 +54,12 @@ export function buildJournalNavigationItems(journalId: string, items: JournalNav
     const sectionRoute: Record<string, string> = {
       "journal-home": `/journals/${encodeURIComponent(journalId)}`,
       "aim-scope": `/journals/${encodeURIComponent(journalId)}/aim-and-scope`,
+      "journal-highlights": `/journals/${encodeURIComponent(journalId)}/highlights`,
       "editorial-panel": `/journals/${encodeURIComponent(journalId)}/editorial-panel`,
+      "author-instruction": `/journals/${encodeURIComponent(journalId)}/author-instruction`,
       "article-in-press": `/journals/${encodeURIComponent(journalId)}/article-in-press`,
       archive: `/journals/${encodeURIComponent(journalId)}/archive`,
+      "publication-policies": `/journals/${encodeURIComponent(journalId)}/publication-policies`,
     };
 
     return {

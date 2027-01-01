@@ -10,6 +10,7 @@ import SearchIcon from "@/assets/icons/journal-icon/search.svg";
 import InputField from "@/assets/textbox/InputField";
 import type { EditorialProfile, Journal } from "@/lib/journals/types";
 import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
+import EmptyState from "@/components/empty-state/EmptyState";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import JournalPageLayout from "./JournalPageLayout";
 import styles from "./journal-detail.module.css";
@@ -53,7 +54,14 @@ export default function EditorialInChiefPage({ journal }: { journal: Journal }) 
               <Image alt="" aria-hidden="true" className={styles.editorialSearchIcon} height={12} src={SearchIcon} width={12} />
             </div>
           </div>
-          <div className={styles.editorProfileList}>{filteredProfiles.length ? filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />) : <p className={styles.mutedCopy}>Editorial in Chief information is not available yet.</p>}</div>
+          <div className={styles.editorProfileList}>{filteredProfiles.length ? filteredProfiles.map((profile) => <EditorialProfileCard key={profile.id} profile={profile} />) : (
+            <EmptyState
+              title="Editorial in Chief is not available yet."
+              description="This journal hasn’t added its editor-in-chief information yet. Explore the journal home for more information."
+              href={`/journals/${encodeURIComponent(journal.id)}`}
+              buttonLabel="Go to journal"
+            />
+          )}</div>
         </section>
       </JournalPageLayout>
       <SiteFooter />

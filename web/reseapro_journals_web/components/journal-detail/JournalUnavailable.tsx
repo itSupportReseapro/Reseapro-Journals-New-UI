@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import Card from "@/assets/cards/Card";
+import EmptyState from "@/components/empty-state/EmptyState";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import styles from "./journal-detail.module.css";
 
@@ -12,15 +11,14 @@ export default function JournalUnavailable({ retryAfter }: { retryAfter?: string
   return (
     <>
       <main className={styles.unavailablePage}>
-        <Card className={styles.unavailableCard} padding="lg" radius="md" variant="outlined">
-          <h1>Journal details are temporarily unavailable</h1>
-          <p>
-            {retrySeconds > 0
-              ? `The service asked us to wait ${retrySeconds} seconds before trying again. Please try again later or return to the journal list.`
-              : "Please try again later or return to the journal list."}
-          </p>
-          <Link href="/journals">Back to all journals</Link>
-        </Card>
+        <EmptyState
+          title="Journal details are temporarily unavailable."
+          description={retrySeconds > 0
+            ? `The service asked us to wait ${retrySeconds} seconds before trying again. Please return to the journal list afterward.`
+            : "We’re having trouble loading this journal. Please try again later or return to the journal list."}
+          href="/journals"
+          buttonLabel="Go to journals"
+        />
       </main>
       <SiteFooter />
     </>

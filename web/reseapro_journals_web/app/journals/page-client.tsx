@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { JournalCard } from "@/assets/cards";
 import { useJournalAlphabetFilter } from "@/components/navbar/JournalAlphabetFilterContext";
+import EmptyState from "@/components/empty-state/EmptyState";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import { useJournals } from "@/hooks/journals/useJournals";
 import type { JournalListQuery } from "@/lib/journals/public-api-types";
@@ -68,7 +69,12 @@ export default function AllJournalsPage({
       <main className={styles.page}>
         <div className={styles.container}>
           {page.error ? (
-            <p className={styles.emptyState} role="alert">We couldn&apos;t load the journal list. Please try again.</p>
+            <EmptyState
+              title="We couldn’t load the journals."
+              description="The journal service is temporarily unavailable. Please try again later or explore the journals home."
+              href="/"
+              buttonLabel="Go to homepage"
+            />
           ) : null}
 
           {filteredJournals.length > 0 ? (
@@ -97,7 +103,12 @@ export default function AllJournalsPage({
           ) : page.loading ? (
             <p className={styles.emptyState} role="status">Loading journals...</p>
           ) : !page.error ? (
-            <p className={styles.emptyState} role="status">No journals found. Try changing your search or filters.</p>
+            <EmptyState
+              title="Oops... There’s nothing here, yet."
+              description="We couldn't find any journals here. Try adjusting your search or explore all journals."
+              href="/"
+              buttonLabel="Go to homepage"
+            />
           ) : null}
 
           {page.loading && page.data.length > 0 ? <p className={styles.loadingStatus} role="status">Updating journal results...</p> : null}

@@ -16,5 +16,14 @@ export default async function ArticleInPressPage({ params }: ArticleInPressProps
   const journal = await getJournalByIdentifier(journalId);
   if (!journal) notFound();
 
-  return <JournalContentPage journal={journal} title="Article in Press" activeId="article-in-press" content="Articles in press will be available here." />;
+  return <JournalContentPage
+    journal={journal}
+    title="Article in Press"
+    activeId="article-in-press"
+    emptyState={{
+      title: "No articles in press yet.",
+      description: "This journal hasn’t added any articles in press yet. Explore all journals to discover more research.",
+      buttonLabel: "Go to journal",
+    }}
+  />;
 }

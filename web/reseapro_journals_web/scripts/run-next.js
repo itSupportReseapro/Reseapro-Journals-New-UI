@@ -13,6 +13,7 @@ const args = command === "start"
   : [require.resolve("next/dist/bin/next"), command];
 
 if (command === "dev" && port) args.push("--port", port);
+if (command === "build") args.push("--webpack");
 if (command === "start" && port) {
   const { existsSync } = require("node:fs");
   if (!existsSync(args[0])) {

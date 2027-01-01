@@ -790,9 +790,9 @@
   margin-bottom: var(--spacing-16);
   color: var(--color-0068c9);
   font-family: var(--font-family-body);
-  font-size: var(--font-size-18);
+  font-size: var(--font-size-b1);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--line-height-1-5);
   letter-spacing: var(--letter-spacing-none);
   text-decoration: underline solid #0466c8 !important;
 }
@@ -801,9 +801,9 @@
   margin-bottom: var(--spacing-8);
   color: var(--4d4d4d);
   font-family: var(--font-family-body);
-  font-size: var(--font-size-h4);
+  font-size: var(--font-size-b1);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--line-height-1-5);
   letter-spacing: var(--letter-spacing-none);
 }
 
@@ -811,7 +811,7 @@
   margin: 0 0 var(--spacing-12);
   color: var(--color-555);
   font-size: var(--font-size-b1);
-  line-height: var(--line-height-1-82);
+  line-height: var(--line-height-1-7);
 }
 
 /* Backend journal content may include tables pasted in the rich text editor. */
@@ -1552,10 +1552,10 @@
   overflow-wrap: anywhere;
   color: var(--journal-subtitle-color);
   font-family: var(--journal-subtitle-font-family);
-  font-size: var(--journal-subtitle-font-size);
+  font-size: var(--font-size-b1);
   font-style: normal;
   font-weight: var(--journal-subtitle-font-weight);
-  line-height: var(--journal-subtitle-line-height);
+  line-height: var(--line-height-1-5);
   letter-spacing: 0%;
 }
 
@@ -1566,7 +1566,7 @@
 }
 
 .policySection p {
-  margin-top: var(--spacing-4);
+  margin: 0 0 var(--spacing-8);
   text-align: justify;
   text-justify: inter-word;
   white-space: normal;
@@ -1574,10 +1574,10 @@
   max-width: 100%;
   color: var(--journal-paragraph-color);
   font-family: var(--journal-paragraph-font-family);
-  font-size: var(--journal-paragraph-font-size);
+  font-size: var(--font-size-b1);
   font-style: normal;
   font-weight: var(--journal-paragraph-font-weight);
-  line-height: var(--journal-paragraph-line-height);
+  line-height: var(--line-height-1-7);
   letter-spacing: var(--letter-spacing-none);
 }
 
@@ -1600,9 +1600,9 @@
   margin: 0 0 var(--spacing-12);
   color: var(--journal-paragraph-color);
   font-family: var(--journal-paragraph-font-family);
-  font-size: var(--journal-paragraph-font-size);
+  font-size: var(--font-size-b1);
   font-weight: var(--journal-paragraph-font-weight);
-  line-height: var(--journal-paragraph-line-height);
+  line-height: var(--line-height-1-7);
   text-align: justify;
   text-justify: inter-word;
 }
@@ -1681,8 +1681,8 @@
   text-align: left;
   color: var(--journal-paragraph-color);
   font-family: var(--journal-paragraph-font-family);
-  font-size: var(--journal-paragraph-font-size);
-  line-height: var(--journal-paragraph-line-height);
+  font-size: var(--font-size-b1);
+  line-height: var(--line-height-1-7);
 }
 
 .policyList li {

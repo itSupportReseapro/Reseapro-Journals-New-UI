@@ -12,6 +12,7 @@ const hind = localFont({
     { path: "./fonts/Hind-Semibold-latin.woff2", weight: "600", style: "normal" },
     { path: "./fonts/Hind-Bold-latin.woff2", weight: "700", style: "normal" },
   ],
+  preload: false,
   variable: "--font-hind",
 });
 
@@ -20,6 +21,7 @@ const cardo = localFont({
     { path: "./fonts/Cardo-Regular-latin.woff2", weight: "400", style: "normal" },
     { path: "./fonts/Cardo-Bold-latin.woff2", weight: "700", style: "normal" },
   ],
+  preload: false,
   variable: "--font-cardo",
 });
 
