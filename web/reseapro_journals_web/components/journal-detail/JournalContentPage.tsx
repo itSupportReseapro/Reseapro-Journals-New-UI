@@ -36,7 +36,7 @@ export default function JournalContentPage({
   underTitleHref?: string;
   contentHeading?: string;
   titleVariant?: "worldBank";
-  variant?: "archive";
+  variant?: "archive" | "inpress";
   hideForm?: boolean;
   orderedLists?: boolean;
   emptyState?: EmptyStateProps;
@@ -45,7 +45,12 @@ export default function JournalContentPage({
 
   return (
     <>
-      <JournalPageLayout journal={journal} section={title} sidebar={hideForm ? null : undefined} variant={variant}>
+      <JournalPageLayout
+        journal={journal}
+        section={title}
+        sidebar={hideForm ? null : undefined}
+        variant={variant === "archive" ? "archive" : undefined}
+      >
         <section className={`${styles.aboutSection} ${titleVariant === "worldBank" ? styles.worldBankSection : ""}`} id={activeId}>
           {showTitle ? <h1 className={`${styles.sectionTitle} ${styles.editorialTitle} ${titleVariant === "worldBank" ? styles.worldBankTitle : ""}`}>{title}</h1> : null}
           {underTitleText ? underTitleHref
@@ -63,8 +68,8 @@ export default function JournalContentPage({
       <SiteFooter />
       <AthenaDebugPanel
         slug={journal.id}
-        endpoint={variant === "archive" ? "archive" : "detail"}
-        label={variant === "archive" ? "archive data" : `${title} source data`}
+        endpoint={variant === "archive" ? "archive" : variant === "inpress" ? "inpress" : "detail"}
+        label={variant === "archive" ? "archive data" : variant === "inpress" ? "article in press data" : `${title} source data`}
         focusKey={variant === "archive" ? undefined : activeId === "aim-and-scope" ? "aim_and_scope" : activeId === "publication-policies" ? "policies" : activeId === "author-instruction" ? "author_instructions" : undefined}
       />
     </>

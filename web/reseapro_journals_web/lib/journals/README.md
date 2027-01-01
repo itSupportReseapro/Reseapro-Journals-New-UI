@@ -17,6 +17,9 @@ The base URL is the service origin without `/api/v1`. Both values are public ide
 
 - `GET /api/v1/public/{website_key}/journals`: current page binding sends the existing search query plus sort and offset pagination through `hooks/journals/useJournals.ts`.
 - `GET /api/v1/public/{website_key}/journals/{slug}`: journal detail, read server-side by the slug route.
+- `GET /api/v1/public/{website_key}/journals/{slug}/articles-in-press`: paginated article-in-press records, mapped into the journal's Article in Press page.
+- `GET /api/v1/public/{website_key}/journals/{slug}/archive`: paginated archived article records.
+- `GET /api/v1/public/{website_key}/journals/{slug}/articles/{public_id}`: article detail.
 - `GET /api/v1/public/{website_key}/journals/{slug}/publication-timeline`: optional timeline metrics for the journal detail page.
 
 List search requests cancel when the query changes, and the hook respects `Retry-After` for 429 responses. The current list UI sends access type and submission filters, plus search and sorting parameters. It does not call the subjects, publication-frequencies, or indexing-services master endpoints.
@@ -31,13 +34,14 @@ The detail page currently binds the journal title, ISSN, access type, about, aim
 
 ## Contract fields without matching UI or endpoints
 
-- There is no article, issue, volume, archive, editorial-board, or per-section endpoint in the reviewed public contract. `Latest Journal` is hidden when the API response contains no articles.
+- Article-in-press records map title, article type, authors, abstract, DOI, acceptance date, and online date. The page links each record to its article detail route and uses the endpoint's pagination metadata.
+- The public API has no dedicated issue, volume, or editorial-board endpoints. `Latest Journal` is hidden when the journal detail response contains no recent articles.
 - The API does not return cover/asset delivery URLs, only asset metadata. Do not build image URLs from file names.
 - Subject, frequency, and indexing master endpoints are not called. The detail response still supplies the journal's mapped subject and indexing entries.
 - The listing mapper uses an optional `subject` string when the service provides one. The reviewed contract's journal-list example omits that field, so API-backed cards will have no subject unless the list response includes it. Volume/issue numbers and keywords are also omitted from API-backed cards.
 - The author information form has no matching submission endpoint. Detail contacts are public contact records, not a form-submission contract, so the form remains a UI placeholder.
 - Author instructions and publication policies are rendered on journal-specific inner pages when matching API content is available. The instruction pages match by instruction key or section title, and the policy pages match recognized policy titles.
-- Journal highlights are shown in a journal-specific “Journal Highlights” dropdown. Each internal page route is derived from the normalized `highlight_type`; entries with missing or colliding route IDs are omitted from this menu to avoid ambiguous destinations. The page shows the API title and description as plain text. The API contract has no dedicated internal URL or rich page-content field for highlights, so `external_url` is not used for internal navigation and descriptions are not rendered as HTML. Highlight metrics remain available in Journal Glance.
+- Journal highlights are shown in a journal-specific “Journal Highlights” dropdown and listed on the highlights page. Their route IDs use normalized `highlight_type`, falling back to the normalized title when the type is missing; entries with colliding route IDs are omitted to avoid ambiguous destinations. The page shows the API title and description as plain text. The API contract has no dedicated internal URL or rich page-content field for highlights, so `external_url` is not used for internal navigation and descriptions are not rendered as HTML. Highlight metrics remain available in Journal Glance.
 - Contacts, social links, assets, and history have no corresponding sections in the current detail UI.
 - The API has no first-letter filter. The existing alphabet control filters only the currently loaded result page.
 

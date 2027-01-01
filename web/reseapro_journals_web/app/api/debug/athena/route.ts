@@ -5,6 +5,7 @@ const endpointPaths: Record<string, (slug: string) => string> = {
   detail: (slug) => `/journals/${encodeURIComponent(slug)}`,
   timeline: (slug) => `/journals/${encodeURIComponent(slug)}/publication-timeline`,
   archive: (slug) => `/journals/${encodeURIComponent(slug)}/archive?limit=20&offset=0`,
+  inpress: (slug) => `/journals/${encodeURIComponent(slug)}/articles-in-press?limit=20&offset=0`,
 };
 
 export async function GET(request: Request) {

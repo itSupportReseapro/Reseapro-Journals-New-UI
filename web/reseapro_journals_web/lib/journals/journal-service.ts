@@ -183,7 +183,7 @@ function policyIdForTitle(title: string): string | undefined {
 
 function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["policies"]): Journal["publicationPolicies"] {
   const result: NonNullable<Journal["publicationPolicies"]> = {};
-  policies.forEach((policy) => {
+  (policies ?? []).forEach((policy) => {
     const id = policyIdForTitle(policy.title);
     if (!id) return;
     (result[id] ??= []).push({
@@ -207,6 +207,10 @@ function metricIconForKey(iconKey: string | null | undefined): JournalMetricIcon
 function routeId(value: string | null | undefined) {
   if (!value) return "";
   return value.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function highlightRouteId(highlight: { highlight_type?: string | null; title: string }) {
+  return routeId(highlight.highlight_type) || routeId(highlight.title);
 }
 
 export const getJournalBySlug = cache(async function getJournalBySlug(slug: string): Promise<Journal | null> {
@@ -281,7 +285,7 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   const primarySubject = subjects.find((subject) => subject.is_primary) ?? subjects[0];
   const about = getContentBlocks(detail.about, undefined, record.language_code);
   const aimAndScope = getContentBlocks(detail.aim_and_scope, undefined, record.language_code);
-  const authorInstructions = detail.author_instructions
+  const authorInstructions = (detail.author_instructions ?? [])
     .slice()
     .sort((first, second) => first.sort_order - second.sort_order)
     .map((instruction) => ({
@@ -322,26 +326,27 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     getMetric("language", "Language Code", record.language_code, "language"),
     getMetric("established-year", "Established", record.established_year, "publication"),
   ].filter((metric): metric is JournalMetric => Boolean(metric));
-  const highlightMetrics: JournalMetric[] = detail.highlights
+  const highlights = detail.highlights ?? [];
+  const highlightMetrics: JournalMetric[] = highlights
     .slice()
     .sort((first, second) => first.sort_order - second.sort_order)
     .map((highlight) => ({
-      id: highlight.highlight_type
-        ? `highlight-${highlight.highlight_type}-${highlight.sort_order}`
+      id: highlightRouteId(highlight)
+        ? `highlight-${highlightRouteId(highlight)}-${highlight.sort_order}`
         : `highlight-${highlight.sort_order}`,
       label: highlight.title,
       value: highlight.highlight_value?.trim() || highlight.description?.trim() || undefined,
       description: highlight.description?.trim() || undefined,
       icon: metricIconForKey(highlight.icon_key),
     }));
-  const sortedHighlights = detail.highlights.slice().sort((first, second) => first.sort_order - second.sort_order);
+  const sortedHighlights = highlights.slice().sort((first, second) => first.sort_order - second.sort_order);
   const routeIdCounts = new Map<string, number>();
   sortedHighlights.forEach((highlight) => {
-    const id = routeId(highlight.highlight_type);
+    const id = highlightRouteId(highlight);
     if (id) routeIdCounts.set(id, (routeIdCounts.get(id) ?? 0) + 1);
   });
   const highlightPages: JournalHighlightPage[] = sortedHighlights.flatMap((highlight) => {
-    const id = routeId(highlight.highlight_type);
+    const id = highlightRouteId(highlight);
     if (!id || routeIdCounts.get(id) !== 1) return [];
     return [{ id, title: highlight.title, description: highlight.description?.trim() || undefined, sortOrder: highlight.sort_order }];
   });

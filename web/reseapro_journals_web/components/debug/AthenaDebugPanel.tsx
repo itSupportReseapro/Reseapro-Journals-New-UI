@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type DebugEndpoint = "list" | "detail" | "timeline" | "archive";
+type DebugEndpoint = "list" | "detail" | "timeline" | "archive" | "inpress";
 type AthenaDebugPanelProps = {
   slug?: string;
   endpoint?: DebugEndpoint;
