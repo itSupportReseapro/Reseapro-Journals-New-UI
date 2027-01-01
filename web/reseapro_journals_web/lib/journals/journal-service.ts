@@ -196,7 +196,7 @@ function mapPublicationPolicies(policies: PublicJournalDetailResponse["data"]["p
   return result;
 }
 
-function metricIconForKey(iconKey: string | null): JournalMetricIcon {
+function metricIconForKey(iconKey: string | null | undefined): JournalMetricIcon {
   const normalized = iconKey?.trim().toLowerCase().replace(/_/g, "-");
   if (normalized === "calendar" || normalized === "format" || normalized === "subject" || normalized === "language" || normalized === "decision" || normalized === "review" || normalized === "final-decision" || normalized === "publication") {
     return normalized;
@@ -204,7 +204,8 @@ function metricIconForKey(iconKey: string | null): JournalMetricIcon {
   return "publication";
 }
 
-function routeId(value: string) {
+function routeId(value: string | null | undefined) {
+  if (!value) return "";
   return value.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
@@ -218,10 +219,14 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
   try {
     response = await fetchPublicJournal(slug);
   } catch (error) {
-    // The listing endpoint is healthy even while the detail endpoint is returning
-    // empty 5xx responses. Keep the route usable with the verified public fields
-    // instead of turning a service outage into a misleading 404 page.
-    if (!(error instanceof JournalApiError) || error.status < 500) throw error;
+    // Keep journals visible when the listing knows a slug but the detail endpoint
+    // has not been updated yet or is temporarily unavailable.
+    if (
+      !(error instanceof JournalApiError) ||
+      (error.status !== 404 && error.status < 500)
+    ) {
+      throw error;
+    }
 
     const listing = await fetchPublicJournals({ slug, limit: 1, offset: 0 });
     const record = listing.data[0];
@@ -321,7 +326,9 @@ export const getJournalBySlug = cache(async function getJournalBySlug(slug: stri
     .slice()
     .sort((first, second) => first.sort_order - second.sort_order)
     .map((highlight) => ({
-      id: `highlight-${highlight.highlight_type}-${highlight.sort_order}`,
+      id: highlight.highlight_type
+        ? `highlight-${highlight.highlight_type}-${highlight.sort_order}`
+        : `highlight-${highlight.sort_order}`,
       label: highlight.title,
       value: highlight.highlight_value?.trim() || highlight.description?.trim() || undefined,
       description: highlight.description?.trim() || undefined,

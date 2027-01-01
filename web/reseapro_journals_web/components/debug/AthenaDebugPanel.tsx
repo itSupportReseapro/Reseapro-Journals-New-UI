@@ -62,7 +62,7 @@ export default function AthenaDebugPanel({
 
   return (
     <aside
-      aria-label="Athena API debug tools"
+      aria-label="Journal developer console"
       style={{
         background: "#f8fafc",
         border: "1px dashed #94a3b8",
@@ -73,13 +73,13 @@ export default function AthenaDebugPanel({
       }}
     >
       <strong style={{ color: "#0f172a", display: "block", fontSize: 13, marginBottom: 8 }}>
-        Development API debug
+        Journal developer console
       </strong>
       <button onClick={inspect} style={buttonStyle} type="button">
         Load {label}
       </button>
       <p style={{ color: "#334155", fontSize: 12, margin: "8px 0 0" }}>
-        Loads only the API data used by this page. The request is manual, so normal SSR requests are not duplicated.
+        Manually checks the upstream API response for this page; normal page loading is unchanged.
       </p>
       {loading && <p style={{ color: "#334155", fontSize: 12 }}>Checking Athena...</p>}
       {displayedResult && (

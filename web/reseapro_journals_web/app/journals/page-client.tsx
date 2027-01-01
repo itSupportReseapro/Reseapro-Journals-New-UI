@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { JournalCard } from "@/assets/cards";
 import { useJournalAlphabetFilter } from "@/components/navbar/JournalAlphabetFilterContext";
+import AthenaDebugPanel from "@/components/debug/AthenaDebugPanel";
 import EmptyState from "@/components/empty-state/EmptyState";
 import SiteFooter from "@/components/site-footer/SiteFooter";
 import { useJournals } from "@/hooks/journals/useJournals";
@@ -115,6 +116,7 @@ export default function AllJournalsPage({
         </div>
       </main>
 
+      <AthenaDebugPanel endpoint="list" label="Journal listing response" />
       <SiteFooter />
     </>
   );

@@ -1,5 +1,6 @@
-import ButtonsPage from "./buttons/page";
+import HomePage from "@/components/home/HomePage";
+import "./marketing-pages.css";
 
-export default function HomePage() {
-  return <ButtonsPage />;
+export default function Page() {
+  return <HomePage />;
 }

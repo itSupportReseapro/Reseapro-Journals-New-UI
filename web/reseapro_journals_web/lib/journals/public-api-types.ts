@@ -51,11 +51,11 @@ export type PublicJournalDetailResponse = PublicApiSuccess<{
   journal: PublicJournalListRecord;
   subjects: Array<{ id: number; code: string; name: string; is_primary: boolean }>;
   highlights: Array<{
-    highlight_type: string;
+    highlight_type?: string | null;
     title: string;
-    highlight_value: string | null;
+    highlight_value?: string | null;
     description: string | null;
-    icon_key: string | null;
+    icon_key?: string | null;
     external_url: string | null;
     sort_order: number;
   }>;

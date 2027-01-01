@@ -25,7 +25,7 @@ import styles from "./navbar.module.css";
 import type { NavbarProps } from "./types";
 
 export const defaultNavigationItems: NonNullable<NavbarProps["navigationItems"]> = [
-  { id: "about", label: "About" },
+  { id: "about", label: "About", href: "/about" },
   { id: "services", label: "Services" },
   {
     id: "journals",

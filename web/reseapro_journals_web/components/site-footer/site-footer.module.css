@@ -1,7 +1,9 @@
 .footer {
   width: 100%;
-  min-height: 478px;
-  padding: 32px max(24px, calc((100% - var(--layout-container-width)) / 2));
+  height: 467px;
+  min-height: 467px;
+  margin-inline: auto;
+  padding: 32px 24px;
   background: var(--0466c8);
   color: var(--ffffff);
   font-family: var(--font-family-body);
@@ -177,7 +179,7 @@
 .columns {
   display: grid;
   width: 100%;
-  min-height: 216px;
+  min-height: 205px;
   grid-template-columns: 186px 224px 191px 306px;
   align-items: start;
   justify-content: space-between;
@@ -405,7 +407,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1199.98px) {
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .top {
     gap: clamp(24px, 3vw, 40px);
   }
@@ -421,8 +423,17 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (min-width: 1024px) and (max-width: 1149.98px) {
   .footer {
+    height: auto;
+    min-height: 467px;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .footer {
+    height: auto;
+    min-height: 0;
     padding: 32px 32px;
   }
 

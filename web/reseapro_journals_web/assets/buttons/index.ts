@@ -1,5 +1,7 @@
 export { default as IconButton } from "./icon-button";
 export type { IconButtonProps } from "./icon-button";
+export { default as LinkButton } from "./LinkButton";
+export type { LinkButtonProps, LinkButtonVariant } from "./LinkButton";
 export { default as TertiaryButton } from "./tertiary-button";
 export type { TertiaryButtonProps } from "./tertiary-button";
 export { TertiaryLeftIcon, TertiaryRightIcon } from "./tertiary-button";

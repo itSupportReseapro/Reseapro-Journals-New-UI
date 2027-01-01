@@ -1,0 +1,100 @@
+.textControl {
+  height: 48px;
+  min-height: 48px;
+}
+
+.subjectField {
+  width: 100%;
+  max-width: 100%;
+}
+
+.subjectControl {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+}
+
+.manuscriptField {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+.manuscriptControl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+}
+
+.manuscriptControl input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.manuscriptPlaceholder {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--color-777);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.manuscriptUploadIcon {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+:global(.journal-hero .journal-hero-inner) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+}
+
+:global(.journal-hero .journal-hero-formCard.ui-card-formCard) {
+  width: 100%;
+  max-width: 35rem;
+}
+
+:global(.journal-hero .input-field) {
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+:global(.journal-hero .journal-hero-fieldRow) {
+  grid-template-columns: repeat(2, minmax(0, 298px));
+}
+
+@media (max-width: 63.999rem) {
+  :global(.journal-hero .journal-hero-inner) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(.journal-hero .journal-hero-fieldRow) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.999rem) {
+  :global(.journal-hero .journal-hero-fieldRow) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:global(.journal-hero .journal-hero-submit.button:hover:not(:disabled):not([aria-disabled="true"])) {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--primary-500);
+}
